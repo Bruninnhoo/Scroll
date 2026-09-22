@@ -5,6 +5,9 @@ import rateLimit from '@fastify/rate-limit'
 import Fastify from 'fastify'
 import { registerErrorHandler } from './lib/errors.js'
 import authRoutes from './modules/auth/routes.js'
+import campaignCharactersRoutes from './modules/campaign-characters/routes.js'
+import campaignsRoutes from './modules/campaigns/routes.js'
+import characterTemplatesRoutes from './modules/character-templates/routes.js'
 import inviteCodesRoutes from './modules/invite-codes/routes.js'
 import rpgSystemsRoutes from './modules/rpg-systems/routes.js'
 import uploadsRoutes from './modules/uploads/routes.js'
@@ -34,6 +37,9 @@ export async function buildApp() {
       await api.register(usersRoutes)
       await api.register(inviteCodesRoutes)
       await api.register(rpgSystemsRoutes)
+      await api.register(characterTemplatesRoutes)
+      await api.register(campaignsRoutes)
+      await api.register(campaignCharactersRoutes)
       await api.register(uploadsRoutes)
     },
     { prefix: '/api/v1' },

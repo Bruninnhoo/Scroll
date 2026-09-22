@@ -1,4 +1,7 @@
 import './env.js'
-import { PrismaClient } from '@prisma/client'
+import { Prisma, PrismaClient } from '@prisma/client'
 
 export const prisma = new PrismaClient()
+
+/** Ponte entre objetos livres (Zod `record`/`unknown`) e as colunas `Json` do Prisma. */
+export const json = (value: unknown) => value as Prisma.InputJsonValue

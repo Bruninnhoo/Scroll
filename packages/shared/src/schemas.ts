@@ -6,6 +6,7 @@ import {
   GridType,
   ImageMimeType,
   InviteCodeStatus,
+  CampaignStatus,
   SchemaFieldType,
   TokenType,
   UploadFolder,
@@ -161,3 +162,67 @@ export type PresignInput = z.infer<typeof PresignInput>
 
 export const PresignResponse = z.object({ key: z.string(), uploadUrl: z.string().url() })
 export type PresignResponse = z.infer<typeof PresignResponse>
+
+// --- Fase 3: fichas, campanhas e personagens ---
+
+// doc 02 §2.4.1 — mesmo hash em ficha, personagem de campanha e criatura.
+export const CharacterToken = z.object({
+  imageKey: z.string().nullable().optional(),
+  thumbnailKey: z.string().nullable().optional(),
+  borderColor: z.string().nullable().optional(),
+  size: z.number().int().min(1).max(4).optional(),
+  visibleTo: z.string().optional(),
+  offsetX: z.number().optional(),
+  offsetY: z.number().optional(),
+  crop: z.object({ offsetX: z.number(), offsetY: z.number(), scale: z.number() }).nullable().optional(),
+})
+export type CharacterToken = z.infer<typeof CharacterToken>
+
+export const CharacterTemplateInput = z.object({
+  name: z.string().trim().min(1, 'Nome é obrigatório'),
+  systemId: z.string().uuid('Sistema é obrigatório'),
+  portraitKey: z.string().nullable().optional(),
+  backstory: z.string().nullable().optional(),
+  notes: z.string().nullable().optional(),
+  attributeValues: z.record(z.unknown()).default({}),
+  token: CharacterToken.default({}),
+})
+export type CharacterTemplateInput = z.infer<typeof CharacterTemplateInput>
+
+// RF-F04: trocar o sistema limpa os valores, então o PATCH sempre traz o par completo.
+export const CharacterTemplateUpdate = CharacterTemplateInput.partial()
+export type CharacterTemplateUpdate = z.infer<typeof CharacterTemplateUpdate>
+
+export const CampaignInput = z.object({
+  name: z.string().trim().min(1, 'Nome é obrigatório'),
+  systemId: z.string().uuid('Sistema é obrigatório'),
+  description: z.string().nullable().optional(),
+  status: CampaignStatus.optional(),
+  maxPlayers: z.number().int().min(1, 'Máximo de jogadores deve ser no mínimo 1').nullable().optional(),
+  coverImageKey: z.string().nullable().optional(),
+  tags: z.array(z.string().trim().min(1)).max(20).default([]),
+})
+export type CampaignInput = z.infer<typeof CampaignInput>
+
+export const CampaignUpdate = CampaignInput.partial()
+export type CampaignUpdate = z.infer<typeof CampaignUpdate>
+
+// RF-C01: 8 alfanuméricos maiúsculos.
+export const CAMPAIGN_INVITE_PATTERN = /^[A-Z0-9]{8}$/
+export const JoinCampaignInput = z.object({ inviteCode: z.string().trim().toUpperCase() })
+export type JoinCampaignInput = z.infer<typeof JoinCampaignInput>
+
+export const CampaignCharacterInput = z.object({
+  templateId: z.string().uuid('Ficha é obrigatória'),
+  currentHp: z.number().int().nullable().optional(),
+  notes: z.string().nullable().optional(),
+})
+export type CampaignCharacterInput = z.infer<typeof CampaignCharacterInput>
+
+export const CampaignCharacterUpdate = z.object({
+  templateId: z.string().uuid().optional(), // só o Mestre (RF-P04)
+  currentHp: z.number().int().nullable().optional(),
+  notes: z.string().nullable().optional(),
+  token: CharacterToken.optional(),
+})
+export type CampaignCharacterUpdate = z.infer<typeof CampaignCharacterUpdate>

@@ -7,8 +7,16 @@ export class AppError extends Error {
     readonly statusCode: number,
     message: string,
     readonly code?: string,
+    readonly details?: Record<string, string[]>,
   ) {
     super(message)
+  }
+}
+
+/** 422 com o mesmo `details` do ZodError (C5). */
+export class ValidationError extends AppError {
+  constructor(details: Record<string, string[]>, message = 'Dados inválidos') {
+    super(422, message, 'validation_error', details)
   }
 }
 
@@ -17,7 +25,7 @@ export function registerErrorHandler(app: FastifyInstance) {
   app.setErrorHandler((raw, _req, reply) => {
     const err = raw as FastifyError
     if (err instanceof AppError) {
-      return reply.status(err.statusCode).send({ error: err.message, code: err.code })
+      return reply.status(err.statusCode).send({ error: err.message, code: err.code, details: err.details })
     }
     if (err instanceof ZodError) {
       const details: Record<string, string[]> = {}

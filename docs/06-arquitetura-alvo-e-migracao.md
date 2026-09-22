@@ -567,7 +567,9 @@ Só se houver dados de produção a preservar. Script único `scripts/migrate-mo
 
 ## 4. Plano de migração em fases
 
-**Estado em 2026-09-22:** fases 1 e 2 concluídas (`pnpm test` verde com `docker compose up -d`; presign validado contra o MinIO). Próxima: fase 3.
+**Estado em 2026-09-22:** fases 1, 2 e 3 concluídas (`pnpm test` verde com `docker compose up -d`; presign validado contra o MinIO). Próxima: fase 4.
+
+Decisões tomadas na fase 3, além do contrato v2: o dono entra em `campaign_members` com `role: 'gm'`, e `memberCount` conta só `player` para preservar a semântica de `maxPlayers`; sair da campanha leva junto o personagem do jogador; RF-P03 (token nos tabuleiros) fica para a fase 5, junto com o board.
 
 Cada fase termina com critério de pronto verificável. Ordem escolhida para que cada fase entregue algo testável ponta a ponta e reutilize o que veio antes.
 
