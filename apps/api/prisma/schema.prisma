@@ -1,0 +1,498 @@
+// Transcrição do esboço em docs/06 §3.1. Ids são UUID v7 (C1).
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum CampaignStatus {
+  active
+  on_hiatus
+  finished
+  archived
+}
+
+enum SessionStatus {
+  scheduled
+  active
+  ended
+}
+
+enum Visibility {
+  public
+  private
+  unlisted
+}
+
+enum ContentType {
+  creature
+  item
+  spell
+  map
+}
+
+enum ItemCategory {
+  weapon
+  armor
+  potion
+  scroll
+  wondrous
+  consumable
+  misc
+}
+
+enum GridType {
+  none
+  square
+  hex
+}
+
+enum MemberRole {
+  gm
+  player
+}
+
+enum TokenType {
+  player
+  creature
+}
+
+model User {
+  id             String   @id @default(uuid(7))
+  username       String   @unique
+  email          String   @unique
+  passwordHash   String
+  avatarKey      String?
+  invitedById    String?
+  inviteCodeUsed String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  characterTemplates CharacterTemplate[]
+  ownedCampaigns     Campaign[]
+  memberships        CampaignMember[]
+  libraries          Library[]
+  inviteCodes        InviteCode[]
+  likes              MarketplaceLike[]
+  reviews            MarketplaceReview[]
+}
+
+model InviteCode {
+  id        String   @id @default(uuid(7))
+  code      String   @unique
+  creator   User     @relation(fields: [creatorId], references: [id], onDelete: Cascade)
+  creatorId String
+  usesCount Int      @default(0)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([creatorId, createdAt])
+}
+
+model RpgSystem {
+  id             String @id @default(uuid(7))
+  name           String
+  slug           String @unique
+  creatureSchema Json   @default("[]")
+  itemSchema     Json   @default("[]")
+  spellSchema    Json   @default("[]")
+
+  attributeDefinitions AttributeDefinition[]
+  characterTemplates   CharacterTemplate[]
+  campaigns            Campaign[]
+}
+
+model AttributeDefinition {
+  id           String    @id @default(uuid(7))
+  system       RpgSystem @relation(fields: [systemId], references: [id], onDelete: Cascade)
+  systemId     String
+  key          String
+  label        String
+  group        String
+  inputType    String
+  required     Boolean   @default(false)
+  defaultValue Json?
+  min          Int?
+  max          Int?
+  options      String[]  @default([])
+  behavior     String    @default("static")
+  rollable     Boolean   @default(false)
+  position     Int       @default(0)
+
+  @@unique([systemId, key])
+}
+
+model CharacterTemplate {
+  id              String    @id @default(uuid(7))
+  owner           User      @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  ownerId         String
+  system          RpgSystem @relation(fields: [systemId], references: [id])
+  systemId        String
+  name            String
+  portraitKey     String?
+  backstory       String?
+  notes           String?
+  attributeValues Json      @default("{}")
+  token           Json      @default("{}")
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  campaignCharacters CampaignCharacter[]
+
+  @@index([ownerId, systemId])
+}
+
+model Campaign {
+  id               String         @id @default(uuid(7))
+  owner            User           @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  ownerId          String
+  system           RpgSystem      @relation(fields: [systemId], references: [id])
+  systemId         String
+  name             String
+  description      String?
+  inviteCode       String         @unique
+  status           CampaignStatus @default(active)
+  maxPlayers       Int?
+  coverImageKey    String?
+  tags             String[]       @default([])
+  privateLibrary   Library?       @relation("CampaignPrivateLibrary", fields: [privateLibraryId], references: [id])
+  privateLibraryId String?        @unique
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+
+  members     CampaignMember[]
+  characters  CampaignCharacter[]
+  sessions    Session[]
+  imports     CampaignImport[]
+  scenes      Scene[]
+  boardStates BoardState[]
+}
+
+model CampaignMember {
+  campaign   Campaign   @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  campaignId String
+  user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId     String
+  role       MemberRole @default(player)
+  joinedAt   DateTime   @default(now())
+
+  @@id([campaignId, userId])
+}
+
+model CampaignImport {
+  id              String      @id @default(uuid(7))
+  campaign        Campaign    @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  campaignId      String
+  contentType     ContentType
+  contentId       String
+  libraryId       String?
+  importMode      String
+  customName      String?
+  overrides       Json?
+  starter         Boolean     @default(false)
+  starterQuantity Int?
+  importedById    String
+  createdAt       DateTime    @default(now())
+
+  inventoryEntries InventoryEntry[]
+
+  @@unique([campaignId, contentType, contentId])
+  @@index([campaignId, contentType])
+}
+
+model CampaignCharacter {
+  id         String            @id @default(uuid(7))
+  campaign   Campaign          @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  campaignId String
+  ownerId    String
+  template   CharacterTemplate @relation(fields: [templateId], references: [id], onDelete: Cascade)
+  templateId String
+  currentHp  Int?
+  notes      String?
+  token      Json              @default("{}")
+  createdAt  DateTime          @default(now())
+  updatedAt  DateTime          @updatedAt
+
+  inventory InventoryEntry[]
+  journal   JournalNote[]
+
+  @@unique([campaignId, ownerId])
+}
+
+model InventoryEntry {
+  id          String            @id @default(uuid(7))
+  character   CampaignCharacter @relation(fields: [characterId], references: [id], onDelete: Cascade)
+  characterId String
+  import      CampaignImport    @relation(fields: [importId], references: [id], onDelete: Cascade)
+  importId    String
+  name        String
+  quantity    Int               @default(1)
+  equipped    Boolean           @default(false)
+  notes       String?
+
+  @@unique([characterId, importId])
+}
+
+model JournalNote {
+  id          String            @id @default(uuid(7))
+  character   CampaignCharacter @relation(fields: [characterId], references: [id], onDelete: Cascade)
+  characterId String
+  title       String            @default("")
+  content     String            @default("")
+  pinned      Boolean           @default(false)
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+
+  @@index([characterId, pinned, updatedAt])
+}
+
+model Session {
+  id            String        @id @default(uuid(7))
+  campaign      Campaign      @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  campaignId    String
+  sessionNumber Int
+  title         String?
+  summary       String?
+  status        SessionStatus @default(scheduled)
+  scheduledAt   DateTime?
+  startedAt     DateTime?
+  endedAt       DateTime?
+  activeSceneId String?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  attendees  SessionAttendee[]
+  scenes     Scene[]
+  boardState BoardState?
+
+  @@unique([campaignId, sessionNumber])
+  @@index([campaignId, status])
+}
+
+model SessionAttendee {
+  session   Session  @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  sessionId String
+  userId    String
+  joinedAt  DateTime @default(now())
+
+  @@id([sessionId, userId])
+}
+
+model BoardState {
+  session    Session  @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  sessionId  String   @id
+  campaign   Campaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  campaignId String
+  state      Json     @default("{}")
+  version    Int      @default(0)
+  updatedAt  DateTime @updatedAt
+}
+
+model Scene {
+  id             String   @id @default(uuid(7))
+  session        Session  @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  sessionId      String
+  campaign       Campaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  campaignId     String
+  name           String
+  position       Int      @default(0)
+  isActive       Boolean  @default(false)
+  mapImageKey    String?
+  gridType       GridType @default(square)
+  gridCellSizePx Int      @default(70)
+  spawnX         Int      @default(0)
+  spawnY         Int      @default(0)
+  settings       Json     @default("{}")
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  tokens SceneToken[]
+
+  @@index([sessionId, isActive])
+}
+
+model SceneToken {
+  id           String    @id @default(uuid(7))
+  scene        Scene     @relation(fields: [sceneId], references: [id], onDelete: Cascade)
+  sceneId      String
+  type         TokenType @default(creature)
+  label        String
+  characterId  String?
+  importId     String?
+  size         Int       @default(1)
+  visibleTo    String    @default("all")
+  thumbnailKey String?
+  x            Int       @default(0)
+  y            Int       @default(0)
+  combatState  Json?
+}
+
+model Library {
+  id           String     @id @default(uuid(7))
+  creator      User       @relation(fields: [creatorId], references: [id], onDelete: Cascade)
+  creatorId    String
+  systemId     String?
+  name         String
+  description  String?
+  thumbnailKey String?
+  iconKey      String?
+  tags         String[]   @default([])
+  visibility   Visibility @default(public)
+  likesCount   Int        @default(0)
+  reviewsCount Int        @default(0)
+  reviewsAvg   Float      @default(0)
+  importsCount Int        @default(0)
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+
+  campaign  Campaign?         @relation("CampaignPrivateLibrary")
+  creatures LibraryCreature[]
+  items     LibraryItem[]
+  spells    LibrarySpell[]
+  maps      LibraryMap[]
+
+  @@index([visibility, likesCount])
+  @@index([systemId, visibility])
+}
+
+model LibraryCreature {
+  id                String            @id @default(uuid(7))
+  library           Library           @relation(fields: [libraryId], references: [id], onDelete: Cascade)
+  libraryId         String
+  creatorId         String
+  source            LibraryCreature?  @relation("CreatureCopy", fields: [sourceId], references: [id], onDelete: SetNull)
+  sourceId          String?
+  copies            LibraryCreature[] @relation("CreatureCopy")
+  name              String
+  description       String?
+  lore              String?
+  visualDescription String?
+  personality       String?
+  thumbnailKey      String?
+  token             Json              @default("{}")
+  size              Int               @default(1)
+  tags              String[]          @default([])
+  visibility        Visibility        @default(public)
+  importsCount      Int               @default(0)
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
+
+  adaptations SystemAdaptation[]
+
+  @@index([libraryId])
+}
+
+model LibraryItem {
+  id           String        @id @default(uuid(7))
+  library      Library       @relation(fields: [libraryId], references: [id], onDelete: Cascade)
+  libraryId    String
+  creatorId    String
+  sourceId     String?
+  name         String
+  description  String?
+  thumbnailKey String?
+  category     ItemCategory?
+  starterItem  Boolean       @default(false)
+  tags         String[]      @default([])
+  visibility   Visibility    @default(public)
+  importsCount Int           @default(0)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  adaptations SystemAdaptation[]
+
+  @@index([libraryId, category])
+}
+
+model LibrarySpell {
+  id           String     @id @default(uuid(7))
+  library      Library    @relation(fields: [libraryId], references: [id], onDelete: Cascade)
+  libraryId    String
+  creatorId    String
+  sourceId     String?
+  name         String
+  description  String?
+  thumbnailKey String?
+  tags         String[]   @default([])
+  visibility   Visibility @default(public)
+  importsCount Int        @default(0)
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+
+  adaptations SystemAdaptation[]
+
+  @@index([libraryId])
+}
+
+model LibraryMap {
+  id             String     @id @default(uuid(7))
+  library        Library    @relation(fields: [libraryId], references: [id], onDelete: Cascade)
+  libraryId      String
+  creatorId      String
+  sourceId       String?
+  name           String
+  description    String?
+  imageKey       String
+  thumbnailKey   String?
+  gridType       GridType   @default(square)
+  gridCellSizePx Int        @default(70)
+  tags           String[]   @default([])
+  visibility     Visibility @default(public)
+  importsCount   Int        @default(0)
+  createdAt      DateTime   @default(now())
+  updatedAt      DateTime   @updatedAt
+
+  @@index([libraryId])
+}
+
+model SystemAdaptation {
+  id               String      @id @default(uuid(7))
+  contentType      ContentType
+  systemId         String?
+  systemName       String?
+  stats            Json        @default("{}")
+  actions          Json        @default("[]")
+  specialAbilities Json        @default("[]")
+  defenses         Json        @default("{}")
+  lootTable        Json        @default("[]")
+
+  creature   LibraryCreature? @relation(fields: [creatureId], references: [id], onDelete: Cascade)
+  creatureId String?
+  item       LibraryItem?     @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  itemId     String?
+  spell      LibrarySpell?    @relation(fields: [spellId], references: [id], onDelete: Cascade)
+  spellId    String?
+
+  @@unique([creatureId, systemId])
+  @@unique([itemId, systemId])
+  @@unique([spellId, systemId])
+}
+
+model MarketplaceLike {
+  id          String   @id @default(uuid(7))
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId      String
+  contentType String
+  contentId   String
+  createdAt   DateTime @default(now())
+
+  @@unique([contentType, contentId, userId])
+}
+
+model MarketplaceReview {
+  id          String   @id @default(uuid(7))
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId      String
+  contentType String
+  contentId   String
+  rating      Int
+  comment     String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([contentType, contentId, userId])
+  @@index([contentType, contentId, createdAt])
+}
