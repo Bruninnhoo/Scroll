@@ -12,5 +12,28 @@ services:
       interval: 5s
       retries: 10
 
+  # Emula o Cloudflare R2 em dev (API S3). Console em http://localhost:9001.
+  minio:
+    image: quay.io/minio/minio
+    command: server /data --console-address ':9001'
+    ports: ['9000:9000', '9001:9001']
+    environment:
+      MINIO_ROOT_USER: scrollforge
+      MINIO_ROOT_PASSWORD: scrollforge
+    volumes: ['miniodata:/data']
+    healthcheck:
+      test: ['CMD', 'mc', 'ready', 'local']
+      interval: 5s
+      retries: 10
+
+  # Cria o bucket uma vez e sai.
+  minio-init:
+    image: quay.io/minio/mc
+    depends_on: { minio: { condition: service_healthy } }
+    entrypoint: >
+      sh -c "mc alias set local http://minio:9000 scrollforge scrollforge &&
+             mc mb --ignore-existing local/scrollforge"
+
 volumes:
   pgdata:
+  miniodata:

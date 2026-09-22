@@ -1,5 +1,7 @@
 packages:
-  - 'apps/*'
+  # apps/web-legacy fica fora do workspace: é só referência até a fase 6 (docs/06 §5).
+  - 'apps/api'
+  - 'apps/web'
   - 'packages/*'
 
 allowBuilds:

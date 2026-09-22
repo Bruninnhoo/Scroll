@@ -567,6 +567,8 @@ Só se houver dados de produção a preservar. Script único `scripts/migrate-mo
 
 ## 4. Plano de migração em fases
 
+**Estado em 2026-09-22:** fases 1 e 2 concluídas (`pnpm test` verde com `docker compose up -d`; presign validado contra o MinIO). Próxima: fase 3.
+
 Cada fase termina com critério de pronto verificável. Ordem escolhida para que cada fase entregue algo testável ponta a ponta e reutilize o que veio antes.
 
 | Fase | Entrega | Critério de pronto |
