@@ -7,6 +7,11 @@ import {
   ImageMimeType,
   InviteCodeStatus,
   CampaignStatus,
+  ContentType,
+  ItemCategory,
+  LibrarySort,
+  LikeTarget,
+  Visibility,
   SchemaFieldType,
   TokenType,
   UploadFolder,
@@ -128,15 +133,19 @@ export const AttributeDefinition = z.object({
 export type AttributeDefinition = z.infer<typeof AttributeDefinition>
 
 // Campo de esquema de criatura/item/magia (creatureSchema, itemSchema, spellSchema).
+// `inputType` (e não `type`) para casar com `AttributeDefinition` e com o seed do doc 07 §4.
 export const SchemaField = z.object({
   key: z.string(),
   label: z.string(),
-  type: SchemaFieldType,
+  inputType: SchemaFieldType,
   required: z.boolean().optional(),
   options: z.array(z.string()).optional(),
   min: z.number().optional(),
   max: z.number().optional(),
+  defaultValue: z.unknown().optional(),
   group: z.string().optional(),
+  category: z.string().optional(), // itens: agrupa por categoria de item
+  hint: z.string().optional(),
 })
 export type SchemaField = z.infer<typeof SchemaField>
 
@@ -226,3 +235,174 @@ export const CampaignCharacterUpdate = z.object({
   token: CharacterToken.optional(),
 })
 export type CampaignCharacterUpdate = z.infer<typeof CampaignCharacterUpdate>
+
+// --- Fase 4: bibliotecas, marketplace e importações ---
+
+const Tags = z.array(z.string().trim().min(1)).max(30).default([])
+
+export const LibraryInput = z.object({
+  name: z.string().trim().min(1, 'Nome é obrigatório'),
+  description: z.string().nullable().optional(),
+  thumbnailKey: z.string().nullable().optional(),
+  iconKey: z.string().nullable().optional(),
+  systemId: z.string().uuid().nullable().optional(), // nulo = biblioteca genérica
+  visibility: Visibility.default('public'),
+  tags: Tags,
+})
+export type LibraryInput = z.infer<typeof LibraryInput>
+
+export const LibraryUpdate = LibraryInput.partial()
+export type LibraryUpdate = z.infer<typeof LibraryUpdate>
+
+// RF-B05. `systemId=generic` filtra bibliotecas sem sistema; `tags` é csv com match exato.
+export const LibraryQuery = z.object({
+  page: z.coerce.number().int().min(1).default(1),
+  perPage: z.coerce.number().int().min(1).max(100).default(20),
+  sort: LibrarySort.default('newest'),
+  q: z.string().trim().min(1).optional(),
+  systemId: z.string().optional(),
+  tags: z.string().optional(),
+  creatorId: z.string().uuid().optional(),
+  liked: z.enum(['true', 'false']).optional(),
+})
+export type LibraryQuery = z.infer<typeof LibraryQuery>
+
+export const ContentQuery = LibraryQuery.pick({ page: true, perPage: true, q: true, tags: true })
+export type ContentQuery = z.infer<typeof ContentQuery>
+
+// RF-B02/B03: `stats` é dirigido pelo schema do sistema; o resto é livre por design.
+export const SystemAdaptationInput = z.object({
+  systemId: z.string().uuid().nullable().optional(),
+  systemName: z.string().nullable().optional(),
+  stats: z.record(z.unknown()).default({}),
+  actions: z.array(z.record(z.unknown())).default([]),
+  specialAbilities: z.array(z.record(z.unknown())).default([]),
+  defenses: z.record(z.unknown()).default({}),
+  lootTable: z.array(z.record(z.unknown())).default([]),
+})
+export type SystemAdaptationInput = z.infer<typeof SystemAdaptationInput>
+
+const contentBase = {
+  name: z.string().trim().min(1, 'Nome é obrigatório'),
+  description: z.string().nullable().optional(),
+  thumbnailKey: z.string().nullable().optional(),
+  tags: Tags,
+  visibility: Visibility.default('public'),
+}
+const adaptations = { systemAdaptations: z.array(SystemAdaptationInput).default([]) }
+
+export const LibraryCreatureInput = z.object({
+  ...contentBase,
+  ...adaptations,
+  lore: z.string().nullable().optional(),
+  visualDescription: z.string().nullable().optional(),
+  personality: z.string().nullable().optional(),
+  token: CharacterToken.default({}),
+  size: z.number().int().min(1).max(4).default(1),
+})
+
+export const LibraryItemInput = z.object({
+  ...contentBase,
+  ...adaptations,
+  category: ItemCategory.nullable().optional(),
+  starterItem: z.boolean().default(false),
+})
+
+export const LibrarySpellInput = z.object({ ...contentBase, ...adaptations })
+
+export const LibraryMapInput = z.object({
+  ...contentBase,
+  imageKey: z.string().min(1, 'Imagem é obrigatória'),
+  gridType: GridType.default('square'),
+  gridCellSizePx: z.number().int().min(20).max(200).default(70),
+})
+
+/** Um schema por `contentType` (C4: sempre singular). */
+export const ContentInput = {
+  creature: LibraryCreatureInput,
+  item: LibraryItemInput,
+  spell: LibrarySpellInput,
+  map: LibraryMapInput,
+} as const
+
+export const ContentUpdate = {
+  creature: LibraryCreatureInput.partial(),
+  item: LibraryItemInput.partial(),
+  spell: LibrarySpellInput.partial(),
+  map: LibraryMapInput.partial(),
+} as const
+
+// RF-B07 / RN-12: uma curtida e uma avaliação por usuário por conteúdo.
+export const LikeInput = z.object({ contentType: LikeTarget.default('library'), contentId: z.string().uuid() })
+export type LikeInput = z.infer<typeof LikeInput>
+
+export const ReviewInput = z.object({
+  contentType: LikeTarget.default('library'),
+  contentId: z.string().uuid(),
+  rating: z.number().int().min(1, 'Nota deve ser entre 1 e 5').max(5, 'Nota deve ser entre 1 e 5'),
+  comment: z.string().nullable().optional(),
+})
+export type ReviewInput = z.infer<typeof ReviewInput>
+
+export const ReviewUpdate = ReviewInput.pick({ rating: true, comment: true }).partial()
+export type ReviewUpdate = z.infer<typeof ReviewUpdate>
+
+export const ReviewQuery = z.object({
+  contentType: LikeTarget.default('library'),
+  contentId: z.string().uuid(),
+  page: z.coerce.number().int().min(1).default(1),
+  perPage: z.coerce.number().int().min(1).max(100).default(20),
+})
+export type ReviewQuery = z.infer<typeof ReviewQuery>
+
+// RF-M04 / C12: `customName` e `overrides` são aplicados na cópia da biblioteca privada.
+export const CampaignImportInput = z.object({
+  contentType: ContentType,
+  contentId: z.string().uuid(),
+  customName: z.string().trim().min(1).nullable().optional(),
+  overrides: z.record(z.unknown()).nullable().optional(),
+})
+export type CampaignImportInput = z.infer<typeof CampaignImportInput>
+
+// RF-M01: biblioteca inteira ou itens selecionados.
+export const ImportLibraryInput = z
+  .object({
+    libraryId: z.string().uuid(),
+    mode: z.enum(['full', 'partial']).default('full'),
+    itemIds: z.array(z.object({ type: ContentType, id: z.string().uuid() })).default([]),
+  })
+  .refine((v) => v.mode === 'full' || v.itemIds.length > 0, {
+    message: 'Selecione ao menos um item para importar.',
+    path: ['itemIds'],
+  })
+export type ImportLibraryInput = z.infer<typeof ImportLibraryInput>
+
+// RF-M06: só o Mestre marca item inicial.
+export const ImportUpdate = z.object({
+  starter: z.boolean().optional(),
+  starterQuantity: z.number().int().min(1, 'Quantidade deve ser no mínimo 1').nullable().optional(),
+})
+export type ImportUpdate = z.infer<typeof ImportUpdate>
+
+export const InventoryInput = z.object({
+  importId: z.string().uuid(),
+  quantity: z.number().int().min(1, 'Quantidade deve ser no mínimo 1').default(1),
+})
+export type InventoryInput = z.infer<typeof InventoryInput>
+
+export const InventoryUpdate = z.object({
+  equipped: z.boolean().optional(),
+  quantity: z.number().int().min(1, 'Quantidade deve ser no mínimo 1').optional(),
+  notes: z.string().nullable().optional(),
+})
+export type InventoryUpdate = z.infer<typeof InventoryUpdate>
+
+// RF-I04: título até 200 caracteres.
+export const JournalInput = z.object({
+  title: z.string().trim().min(1, 'Título é obrigatório.').max(200, 'Título deve ter no máximo 200 caracteres'),
+  content: z.string().default(''),
+})
+export type JournalInput = z.infer<typeof JournalInput>
+
+export const JournalUpdate = JournalInput.partial().extend({ pinned: z.boolean().optional() })
+export type JournalUpdate = z.infer<typeof JournalUpdate>

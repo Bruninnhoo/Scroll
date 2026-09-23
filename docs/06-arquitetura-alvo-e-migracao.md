@@ -567,7 +567,9 @@ Só se houver dados de produção a preservar. Script único `scripts/migrate-mo
 
 ## 4. Plano de migração em fases
 
-**Estado em 2026-09-22:** fases 1, 2 e 3 concluídas (`pnpm test` verde com `docker compose up -d`; presign validado contra o MinIO). Próxima: fase 4.
+**Estado em 2026-09-22:** fases 1 a 4 concluídas (`pnpm test` verde com `docker compose up -d`; presign validado contra o MinIO). Próxima: fase 5.
+
+Decisões tomadas na fase 4, além do contrato v2: `SystemAdaptation` fica polimórfica mesmo (3 FKs opcionais) — uma tabela por tipo só duplicaria as cinco colunas `jsonb`; os quatro tipos de conteúdo compartilham um único módulo de rotas dirigido por tabela (`CONTENT` em `libraries/service.ts`), porque só mudam tabela, FK da adaptação e schema de validação; RN-13 vale igual para `private` e `unlisted` (ambas 404 para terceiros), então `unlisted` hoje só se diferencia de `private` se voltarmos a expor link direto; `likesCount`/`reviewsCount`/`reviewsAvg` são recontados a cada curtida ou avaliação, não incrementados; a cópia na biblioteca privada é quem recebe `customName`/`overrides`, e `overrides` só alcança colunas que a cópia já tem; `SchemaField` usa `inputType` (não `type`), alinhado a `AttributeDefinition` e ao seed do doc 07 §4.
 
 Decisões tomadas na fase 3, além do contrato v2: o dono entra em `campaign_members` com `role: 'gm'`, e `memberCount` conta só `player` para preservar a semântica de `maxPlayers`; sair da campanha leva junto o personagem do jogador; RF-P03 (token nos tabuleiros) fica para a fase 5, junto com o board.
 
@@ -591,7 +593,7 @@ Estimativa relativa de esforço: fases 1–2 pequenas; 3–4 médias; 5 média-a
 | Risco | Mitigação |
 |---|---|
 | `CampaignDetail` (1.708 linhas) e `Board` (1.288) concentram regras não documentadas em detalhe | Docs 03/04 listam as regras; portar em partes (abas/painéis) com smoke test por parte |
-| Modelagem de `SystemAdaptation` polimórfica em Prisma (3 FKs opcionais) | Alternativa: uma tabela por tipo; decidir na fase 4 |
+| Modelagem de `SystemAdaptation` polimórfica em Prisma (3 FKs opcionais) | ~~Decidir na fase 4~~ — resolvido na fase 4: mantida polimórfica |
 | Lock otimista do tabuleiro muda o protocolo do socket (C11) | Cliente envia `baseVersion`; servidor responde `state:init` em conflito; testar com 2 clientes |
 | Perda de comportamento não capturado | Manter os repositórios antigos como referência até o fim da fase 7 |
 

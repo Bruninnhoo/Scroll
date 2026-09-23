@@ -6,9 +6,14 @@ import Fastify from 'fastify'
 import { registerErrorHandler } from './lib/errors.js'
 import authRoutes from './modules/auth/routes.js'
 import campaignCharactersRoutes from './modules/campaign-characters/routes.js'
+import campaignImportsRoutes from './modules/campaign-imports/routes.js'
 import campaignsRoutes from './modules/campaigns/routes.js'
 import characterTemplatesRoutes from './modules/character-templates/routes.js'
+import inventoryRoutes from './modules/inventory/routes.js'
 import inviteCodesRoutes from './modules/invite-codes/routes.js'
+import journalRoutes from './modules/journal/routes.js'
+import librariesRoutes from './modules/libraries/routes.js'
+import marketplaceRoutes from './modules/marketplace/routes.js'
 import rpgSystemsRoutes from './modules/rpg-systems/routes.js'
 import uploadsRoutes from './modules/uploads/routes.js'
 import usersRoutes from './modules/users/routes.js'
@@ -40,6 +45,11 @@ export async function buildApp() {
       await api.register(characterTemplatesRoutes)
       await api.register(campaignsRoutes)
       await api.register(campaignCharactersRoutes)
+      await api.register(campaignImportsRoutes)
+      await api.register(inventoryRoutes)
+      await api.register(journalRoutes)
+      await api.register(librariesRoutes)
+      await api.register(marketplaceRoutes)
       await api.register(uploadsRoutes)
     },
     { prefix: '/api/v1' },
