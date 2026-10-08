@@ -4,6 +4,7 @@ import type { FastifyPluginAsync } from 'fastify'
 import { AppError } from '../../lib/errors.js'
 import { json, prisma } from '../../lib/prisma.js'
 import { presignGet } from '../../lib/r2.js'
+import { ensurePlayerTokens } from '../board/service.js'
 import { assertWritable, loadAccess } from '../campaigns/service.js'
 
 const withOwner = { template: { include: { system: true } } }
@@ -142,7 +143,12 @@ const campaignCharactersRoutes: FastifyPluginAsync = async (app) => {
       return created
     })
 
-    // ponytail: RF-P03 (token nos tabuleiros das sessões abertas) entra na fase 5, com o board.
+    // RF-P03: o personagem ganha token no tabuleiro de toda sessão ainda aberta.
+    const open = await prisma.session.findMany({
+      where: { campaignId: access.campaign.id, status: { in: ['scheduled', 'active'] } },
+    })
+    for (const session of open) await ensurePlayerTokens(app.board, session, [row], req.user.sub)
+
     return reply.status(201).send(await toJson(row, req.user.sub, null, true))
   })
 

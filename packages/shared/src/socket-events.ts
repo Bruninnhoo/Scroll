@@ -34,7 +34,7 @@ export interface ChatMessage {
 export interface ServerToClient {
   // também é a resposta a patch/push defasado (C11)
   'state:init': (p: { state: BoardState; version: number }) => void
-  'token:moved': (p: { tokenId: string; x: number; y: number; movedBy: string }) => void
+  'token:moved': (p: { tokenId: string; x: number; y: number; movedBy: string; version: number }) => void
   'state:patched': (p: { patch: Partial<BoardState>; version: number; from: string }) => void
   'state:synced': (p: { state: BoardState; version: number; fromUserId: string }) => void
   'chat:receive': (p: ChatMessage) => void

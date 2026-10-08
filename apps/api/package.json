@@ -27,11 +27,13 @@
     "argon2": "^0.41.1",
     "fastify": "^5.2.0",
     "fastify-plugin": "^5.0.1",
+    "socket.io": "^4.8.4",
     "zod": "^3.23.8"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",
     "prisma": "^6.1.0",
+    "socket.io-client": "^4.8.4",
     "tsx": "^4.19.2",
     "typescript": "^5.6.0",
     "vitest": "^2.1.9"

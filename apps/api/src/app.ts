@@ -5,6 +5,8 @@ import rateLimit from '@fastify/rate-limit'
 import Fastify from 'fastify'
 import { registerErrorHandler } from './lib/errors.js'
 import authRoutes from './modules/auth/routes.js'
+import boardRoutes from './modules/board/routes.js'
+import boardSocket from './modules/board/socket.js'
 import campaignCharactersRoutes from './modules/campaign-characters/routes.js'
 import campaignImportsRoutes from './modules/campaign-imports/routes.js'
 import campaignsRoutes from './modules/campaigns/routes.js'
@@ -15,6 +17,8 @@ import journalRoutes from './modules/journal/routes.js'
 import librariesRoutes from './modules/libraries/routes.js'
 import marketplaceRoutes from './modules/marketplace/routes.js'
 import rpgSystemsRoutes from './modules/rpg-systems/routes.js'
+import scenesRoutes from './modules/scenes/routes.js'
+import sessionsRoutes from './modules/sessions/routes.js'
 import uploadsRoutes from './modules/uploads/routes.js'
 import usersRoutes from './modules/users/routes.js'
 import auth from './plugins/auth.js'
@@ -32,6 +36,7 @@ export async function buildApp() {
     allowList: () => process.env.RATE_LIMIT === 'off',
   })
   await app.register(auth)
+  await app.register(boardSocket) // C11: Socket.IO /board no mesmo servidor
   registerErrorHandler(app)
 
   app.get('/health', async () => ({ ok: true, uptime: process.uptime() }))
@@ -48,6 +53,9 @@ export async function buildApp() {
       await api.register(campaignImportsRoutes)
       await api.register(inventoryRoutes)
       await api.register(journalRoutes)
+      await api.register(sessionsRoutes)
+      await api.register(scenesRoutes)
+      await api.register(boardRoutes)
       await api.register(librariesRoutes)
       await api.register(marketplaceRoutes)
       await api.register(uploadsRoutes)

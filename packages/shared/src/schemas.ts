@@ -53,7 +53,7 @@ export const ApiError = z.object({
 export type ApiError = z.infer<typeof ApiError>
 
 // Dados do doc 02 §3; rolagem resolvida no servidor (C16).
-export const DiceNotation = z.string().regex(/^\d{1,2}d(4|6|8|10|12|20|100)([+-]\d{1,3})?$/)
+export const DiceNotation = z.string().regex(/^[1-9]\d?d(4|6|8|10|12|20|100)([+-]\d{1,3})?$/)
 
 // --- Fase 2: identidade ---
 // C6 camelCase, C2 sem wrapper, C17 email normalizado.
@@ -406,3 +406,61 @@ export type JournalInput = z.infer<typeof JournalInput>
 
 export const JournalUpdate = JournalInput.partial().extend({ pinned: z.boolean().optional() })
 export type JournalUpdate = z.infer<typeof JournalUpdate>
+
+// --- Fase 5: sessões, cenas e tabuleiro ---
+
+/** C10: board state de sessão sem estado salvo. */
+export const EMPTY_BOARD_STATE: BoardState = {
+  grid: { type: 'square', cellSizePx: 70, visible: true },
+  mapImageKey: null,
+  tokens: [],
+}
+
+// RF-Se01: tudo opcional; `sessionNumber` é do servidor.
+export const SessionInput = z.object({
+  title: z.string().trim().nullable().optional(),
+  summary: z.string().nullable().optional(),
+  scheduledAt: z.string().datetime({ offset: true }).nullable().optional(),
+})
+export type SessionInput = z.infer<typeof SessionInput>
+
+export const SessionUpdate = SessionInput
+export type SessionUpdate = z.infer<typeof SessionUpdate>
+
+const CellSize = z.number().int().min(20).max(200)
+
+// doc 02 §2.9.1 com colunas planas (doc 06 §3).
+export const SceneTokenInput = z.object({
+  type: TokenType.default('creature'),
+  label: z.string().trim().min(1, 'Nome do token é obrigatório'),
+  characterId: z.string().uuid().nullable().optional(),
+  importId: z.string().uuid().nullable().optional(),
+  size: z.number().int().min(1).max(4).default(1),
+  visibleTo: z.string().default('all'),
+  thumbnailKey: z.string().nullable().optional(),
+  x: z.number().int().default(0),
+  y: z.number().int().default(0),
+  combatState: z.object({ hpCurrent: z.number().int(), hpMax: z.number().int() }).nullable().optional(),
+})
+export type SceneTokenInput = z.infer<typeof SceneTokenInput>
+
+export const SceneTokenUpdate = SceneTokenInput.omit({ type: true, characterId: true, importId: true }).partial()
+export type SceneTokenUpdate = z.infer<typeof SceneTokenUpdate>
+
+export const SceneInput = z.object({
+  name: z.string().trim().min(1).optional(), // default "Cena N"
+  mapImageKey: z.string().nullable().optional(),
+  gridType: GridType.optional(),
+  gridCellSizePx: CellSize.optional(),
+  spawnX: z.number().int().optional(),
+  spawnY: z.number().int().optional(),
+  settings: z.record(z.unknown()).optional(),
+})
+export type SceneInput = z.infer<typeof SceneInput>
+
+// `tokens` substitui a lista inteira (RF-T04: salvar a cena antes de trocar).
+export const SceneUpdate = SceneInput.extend({
+  position: z.number().int().min(0).optional(),
+  tokens: z.array(SceneTokenInput).optional(),
+})
+export type SceneUpdate = z.infer<typeof SceneUpdate>

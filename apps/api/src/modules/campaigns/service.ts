@@ -36,8 +36,8 @@ export async function loadAccess(campaignId: string, userId: string): Promise<Ca
   return { campaign, isOwner }
 }
 
-export function assertGM(access: CampaignAccess) {
-  if (!access.isOwner) throw new AppError(403, 'Apenas o mestre pode realizar esta ação.', 'forbidden')
+export function assertGM(access: CampaignAccess, message = 'Apenas o mestre pode realizar esta ação.') {
+  if (!access.isOwner) throw new AppError(403, message, 'forbidden')
 }
 
 /** RN-02: `finished` e `archived` são somente leitura. */
