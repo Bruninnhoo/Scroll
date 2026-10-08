@@ -1,0 +1,80 @@
+/* ===== SKELETON LOADERS ===== */
+@keyframes skeletonPulse {
+
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+
+  50% {
+    opacity: 0.65;
+  }
+}
+
+.skeleton-banner,
+.skeleton-portrait,
+.skeleton-line,
+.skeleton-badge {
+  background: linear-gradient(90deg, var(--bg-elevated), var(--bg-card), var(--bg-elevated));
+  border-radius: 2px;
+  animation: skeletonPulse 1.8s ease infinite;
+}
+
+.camp-card-skeleton {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-faint);
+  overflow: hidden;
+}
+
+.camp-card-skeleton .skeleton-banner {
+  width: 100%;
+  aspect-ratio: 16/9;
+  border-radius: 0;
+  border-bottom: 1px solid rgba(201, 168, 76, 0.06);
+}
+
+.char-card-skeleton {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-faint);
+  padding: 1.25rem;
+}
+
+.skeleton-portrait {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.skeleton-line {
+  height: 10px;
+  border-radius: 4px;
+  margin-bottom: 0.5rem;
+}
+
+.skeleton-line-lg {
+  width: 70%;
+}
+
+.skeleton-line-sm {
+  width: 50%;
+}
+
+.skeleton-line-xs {
+  width: 30%;
+}
+
+.skeleton-badges {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.skeleton-badge {
+  height: 18px;
+  width: 60px;
+  border-radius: 3px;
+}

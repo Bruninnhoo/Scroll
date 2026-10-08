@@ -1,0 +1,30 @@
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .char-attr-grid.six-col {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .char-attr-grid.four-col {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .char-stats-grid.six-col {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .char-stats-grid.four-col {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

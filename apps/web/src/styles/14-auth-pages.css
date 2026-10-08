@@ -1,0 +1,13 @@
+/* ===== AUTH PAGES (BASE) ===== */
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background:
+    radial-gradient(ellipse 90% 50% at 50% 100%, rgba(139, 51, 34, 0.13) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 50% 0%, rgba(25, 10, 40, 0.6) 0%, transparent 70%),
+    var(--bg-void);
+  position: relative;
+}

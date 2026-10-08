@@ -1,0 +1,83 @@
+/* ===== ITEM SHEET ===== */
+.item-sheet-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.6rem;
+}
+
+@media (min-width: 480px) {
+  .item-sheet-stats-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 640px) {
+  .item-sheet-stats-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.item-sheet-stat-box {
+  min-width: 0;
+  max-width: none;
+  padding: 0.6rem 0.75rem;
+}
+
+.item-sheet-stat-key {
+  word-break: break-word;
+  overflow-wrap: break-word;
+  letter-spacing: 0.04em;
+  font-size: 0.58rem;
+  text-align: center;
+  width: 100%;
+  line-height: 1.3;
+  color: var(--text-secondary);
+}
+
+.item-sheet-stat-value {
+  font-size: 0.92rem;
+  word-break: break-word;
+  overflow-wrap: break-word;
+  line-height: 1.25;
+  text-align: center;
+}
+
+/* Badges com destaque âmbar */
+.item-sheet-badge {
+  font-size: 0.7rem;
+  font-family: var(--font-heading);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+  border: 1px solid rgba(201, 168, 76, 0.35);
+  border-radius: 3px;
+  padding: 0.2rem 0.6rem;
+  background: rgba(201, 168, 76, 0.12);
+  white-space: nowrap;
+}
+
+/* ── Divisor de seção ────────────────────────────────────────────────────── */
+.creature-sheet-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+
+.creature-sheet-divider::before,
+.creature-sheet-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border-subtle);
+}
+
+.creature-sheet-divider-label {
+  font-family: var(--font-heading);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  white-space: nowrap;
+}

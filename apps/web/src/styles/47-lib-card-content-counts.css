@@ -1,0 +1,20 @@
+/* ===== LIB CARD CONTENT COUNTS ===== */
+.lib-card-counts {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.lib-card-count-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.lib-card-count-icon {
+  font-size: 0.78rem;
+  opacity: 0.7;
+}

@@ -1,0 +1,1085 @@
+/* ===== CROP MODAL ===== */
+.crop-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(6, 3, 5, 0.85);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.crop-modal {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg, 0.75rem);
+  width: 100%;
+  max-width: 780px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.crop-modal-header {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--border-faint);
+}
+
+.crop-modal-title {
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+}
+
+.crop-modal-res {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.crop-modal-canvas-area {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 5;
+  background: #000;
+}
+
+.crop-modal-controls {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1rem 1.25rem;
+  border-top: 1px solid var(--border-faint);
+}
+
+.crop-zoom-label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-family: var(--font-heading);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  flex: 1;
+}
+
+.crop-zoom-slider {
+  flex: 1;
+  accent-color: var(--gold);
+}
+
+.crop-modal-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* Controles do modal de ícone: empilhados para caber no modal estreito */
+.crop-modal-controls--icon {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.75rem;
+}
+
+.crop-modal-controls--icon .crop-zoom-label {
+  flex: unset;
+}
+
+.crop-modal-controls--icon .crop-modal-actions {
+  justify-content: flex-end;
+}
+
+/* Uploads row (banner + icon lado a lado) */
+.lib-uploads-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1rem;
+  align-items: start;
+  margin-bottom: 1.5rem;
+}
+
+.lib-upload-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.lib-upload-label {
+  font-family: var(--font-heading);
+  font-size: 0.7rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.lib-upload-res {
+  font-family: var(--font-body, inherit);
+  color: var(--text-muted);
+  opacity: 0.6;
+  font-size: 0.65rem;
+  text-transform: none;
+  letter-spacing: 0;
+  margin-left: 0.35rem;
+}
+
+/* Zona de upload do ícone */
+.lib-icon-upload {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  border-radius: var(--radius);
+  border: 2px dashed var(--border-subtle);
+  overflow: hidden;
+  cursor: pointer;
+  background: var(--bg-elevated);
+  transition: border-color var(--t-base);
+}
+
+.lib-icon-upload:hover {
+  border-color: var(--gold-dim);
+}
+
+.lib-icon-preview-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Ícone sobreposto no canto inferior esquerdo do banner — espelha lib-card-icon */
+.lib-icon-upload--overlay {
+  position: absolute;
+  bottom: -1.5rem;
+  left: 1rem;
+  width: 7rem;
+  height: 7rem;
+  border-radius: 50%;
+  border: 3px solid var(--bg-card);
+  background: var(--bg-elevated);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+  z-index: 2;
+  /* reset do quadrado herdado */
+  border-radius: 50%;
+}
+
+.lib-icon-upload--overlay:hover {
+  border-color: var(--gold-dim);
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.6);
+}
+
+.lib-icon-overlay-text {
+  font-family: var(--font-heading);
+  font-size: 0.6rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+}
+
+.lib-thumb-remove--sm {
+  top: 0.15rem !important;
+  right: 0.15rem !important;
+  width: 1.2rem !important;
+  height: 1.2rem !important;
+  font-size: 0.7rem !important;
+}
+
+.lib-thumb-empty--icon {
+  gap: 0.15rem;
+}
+
+.lib-thumb-empty-icon--sm {
+  font-size: 1.25rem;
+  opacity: 0.4;
+}
+
+.lib-icon-empty-label {
+  font-family: var(--font-heading);
+  font-size: 0.58rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  opacity: 0.7;
+  text-align: center;
+  line-height: 1.2;
+}
+
+/* Seletor de tamanho (casas no tabuleiro) */
+.lib-size-selector {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.lib-size-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  background: var(--bg-elevated);
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+  min-width: 52px;
+}
+
+.lib-size-btn:hover {
+  border-color: var(--gold-dim);
+}
+
+.lib-size-btn.active {
+  border-color: var(--gold);
+  background: rgba(201, 168, 76, 0.1);
+}
+
+.lib-size-grid {
+  display: grid;
+  gap: 2px;
+}
+
+.lib-size-btn:nth-child(1) .lib-size-grid {
+  grid-template-columns: repeat(1, 10px);
+}
+
+.lib-size-btn:nth-child(2) .lib-size-grid {
+  grid-template-columns: repeat(2, 8px);
+}
+
+.lib-size-btn:nth-child(3) .lib-size-grid {
+  grid-template-columns: repeat(3, 7px);
+}
+
+.lib-size-btn:nth-child(4) .lib-size-grid {
+  grid-template-columns: repeat(4, 6px);
+}
+
+.lib-size-cell {
+  aspect-ratio: 1;
+  background: var(--border-subtle);
+  border-radius: 1px;
+  transition: background 0.15s;
+}
+
+.lib-size-btn.active .lib-size-cell {
+  background: var(--gold-dim);
+}
+
+.lib-size-label {
+  font-family: var(--font-heading);
+  font-size: 0.62rem;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.lib-size-btn.active .lib-size-label {
+  color: var(--gold-bright);
+}
+
+/* Layout Arte | Token lado a lado */
+/* ── Layout duas colunas da aba Casca ─────────────────── */
+.lib-creature-casca-layout {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.lib-creature-left-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  position: sticky;
+  top: 1rem;
+}
+
+.lib-creature-right-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Wrapper Arte + Token sobreposto */
+.lib-creature-art-wrap {
+  position: relative;
+  width: 100%;
+  border-radius: var(--radius);
+  overflow: visible;
+  /* permite que o popover do token transborde */
+}
+
+/* Token flutuando sobre a arte — canto inferior esquerdo */
+.lib-creature-token-overlay {
+  position: absolute;
+  bottom: 0.75rem;
+  left: 0.75rem;
+  z-index: 10;
+}
+
+/* Fade suave do token ao passar o mouse na arte */
+.lib-creature-art-wrap .token-editor {
+  transition: opacity 0.55s ease;
+}
+
+.lib-creature-art-wrap:hover .token-editor:not(:hover) .token-editor-thumb:not(.token-editor-thumb--open) {
+  opacity: 0.3;
+}
+
+/* Quando popover está aberto, garante visibilidade total */
+.lib-creature-art-wrap .token-editor-thumb--open,
+.lib-creature-art-wrap:hover .token-editor:hover .token-editor-thumb {
+  opacity: 1 !important;
+}
+
+/* Nome da criatura — input de título */
+.creature-name-input {
+  font-family: var(--font-heading) !important;
+  font-size: 1.4rem !important;
+  letter-spacing: 0.03em !important;
+  padding: 0.7rem 1rem !important;
+  color: var(--text-primary) !important;
+}
+
+.creature-name-input::placeholder {
+  opacity: 0.35;
+}
+
+/* Botão de submit destacado */
+.creature-submit-btn {
+  padding: 0.65rem 2rem !important;
+  font-size: 0.88rem !important;
+  letter-spacing: 0.08em !important;
+}
+
+/* Sub-label inline no label */
+.lib-label-sub {
+  font-weight: 400;
+  opacity: 0.55;
+  margin-left: 0.35rem;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.78em;
+}
+
+/* Responsivo: empilha em ecrãs pequenos */
+@media (max-width: 800px) {
+  .lib-creature-casca-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .lib-creature-left-col {
+    position: static;
+  }
+}
+
+/* Arte do monstro — upload quadrado */
+.lib-art-upload {
+  position: relative;
+  width: 160px;
+  height: 160px;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius);
+  border: 2px dashed var(--border-subtle);
+  overflow: hidden;
+  cursor: pointer;
+  background: var(--bg-elevated);
+  transition: border-color var(--t-base);
+}
+
+.lib-art-upload:hover {
+  border-color: var(--gold-dim);
+}
+
+/* Variante que preenche o wrapper (sem tamanho fixo) */
+.lib-art-upload--card {
+  width: 100%;
+  height: auto;
+  /* overflow: hidden apenas no próprio upload, não corta overlay externo */
+}
+
+.lib-art-preview-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Tamanho do modal de recorte do ícone */
+.crop-modal--icon {
+  max-width: 420px;
+}
+
+.crop-modal-canvas-area--icon {
+  aspect-ratio: 1 / 1;
+}
+
+/* Ícone no card */
+.lib-card-icon {
+  position: absolute;
+  bottom: 0.5rem;
+  left: 0.5rem;
+  width: 6rem;
+  height: 6rem;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid var(--bg-card);
+  box-shadow: var(--shadow-sm, 0 1px 4px rgba(0, 0, 0, 0.4));
+}
+
+.lib-card-icon-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Banner da página de detalhe */
+.lib-detail-banner {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 5;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--bg-elevated);
+  margin-bottom: 0;
+}
+
+.lib-detail-banner-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.lib-detail-banner-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  opacity: 0.15;
+  color: var(--gold);
+}
+
+.lib-detail-banner-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 40%, rgba(6, 3, 5, 0.55) 100%);
+  pointer-events: none;
+}
+
+/* Ícone na página de detalhe (avatar sobre o banner) */
+.lib-detail-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.75rem;
+  padding: 1.5rem 0;
+  margin-top: -5rem;
+  position: relative;
+}
+
+.lib-detail-icon {
+  flex-shrink: 0;
+  width: 9rem;
+  height: 9rem;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 4px solid var(--bg-base, #060305);
+  box-shadow: var(--shadow-md);
+  background: var(--bg-elevated);
+}
+
+.lib-detail-icon-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lib-detail-icon-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  opacity: 0.25;
+  color: var(--gold);
+}
+
+/* ── Creature row — clickable variant ────────────────────────────────────── */
+.lib-content-row--clickable {
+  cursor: pointer;
+}
+
+.lib-content-row--clickable:hover {
+  border-color: var(--border-default);
+  background: rgba(201, 168, 76, 0.04);
+}
+
+.lib-content-row--clickable:focus-visible {
+  outline: 2px solid var(--gold-dim);
+  outline-offset: 2px;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   CREATURE SHEET MODAL
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* Overlay */
+.creature-sheet-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  overflow-y: auto;
+  background: rgba(0, 0, 0, 0.88);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  padding: 2rem 1rem 4rem;
+}
+
+/* Folha / card principal */
+.creature-sheet-card {
+  position: relative;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 2.5rem 2.25rem 2.5rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-default);
+  border-radius: 6px;
+  box-shadow:
+    0 24px 80px rgba(0, 0, 0, 0.75),
+    0 0 0 1px var(--border-faint),
+    inset 0 1px 0 rgba(201, 168, 76, 0.08);
+}
+
+/* Textura sutil — camada interna */
+.creature-sheet-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+  background: radial-gradient(ellipse at 50% 0%, rgba(201, 168, 76, 0.04) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+/* Botão fechar */
+.creature-sheet-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 2rem;
+  height: 2rem;
+  background: none;
+  border: 1px solid var(--border-subtle);
+  border-radius: 50%;
+  color: var(--text-secondary);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color var(--t-fast), color var(--t-fast), background var(--t-fast);
+  z-index: 1;
+}
+
+.creature-sheet-close:hover {
+  border-color: var(--gold-dim);
+  color: var(--gold);
+  background: rgba(201, 168, 76, 0.06);
+}
+
+/* ── Cabeçalho ─────────────────────────────────────────────────────────── */
+.creature-sheet-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.5rem;
+  margin-bottom: 0;
+}
+
+/* Token circular */
+.creature-sheet-token {
+  flex-shrink: 0;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  border: 3px solid var(--gold-dim);
+  overflow: hidden;
+  background: var(--bg-elevated);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 18px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(201, 168, 76, 0.1);
+}
+
+.creature-sheet-token-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.creature-sheet-token-placeholder {
+  font-size: 2.25rem;
+  opacity: 0.35;
+  color: var(--gold-dim);
+}
+
+/* Info do cabeçalho */
+.creature-sheet-header-info {
+  flex: 1;
+  min-width: 0;
+  padding-top: 0.25rem;
+}
+
+.creature-sheet-name {
+  font-family: var(--font-heading);
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--text-bright);
+  letter-spacing: 0.04em;
+  line-height: 1.15;
+  margin-bottom: 0.5rem;
+}
+
+.creature-sheet-header-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 0.6rem;
+}
+
+.creature-sheet-size-label {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  font-family: var(--font-heading);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.creature-sheet-size-label strong {
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.creature-sheet-system-badge {
+  font-size: 0.72rem;
+  font-family: var(--font-heading);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold-dim);
+  border: 1px solid var(--border-subtle);
+  border-radius: 3px;
+  padding: 0.15rem 0.5rem;
+  background: rgba(201, 168, 76, 0.05);
+}
+
+.creature-sheet-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+/* Linha ornamental */
+.creature-sheet-ornament {
+  height: 1px;
+  margin: 1.5rem 0 1.5rem;
+  background: linear-gradient(90deg,
+      transparent 0%,
+      var(--gold-dim) 20%,
+      var(--gold) 50%,
+      var(--gold-dim) 80%,
+      transparent 100%);
+  opacity: 0.55;
+}
+
+/* ── Seção narrativa ────────────────────────────────────────────────────── */
+.creature-sheet-narrative {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-bottom: 1.75rem;
+}
+
+.creature-sheet-narrative-block {
+  background: rgba(0, 0, 0, 0.2);
+  border-left: 2px solid var(--gold-dim);
+  border-radius: 0 4px 4px 0;
+  padding: 0.9rem 1.1rem;
+}
+
+.creature-sheet-narrative-title {
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.4rem;
+}
+
+.creature-sheet-narrative-text {
+  font-family: var(--font-body);
+  font-size: 0.93rem;
+  color: var(--text-primary);
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+/* ── Mecânicas ──────────────────────────────────────────────────────────── */
+.creature-sheet-mechanics {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.creature-sheet-mechanics-header {
+  margin-bottom: 1.25rem;
+}
+
+.creature-sheet-mechanics-title {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+/* Adaptação de sistema */
+.creature-sheet-adaptation {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding-bottom: 1.5rem;
+}
+
+.creature-sheet-adaptation+.creature-sheet-adaptation {
+  border-top: 1px solid var(--border-faint);
+  padding-top: 1.5rem;
+}
+
+.creature-sheet-system-name {
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-dim);
+  margin-bottom: -0.5rem;
+}
+
+/* ── Grade de stats ─────────────────────────────────────────────────────── */
+.creature-sheet-stats-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.creature-sheet-stat-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  min-width: 64px;
+  flex: 1 1 64px;
+  max-width: 100px;
+  padding: 0.55rem 0.5rem 0.5rem;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 4px;
+  text-align: center;
+}
+
+.creature-sheet-stat-key {
+  font-family: var(--font-heading);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  line-height: 1.2;
+}
+
+.creature-sheet-stat-value {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-bright);
+  line-height: 1;
+}
+
+/* ── Divisor de seção ────────────────────────────────────────────────────── */
+.creature-sheet-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+
+.creature-sheet-divider::before,
+.creature-sheet-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border-subtle);
+}
+
+.creature-sheet-divider-label {
+  font-family: var(--font-heading);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  white-space: nowrap;
+}
+
+/* Bloco genérico de sub-seção */
+.creature-sheet-block {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Ações ──────────────────────────────────────────────────────────────── */
+.creature-sheet-actions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.creature-sheet-action-card {
+  padding: 0.75rem 0.9rem;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-faint);
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.creature-sheet-action-header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.creature-sheet-action-name {
+  font-family: var(--font-heading);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-bright);
+  letter-spacing: 0.03em;
+}
+
+.creature-sheet-action-badges {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+
+/* Badges de tipo de ação */
+.creature-sheet-action-badge {
+  font-size: 0.64rem;
+  font-family: var(--font-heading);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.15rem 0.45rem;
+  border-radius: 3px;
+  border: 1px solid transparent;
+}
+
+.creature-sheet-action-badge--attack {
+  background: rgba(200, 75, 49, 0.15);
+  border-color: rgba(200, 75, 49, 0.35);
+  color: var(--crimson-bright);
+}
+
+.creature-sheet-action-badge--ability {
+  background: rgba(74, 112, 200, 0.15);
+  border-color: rgba(74, 112, 200, 0.35);
+  color: #7aa4e8;
+}
+
+.creature-sheet-action-badge--reaction {
+  background: rgba(49, 180, 100, 0.13);
+  border-color: rgba(49, 180, 100, 0.3);
+  color: #5ecf8a;
+}
+
+.creature-sheet-action-badge--legendary {
+  background: rgba(201, 168, 76, 0.12);
+  border-color: rgba(201, 168, 76, 0.35);
+  color: var(--gold);
+}
+
+.creature-sheet-recharge {
+  font-size: 0.64rem;
+  font-family: var(--font-heading);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding: 0.15rem 0.4rem;
+  border: 1px solid var(--border-faint);
+  border-radius: 3px;
+}
+
+.creature-sheet-action-damage {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  color: var(--text-primary);
+  font-family: var(--font-heading);
+}
+
+.creature-sheet-damage-type {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  text-transform: capitalize;
+}
+
+.creature-sheet-action-desc {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* ── Habilidades especiais ──────────────────────────────────────────────── */
+.creature-sheet-abilities-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.creature-sheet-ability-item {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+.creature-sheet-ability-name {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.creature-sheet-ability-desc {
+  font-family: var(--font-body);
+}
+
+/* ── Defesas ────────────────────────────────────────────────────────────── */
+.creature-sheet-defenses {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.creature-sheet-defense-group {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.creature-sheet-defense-label {
+  font-family: var(--font-heading);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  white-space: nowrap;
+  padding-top: 0.1rem;
+  min-width: 160px;
+}
+
+.creature-sheet-defense-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.creature-sheet-defense-pill {
+  font-size: 0.75rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 3px;
+  background: rgba(201, 168, 76, 0.07);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-family: var(--font-heading);
+  letter-spacing: 0.05em;
+  text-transform: capitalize;
+}
+
+/* ── Loot ───────────────────────────────────────────────────────────────── */
+.creature-sheet-loot-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.creature-sheet-loot-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.45rem 0.75rem;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-faint);
+  border-radius: 4px;
+  gap: 0.75rem;
+}
+
+.creature-sheet-loot-name {
+  font-size: 0.88rem;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+}
+
+.creature-sheet-loot-chance {
+  font-size: 0.8rem;
+  font-family: var(--font-heading);
+  letter-spacing: 0.06em;
+  color: var(--gold);
+  white-space: nowrap;
+}
+
+/* ── Responsivo ─────────────────────────────────────────────────────────── */
+@media (max-width: 600px) {
+  .creature-sheet-overlay {
+    padding: 0.75rem 0.5rem 3rem;
+  }
+
+  .creature-sheet-card {
+    padding: 1.5rem 1.1rem;
+  }
+
+  .creature-sheet-header {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .creature-sheet-header-meta {
+    justify-content: center;
+  }
+
+  .creature-sheet-tags {
+    justify-content: center;
+  }
+
+  .creature-sheet-name {
+    font-size: 1.35rem;
+  }
+
+  .creature-sheet-defense-label {
+    min-width: unset;
+    width: 100%;
+  }
+}

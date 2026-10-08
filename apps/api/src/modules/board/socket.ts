@@ -3,7 +3,10 @@ import {
   JoinSession,
   StatePatch,
   StatePush,
+  TokenAdd,
   TokenMove,
+  TokenRemove,
+  type BoardAck,
   type ChatMessage,
   type ClientToServer,
   type ServerToClient,
@@ -76,24 +79,33 @@ const boardSocket: FastifyPluginAsync = async (app) => {
   })
 
   board.on('connection', (socket: BoardSocket) => {
-    async function fail(err: unknown) {
+    /**
+     * Com ack, o erro volta só para AQUELA emissão (e o conflito já traz o estado atual para o
+     * rebase). Sem ack, cai no evento `error` + `state:init`, como no protocolo original.
+     */
+    async function fail(err: unknown, ack?: (res: BoardAck) => void) {
       const e =
         err instanceof AppError
           ? err
           : err instanceof ZodError
             ? new AppError(422, 'Dados inválidos', 'validation_error')
             : (app.log.error(err), new AppError(500, 'Erro interno do servidor', 'internal_error'))
-      socket.emit('error', { message: e.message, code: e.code })
-      // C11: patch/push defasado recebe o estado atual para se ressincronizar.
-      if (e.code === 'version_conflict' && socket.data.sessionId) {
-        const { state, version } = await loadBoard(socket.data.sessionId)
-        socket.emit('state:init', { state, version })
+      const current =
+        e.code === 'version_conflict' && socket.data.sessionId ? await loadBoard(socket.data.sessionId) : null
+      if (ack) {
+        return ack({ ok: false, error: e.message, code: e.code, ...(current && { state: current.state, version: current.version }) })
       }
+      socket.emit('error', { message: e.message, code: e.code })
+      if (current) socket.emit('state:init', { state: current.state, version: current.version })
     }
     // Payload chega como `unknown` de propósito: quem tipa é o Zod de cada handler.
-    const on = (event: keyof ClientToServer, handler: (payload: unknown) => Promise<void>) =>
-      socket.on(event, ((payload: unknown) => {
-        handler(payload).catch((err) => fail(err).catch((e) => app.log.error(e)))
+    // O handler devolve a versão gravada (se houve escrita), que vai no ack.
+    const on = (event: keyof ClientToServer, handler: (payload: unknown) => Promise<number | void>) =>
+      socket.on(event, ((payload: unknown, ack?: unknown) => {
+        const reply = typeof ack === 'function' ? (ack as (res: BoardAck) => void) : undefined
+        handler(payload)
+          .then((version) => reply?.({ ok: true, ...(typeof version === 'number' && { version }) }))
+          .catch((err) => fail(err, reply).catch((e) => app.log.error(e)))
       }) as never)
 
     on('join_session', async (payload) => {
@@ -113,6 +125,7 @@ const boardSocket: FastifyPluginAsync = async (app) => {
 
       const { state, version } = await loadBoard(sessionId)
       socket.emit('state:init', { state, version })
+      return version
     })
 
     // RF-T02: Mestre move qualquer token; jogador só o próprio.
@@ -129,17 +142,45 @@ const boardSocket: FastifyPluginAsync = async (app) => {
       })
       // A sala inteira recebe, inclusive o emissor, para todos acompanharem a versão.
       board.to(room(s.sessionId)).emit('token:moved', { tokenId, x, y, movedBy: s.userId, version: snapshot!.version })
+      return snapshot!.version
     })
 
+    // RF-T06: Mestre adiciona/remove tokens sem versão base — não briga com movimentos em curso.
+    on('token:add', async (payload) => {
+      const { token } = TokenAdd.parse(payload)
+      const s = joined(socket, true)
+      assertGM(s)
+      const snapshot = await mutateBoard(s.sessionId, s.campaignId, ({ state }) => {
+        if (state.tokens.some((t) => t.id === token.id)) throw new AppError(422, 'Token já está no tabuleiro.', 'duplicate')
+        return { ...state, tokens: [...state.tokens, token] }
+      })
+      board.to(room(s.sessionId)).emit('token:added', { token, version: snapshot!.version, from: s.userId })
+      return snapshot!.version
+    })
+
+    on('token:remove', async (payload) => {
+      const { tokenId } = TokenRemove.parse(payload)
+      const s = joined(socket, true)
+      assertGM(s)
+      const snapshot = await mutateBoard(s.sessionId, s.campaignId, ({ state }) => {
+        if (!state.tokens.some((t) => t.id === tokenId)) throw new AppError(404, 'Token não encontrado.', 'not_found')
+        return { ...state, tokens: state.tokens.filter((t) => t.id !== tokenId) }
+      })
+      board.to(room(s.sessionId)).emit('token:removed', { tokenId, version: snapshot!.version, from: s.userId })
+      return snapshot!.version
+    })
+
+    // Mapa e grid não colidem com movimentos: só a troca da lista de tokens exige versão base.
     on('state:patch', async (payload) => {
       const { patch, baseVersion } = StatePatch.parse(payload)
       const s = joined(socket, true)
       assertGM(s)
       const snapshot = await mutateBoard(s.sessionId, s.campaignId, (current) => {
-        assertBaseVersion(current, baseVersion)
+        if (baseVersion !== undefined) assertBaseVersion(current, baseVersion)
         return { ...current.state, ...patch }
       })
       board.to(room(s.sessionId)).emit('state:patched', { patch, version: snapshot!.version, from: s.userId })
+      return snapshot!.version
     })
 
     on('state:push', async (payload) => {
@@ -151,6 +192,7 @@ const boardSocket: FastifyPluginAsync = async (app) => {
         return state
       })
       board.to(room(s.sessionId)).emit('state:synced', { ...snapshot!, fromUserId: s.userId })
+      return snapshot!.version
     })
 
     // RF-T07: chat não é persistido. C16: rolagem calculada aqui.

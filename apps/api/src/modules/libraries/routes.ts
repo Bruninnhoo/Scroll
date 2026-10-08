@@ -19,6 +19,7 @@ import {
   includeFor,
   loadLibrary,
   toContentJson,
+  contentCounts,
   toLibraryJson,
   validateAdaptations,
 } from './service.js'
@@ -41,6 +42,9 @@ const splitTags = (csv?: string) =>
 
 /** Tag é comparada sem diferenciar maiúsculas; o array é `String[]`, então variamos o termo. */
 const tagVariants = (tags: string[]) => tags.flatMap((t) => [t, t.toLowerCase(), t.toUpperCase()])
+
+/** RN-13 por item: em biblioteca alheia, conteúdo `private`/`unlisted` não aparece. */
+const visibleTo = (isMine: boolean) => (isMine ? {} : { visibility: 'public' as const })
 
 const librariesRoutes: FastifyPluginAsync = async (app) => {
   app.addHook('preHandler', app.requireUser)
@@ -91,6 +95,7 @@ const librariesRoutes: FastifyPluginAsync = async (app) => {
       }),
     ])
 
+    const counts = await contentCounts(rows, userId)
     const myLikes = new Set(
       (
         await prisma.marketplaceLike.findMany({
@@ -101,7 +106,7 @@ const librariesRoutes: FastifyPluginAsync = async (app) => {
     )
 
     return {
-      data: await Promise.all(rows.map((r) => toLibraryJson(r, userId, myLikes.has(r.id)))),
+      data: await Promise.all(rows.map((r) => toLibraryJson(r, userId, myLikes.has(r.id), counts.get(r.id)))),
       total,
       page: q.page,
       perPage: q.perPage,
@@ -119,7 +124,7 @@ const librariesRoutes: FastifyPluginAsync = async (app) => {
 
   // RF-B09: o detalhe já traz o conteúdo — a UI abre as fichas sem uma chamada por item.
   app.get<{ Params: { id: string } }>('/libraries/:id', async (req) => {
-    const { library } = await loadLibrary(req.params.id, req.user.sub)
+    const { library, isMine } = await loadLibrary(req.params.id, req.user.sub)
     const creator = await prisma.user.findUnique({
       where: { id: library.creatorId },
       select: { username: true },
@@ -137,7 +142,7 @@ const librariesRoutes: FastifyPluginAsync = async (app) => {
     const contents: Record<string, unknown[]> = {}
     for (const type of CONTENT_TYPES) {
       const rows = await CONTENT[type].delegate().findMany({
-        where: { libraryId: library.id },
+        where: { libraryId: library.id, ...visibleTo(isMine) },
         orderBy: { name: 'asc' },
         include: includeFor(type),
       })
@@ -176,12 +181,13 @@ const librariesRoutes: FastifyPluginAsync = async (app) => {
     }
 
     app.get<{ Params: { lid: string } }>(base, async (req) => {
-      const { library } = await loadLibrary(req.params.lid, req.user.sub)
+      const { library, isMine } = await loadLibrary(req.params.lid, req.user.sub)
       const q = ContentQuery.parse(req.query)
       const tags = splitTags(q.tags)
 
       const where = {
         libraryId: library.id,
+        ...visibleTo(isMine),
         ...(tags.length ? { tags: { hasSome: tagVariants(tags) } } : {}),
         ...(q.q
           ? {
@@ -212,8 +218,10 @@ const librariesRoutes: FastifyPluginAsync = async (app) => {
     })
 
     app.get<{ Params: { lid: string; id: string } }>(`${base}/:id`, async (req) => {
-      await loadLibrary(req.params.lid, req.user.sub)
-      return toContentJson(type, await loadContent(req.params.lid, req.params.id))
+      const { isMine } = await loadLibrary(req.params.lid, req.user.sub)
+      const row = await loadContent(req.params.lid, req.params.id)
+      if (!isMine && row.visibility !== 'public') throw new AppError(404, meta.notFound, 'not_found')
+      return toContentJson(type, row)
     })
 
     app.post<{ Params: { lid: string } }>(base, async (req, reply) => {

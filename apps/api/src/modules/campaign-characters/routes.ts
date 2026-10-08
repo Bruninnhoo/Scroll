@@ -26,6 +26,7 @@ async function toJson(row: Row, userId: string, ownerUsername?: string | null, d
     templateId: row.templateId,
     characterName: row.template.name,
     characterDisplayName: typeof attributeValues.name === 'string' ? attributeValues.name : row.template.name,
+    systemId: row.template.systemId,
     systemName: row.template.system.name,
     portraitUrl: await presignGet(portraitKey),
     token: {
@@ -147,7 +148,7 @@ const campaignCharactersRoutes: FastifyPluginAsync = async (app) => {
     const open = await prisma.session.findMany({
       where: { campaignId: access.campaign.id, status: { in: ['scheduled', 'active'] } },
     })
-    for (const session of open) await ensurePlayerTokens(app.board, session, [row], req.user.sub)
+    for (const session of open) await ensurePlayerTokens(app.board, session, [row])
 
     return reply.status(201).send(await toJson(row, req.user.sub, null, true))
   })

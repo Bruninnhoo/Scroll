@@ -172,7 +172,7 @@ export async function toContentJson(type: ContentType, row: Record<string, unkno
 
 type LibraryRow = Library & { creator?: { username: string } | null }
 
-export async function toLibraryJson(library: LibraryRow, userId: string, liked = false) {
+export async function toLibraryJson(library: LibraryRow, userId: string, liked = false, counts?: ContentCounts) {
   return {
     id: library.id,
     name: library.name,
@@ -192,9 +192,41 @@ export async function toLibraryJson(library: LibraryRow, userId: string, liked =
     importsCount: library.importsCount,
     isMine: library.creatorId === userId,
     liked,
+    ...(counts && { counts }),
     createdAt: library.createdAt,
     updatedAt: library.updatedAt,
   }
+}
+
+export type ContentCounts = { creatures: number; items: number; spells: number; maps: number }
+
+/**
+ * Quantos conteúdos cada biblioteca tem, por tipo (card do marketplace). Em biblioteca alheia
+ * só o que é `public` conta — o mesmo recorte de RN-13 aplicado no detalhe.
+ */
+export async function contentCounts(libraries: { id: string; creatorId: string }[], userId: string) {
+  const counts = new Map<string, ContentCounts>(
+    libraries.map((l) => [l.id, { creatures: 0, items: 0, spells: 0, maps: 0 }]),
+  )
+  const mine = new Set(libraries.filter((l) => l.creatorId === userId).map((l) => l.id))
+  const delegates = {
+    creatures: prisma.libraryCreature,
+    items: prisma.libraryItem,
+    spells: prisma.librarySpell,
+    maps: prisma.libraryMap,
+  }
+  for (const [plural, delegate] of Object.entries(delegates) as [keyof ContentCounts, typeof prisma.libraryMap][]) {
+    const groups = await delegate.groupBy({
+      by: ['libraryId', 'visibility'],
+      where: { libraryId: { in: [...counts.keys()] } },
+      _count: { _all: true },
+    })
+    for (const g of groups) {
+      if (g.visibility !== 'public' && !mine.has(g.libraryId)) continue
+      counts.get(g.libraryId)![plural] += g._count._all
+    }
+  }
+  return counts
 }
 
 /** RF-B07: contadores saem sempre de uma recontagem, nunca de incremento solto. */

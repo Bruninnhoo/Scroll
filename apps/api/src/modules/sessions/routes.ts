@@ -97,7 +97,7 @@ const sessionsRoutes: FastifyPluginAsync = async (app) => {
       orderBy: { createdAt: 'asc' },
       include: { template: true },
     })
-    await ensurePlayerTokens(app.board, session, characters, req.user.sub)
+    await ensurePlayerTokens(app.board, session, characters)
     return toSessionJson(updated, access, req.user.sub)
   })
 
@@ -127,7 +127,7 @@ const sessionsRoutes: FastifyPluginAsync = async (app) => {
       where: { campaignId_ownerId: { campaignId: session.campaignId, ownerId: req.user.sub } },
       include: { template: true },
     })
-    if (character) await ensurePlayerTokens(app.board, session, [character], req.user.sub)
+    if (character) await ensurePlayerTokens(app.board, session, [character])
     return toSessionJson(await loadSession(req.params.cid, session.id), access, req.user.sub)
   })
 

@@ -1,0 +1,5 @@
+/* ===== SECTION DIVIDER (Removed or refined) ===== */
+.section-divider {
+  display: none;
+  /* Removido em favor da moldura integrada */
+}

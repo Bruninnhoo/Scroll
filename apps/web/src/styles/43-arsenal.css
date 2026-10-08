@@ -1,0 +1,87 @@
+/* ===== ARSENAL ===== */
+.arsenal-starter-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+  cursor: pointer;
+  white-space: nowrap;
+  font-size: 0.8rem;
+  user-select: none;
+}
+
+.arsenal-starter-cb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+  flex-shrink: 0;
+  position: relative;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.arsenal-starter-cb:checked {
+  background: var(--gold);
+  border-color: var(--gold-bright);
+}
+
+.arsenal-starter-cb:checked::after {
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: 0px;
+  width: 5px;
+  height: 9px;
+  border: 2px solid rgba(0, 0, 0, 0.75);
+  border-top: none;
+  border-left: none;
+  transform: rotate(45deg);
+}
+
+.arsenal-starter-cb:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.arsenal-starter-text {
+  color: rgba(255, 255, 255, 0.35);
+  transition: color 0.15s;
+}
+
+.arsenal-starter-text--on {
+  color: rgba(242, 208, 107, 0.8);
+}
+
+.arsenal-qty-input {
+  width: 3rem;
+  height: 1.6rem;
+  padding: 0;
+  text-align: center;
+  font-size: 0.82rem;
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0.25rem;
+  color: rgba(242, 208, 107, 0.9);
+  appearance: none;
+  -moz-appearance: textfield;
+  transition: border-color 0.15s;
+}
+
+.arsenal-qty-input::-webkit-inner-spin-button,
+.arsenal-qty-input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.arsenal-qty-input:focus {
+  outline: none;
+  border-color: rgba(201, 168, 76, 0.5);
+}
+
+.arsenal-qty-input:disabled {
+  opacity: 0.45;
+}

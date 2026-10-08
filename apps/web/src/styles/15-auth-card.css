@@ -1,0 +1,220 @@
+/* ===== AUTH CARD (Login) ===== */
+.auth-card {
+  width: 100%;
+  max-width: 450px;
+  min-height: 520px;
+  /* Adicionado min-height para evitar pulos com erros */
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  padding: 3rem 2.5rem;
+  position: relative;
+  box-shadow: var(--shadow-lg), 0 0 80px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  animation: fadeInUp 0.55s ease 0.05s forwards;
+  display: flex;
+  flex-direction: column;
+}
+
+.auth-card::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  width: 30px;
+  height: 30px;
+  border-top: 2px solid var(--gold-dim);
+  border-left: 2px solid var(--gold-dim);
+}
+
+.auth-card::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  right: -1px;
+  width: 30px;
+  height: 30px;
+  border-bottom: 2px solid var(--gold-dim);
+  border-right: 2px solid var(--gold-dim);
+}
+
+.auth-card-top-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--crimson-dark), var(--crimson), var(--crimson-dark), transparent);
+  opacity: 0.6;
+}
+
+.auth-logo {
+  text-align: center;
+  margin-bottom: 0.4rem;
+  font-family: var(--font-brand);
+  font-size: 1.1rem;
+  color: var(--gold);
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  display: block;
+  transition: color var(--t-fast);
+}
+
+.auth-logo:hover {
+  color: var(--gold-bright);
+}
+
+.auth-heading {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--text-bright);
+  margin-bottom: 0.3rem;
+}
+
+.auth-subheading {
+  text-align: center;
+  color: rgba(255, 255, 255, 0.48);
+  font-size: 0.82rem;
+  font-style: italic;
+  margin-bottom: 2.5rem;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.auth-footer-text {
+  text-align: center;
+  font-size: 0.82rem;
+  color: #d1d5db;
+  margin-top: 1.5rem;
+}
+
+.auth-footer-text a {
+  color: #d1d5db;
+}
+
+.auth-footer-text a:hover {
+  color: #ffffff;
+}
+
+/* Mensagens de Erro */
+.auth-error {
+  background: rgba(139, 51, 34, 0.15);
+  border: 1px solid rgba(139, 51, 34, 0.4);
+  color: #ff8a75;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  animation: errorShake 0.4s cubic-bezier(.36, .07, .19, .97) both;
+}
+
+@keyframes errorShake {
+
+  10%,
+  90% {
+    transform: translate3d(-1px, 0, 0);
+  }
+
+  20%,
+  80% {
+    transform: translate3d(2px, 0, 0);
+  }
+
+  30%,
+  50%,
+  70% {
+    transform: translate3d(-4px, 0, 0);
+  }
+
+  40%,
+  60% {
+    transform: translate3d(4px, 0, 0);
+  }
+}
+
+.forge-error {
+  margin: 0 0 2rem 0;
+  max-width: 420px;
+}
+
+.form-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.form-input-wrap .form-input {
+  padding-right: 2.75rem;
+  width: 100%;
+}
+
+.form-input-eye {
+  position: absolute;
+  right: 0.75rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: rgba(255, 255, 255, 0.38);
+  display: flex;
+  align-items: center;
+  padding: 0;
+  transition: color var(--t-fast);
+}
+
+.form-input-eye:hover {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.auth-card .form-label {
+  color: rgba(212, 168, 83, 0.9);
+}
+
+.auth-card .form-hint {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.auth-card .form-input {
+  background: rgba(0, 0, 0, 0.28);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #f0e6cc;
+}
+
+.auth-card .form-input::placeholder {
+  color: rgba(255, 255, 255, 0.38);
+  font-style: italic;
+}
+
+.auth-card .form-input:focus {
+  border-color: rgba(201, 168, 76, 0.55);
+  box-shadow: 0 0 0 2px rgba(201, 168, 76, 0.18), inset 0 0 12px rgba(201, 168, 76, 0.04);
+  background: rgba(0, 0, 0, 0.35);
+  color: #f5e8d0;
+  outline: none;
+}
+
+.auth-card .btn-primary {
+  color: #ffffff;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.auth-error {
+  background: rgba(200, 75, 49, 0.1);
+  border: 1px solid rgba(200, 75, 49, 0.4);
+  color: var(--crimson-bright);
+  padding: 0.85rem 1rem;
+  font-size: 0.83rem;
+  text-align: center;
+  font-style: italic;
+  line-height: 1.5;
+  margin-bottom: 1.25rem;
+}

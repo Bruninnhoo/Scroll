@@ -308,5 +308,42 @@ describe.skipIf(!dbUp)('sessões, cenas e tabuleiro', () => {
       Array.from({ length: 5 }, () => req('PUT', boardPath, gm.token, { state: current.state, baseVersion: 16 })),
     )
     expect(puts.map((r) => r.statusCode).sort()).toEqual([200, 409, 409, 409, 409])
+
+    // Acks: cada emissão recebe a própria resposta; conflito já traz o estado para o rebase.
+    const atual = (await req('GET', boardPath, gm.token)).json()
+    const stalePush = await gmSocket.emitWithAck('state:push', { state: atual.state, baseVersion: 0 })
+    expect(stalePush).toMatchObject({ ok: false, code: 'version_conflict', version: atual.version })
+    expect(stalePush.state.tokens).toHaveLength(atual.state.tokens.length)
+    expect(await playerSocket.emitWithAck('state:push', { state: atual.state, baseVersion: atual.version })).toMatchObject({
+      ok: false,
+      code: 'forbidden',
+    })
+
+    // Operações granulares do Mestre não exigem versão base — nem brigam com movimentos.
+    const orc = { id: crypto.randomUUID(), type: 'creature', name: 'Orc', x: 1, y: 1, sizeCells: 2 }
+    const added = next(playerSocket, 'token:added')
+    playerSocket.emit('token:move', { tokenId: character.id, x: 7, y: 7 }) // incrementa a versão no meio
+    expect(await gmSocket.emitWithAck('token:add', { token: orc })).toMatchObject({ ok: true })
+    expect((await added).token).toMatchObject({ id: orc.id, name: 'Orc' })
+    expect(await gmSocket.emitWithAck('token:add', { token: orc })).toMatchObject({ ok: false, code: 'duplicate' })
+    expect(await playerSocket.emitWithAck('token:remove', { tokenId: orc.id })).toMatchObject({ ok: false, code: 'forbidden' })
+
+    const gridAck = await gmSocket.emitWithAck('state:patch', { patch: { grid: { type: 'square', cellSizePx: 60, visible: true } } })
+    expect(gridAck).toMatchObject({ ok: true })
+    // Trocar a lista de tokens por patch continua exigindo versão base.
+    expect(await gmSocket.emitWithAck('state:patch', { patch: { tokens: [] } } as never)).toMatchObject({
+      ok: false,
+      code: 'validation_error',
+    })
+
+    const removed = next(playerSocket, 'token:removed')
+    const removeAck = await gmSocket.emitWithAck('token:remove', { tokenId: orc.id })
+    expect(removeAck).toMatchObject({ ok: true, version: (await removed).version })
+
+    const final = (await req('GET', boardPath, gm.token)).json()
+    expect(final.version).toBe(removeAck.version)
+    expect(final.state.grid.cellSizePx).toBe(60)
+    expect(final.state.tokens.find((t: { id: string }) => t.id === character.id)).toMatchObject({ x: 7, y: 7 })
+    expect(final.state.tokens.some((t: { id: string }) => t.id === orc.id)).toBe(false)
   })
 })

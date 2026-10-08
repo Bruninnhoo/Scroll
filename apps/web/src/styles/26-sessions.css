@@ -1,0 +1,128 @@
+/* ===== SESSIONS ===== */
+@keyframes pulse-active {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.55;
+  }
+}
+
+.session-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.session-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1rem 1.1rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  transition: border-color var(--t-base);
+}
+
+.session-card-active {
+  border-color: #6fcf97;
+}
+
+.session-card-ended {
+  opacity: 0.7;
+}
+
+.session-number {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--gold-dim);
+  min-width: 2rem;
+  text-align: center;
+  padding-top: 0.1rem;
+}
+
+.session-card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.session-card-top {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.session-title {
+  font-family: var(--font-heading);
+  font-size: 0.92rem;
+  color: var(--text-bright);
+}
+
+.session-meta {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.session-summary {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-top: 0.2rem;
+  line-height: 1.55;
+}
+
+.session-card-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+/* Status badges */
+.session-badge {
+  font-family: var(--font-heading);
+  font-size: 0.6rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid;
+}
+
+.session-badge-scheduled {
+  color: var(--text-secondary);
+  border-color: var(--border-subtle);
+  background: transparent;
+}
+
+.session-badge-active {
+  color: #6fcf97;
+  border-color: rgba(111, 207, 151, 0.4);
+  background: rgba(111, 207, 151, 0.1);
+  animation: pulse-active 2s ease infinite;
+}
+
+.session-badge-ended {
+  color: var(--text-muted);
+  border-color: var(--border-faint);
+  background: transparent;
+}
+
+.session-attendee-badge {
+  font-family: var(--font-heading);
+  font-size: 0.6rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #6fcf97;
+  background: rgba(111, 207, 151, 0.08);
+  border: 1px solid rgba(111, 207, 151, 0.3);
+  border-radius: 4px;
+  padding: 0.15rem 0.45rem;
+}

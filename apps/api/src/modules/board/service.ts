@@ -93,7 +93,6 @@ export async function ensurePlayerTokens(
   board: BoardNamespace,
   session: { id: string; campaignId: string },
   characters: CharacterWithTemplate[],
-  byUserId: string,
 ) {
   const tokens = characters.map(playerToken)
   const snapshot = await mutateBoard(session.id, session.campaignId, ({ state }) => {
@@ -101,7 +100,7 @@ export async function ensurePlayerTokens(
     const missing = tokens.filter((t) => !present.has(t.id))
     return missing.length ? { ...state, tokens: [...state.tokens, ...missing] } : null
   })
-  if (snapshot) board.to(room(session.id)).emit('state:synced', { ...snapshot, fromUserId: byUserId })
+  if (snapshot) board.to(room(session.id)).emit('state:synced', { ...snapshot, fromUserId: null })
 }
 
 /** C16: rolagem no servidor. A notação já foi validada por `DiceNotation`. */

@@ -1,0 +1,102 @@
+/* ===== RESET & BASE ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg-void: #060305;
+  --bg-deep: #0c0810;
+  --bg-surface: #130d1a;
+  --bg-elevated: #1c1226;
+  --bg-card: #221530;
+  --bg-input: #160e1e;
+
+  --gold-bright: #f2d06b;
+  --gold-mid: #d4af37;
+  --gold: #c9a84c;
+  --gold-dim: #7d6830;
+  --gold-faint: rgba(201, 168, 76, 0.07);
+  --gold-glow: rgba(201, 168, 76, 0.25);
+
+  --crimson-bright: #e85c3a;
+  --crimson: #c84b31;
+  --crimson-dark: #8b3322;
+  --crimson-glow: rgba(200, 75, 49, 0.35);
+
+  --border-faint: rgba(201, 168, 76, 0.07);
+  --border-subtle: rgba(201, 168, 76, 0.14);
+  --border-default: rgba(201, 168, 76, 0.28);
+  --border-strong: rgba(201, 168, 76, 0.55);
+
+  --text-bright: #f5e8d0;
+  --text-primary: #e0c89e;
+  --text-secondary: #b09070;
+  --text-muted: #6d5540;
+
+  --font-brand: 'Cinzel Decorative', serif;
+  --font-heading: 'Cinzel', serif;
+  --font-body: 'Lora', serif;
+
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 8px 40px rgba(0, 0, 0, 0.65), 0 0 0 1px var(--border-faint);
+  --shadow-glow-gold: 0 0 28px var(--gold-glow), 0 0 60px rgba(201, 168, 76, 0.08);
+  --shadow-glow-crimson: 0 0 28px var(--crimson-glow), 0 0 60px rgba(200, 75, 49, 0.12);
+
+  --t-fast: 0.15s ease;
+  --t-base: 0.25s ease;
+  --t-slow: 0.4s ease;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-void);
+  color: var(--text-primary);
+  min-height: 100vh;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-deep);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--gold-dim);
+  border-radius: 3px;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  color: var(--text-bright);
+  line-height: 1.2;
+}
+
+a {
+  color: var(--gold);
+  text-decoration: none;
+  transition: color var(--t-fast);
+}
+
+a:hover {
+  color: var(--gold-bright);
+}

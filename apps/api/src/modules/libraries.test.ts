@@ -121,6 +121,24 @@ describe.skipIf(!dbUp)('bibliotecas, marketplace, importações, inventário e d
     expect(ids).toContain(publica.id)
     expect(ids).not.toContain(privada.id)
 
+    // RN-13 por item: em biblioteca pública alheia, item privado não aparece em lugar nenhum.
+    const aberto = await createItem(dono.token, publica.id, { name: 'Espada comum' })
+    const oculto = await createItem(dono.token, publica.id, { name: 'Espada oculta', visibility: 'private' })
+    const nomes = (body: { contents: { items: { name: string }[] } }) => body.contents.items.map((i) => i.name)
+    expect(nomes((await req('GET', `/libraries/${publica.id}`, outro.token)).json())).toEqual(['Espada comum'])
+    expect(nomes((await req('GET', `/libraries/${publica.id}`, dono.token)).json())).toHaveLength(2)
+    expect((await req('GET', `/libraries/${publica.id}/items`, outro.token)).json().total).toBe(1)
+    expect((await req('GET', `/libraries/${publica.id}/items/${oculto.id}`, outro.token)).statusCode).toBe(404)
+    expect((await req('GET', `/libraries/${publica.id}/items/${aberto.id}`, outro.token)).statusCode).toBe(200)
+
+    // Card do marketplace: contagem por tipo, com o mesmo recorte de visibilidade.
+    const cardDeles = deles.data.find((l: { id: string }) => l.id === publica.id)
+    expect(cardDeles.counts).toEqual({ creatures: 0, items: 0, spells: 0, maps: 0 }) // listado antes dos itens
+    const depois = (await req('GET', '/libraries?perPage=100', outro.token)).json()
+    expect(depois.data.find((l: { id: string }) => l.id === publica.id).counts.items).toBe(1)
+    const meu = (await req('GET', '/libraries?perPage=100', dono.token)).json()
+    expect(meu.data.find((l: { id: string }) => l.id === publica.id).counts.items).toBe(2)
+
     // RF-B08: só o criador escreve.
     expect((await req('PATCH', `/libraries/${publica.id}`, outro.token, { name: 'X' })).statusCode).toBe(403)
     expect((await req('POST', `/libraries/${publica.id}/items`, outro.token, { name: 'X' })).statusCode).toBe(403)

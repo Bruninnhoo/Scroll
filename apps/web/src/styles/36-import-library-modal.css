@@ -1,0 +1,389 @@
+/* ===== IMPORT LIBRARY MODAL ===== */
+
+.import-lib-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(6, 3, 5, 0.85);
+  backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1100;
+}
+
+.import-lib-panel {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-default);
+  border-radius: 14px;
+  width: min(580px, 96vw);
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-lg), var(--shadow-glow-gold);
+  overflow: hidden;
+}
+
+.import-lib-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--border-faint);
+  flex-shrink: 0;
+}
+
+.import-lib-header-info {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-width: 0;
+}
+
+.import-lib-header-thumb {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid var(--border-subtle);
+}
+
+.import-lib-header-thumb--placeholder {
+  background: var(--bg-card);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold-dim);
+  font-size: 1.1rem;
+}
+
+.import-lib-header-label {
+  font-family: var(--font-heading);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.import-lib-header-name {
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  color: var(--gold);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 340px;
+}
+
+/* Step dots */
+.import-lib-steps {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem 0;
+  flex-shrink: 0;
+}
+
+.import-lib-step-dot {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  font-family: var(--font-heading);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--t-base), border-color var(--t-base), color var(--t-base);
+}
+
+.import-lib-step-dot.active {
+  background: var(--gold-faint);
+  border-color: var(--gold-dim);
+  color: var(--gold);
+}
+
+.import-lib-step-line {
+  flex: 1;
+  max-width: 60px;
+  height: 1px;
+  background: var(--border-subtle);
+}
+
+/* Body */
+.import-lib-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.25rem 1.5rem;
+}
+
+.import-lib-step {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.import-lib-step-title {
+  font-family: var(--font-heading);
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+/* Mode selection cards */
+.import-lib-mode-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem;
+}
+
+.import-lib-mode-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  padding: 1rem 1.1rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color var(--t-fast), background var(--t-fast), box-shadow var(--t-fast);
+}
+
+.import-lib-mode-card:hover {
+  border-color: var(--border-default);
+  background: var(--bg-elevated);
+}
+
+.import-lib-mode-card--active {
+  border-color: var(--gold-dim);
+  background: var(--gold-faint);
+  box-shadow: 0 0 0 1px var(--gold-dim);
+}
+
+.import-lib-mode-icon {
+  font-size: 1.2rem;
+  color: var(--gold);
+  display: block;
+  margin-bottom: 0.1rem;
+}
+
+.import-lib-mode-title {
+  font-family: var(--font-heading);
+  font-size: 0.82rem;
+  color: var(--text-bright);
+  display: block;
+}
+
+.import-lib-mode-desc {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+  display: block;
+}
+
+/* Info banner for partial import */
+.import-lib-banner {
+  background: rgba(201, 168, 76, 0.06);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 0.65rem 0.9rem;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+/* Item groups */
+.import-lib-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.import-lib-items-group {
+  background: var(--bg-card);
+  border: 1px solid var(--border-faint);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.import-lib-group-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.6rem 0.9rem;
+  border-bottom: 1px solid var(--border-faint);
+  background: var(--bg-elevated);
+}
+
+.import-lib-group-label {
+  font-family: var(--font-heading);
+  font-size: 0.74rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.import-lib-group-icon {
+  color: var(--gold-dim);
+}
+
+.import-lib-items-list {
+  padding: 0.4rem 0;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.import-lib-item-row {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.45rem 0.9rem;
+  cursor: pointer;
+  transition: background var(--t-fast);
+}
+
+.import-lib-item-row:hover {
+  background: rgba(201, 168, 76, 0.04);
+}
+
+.import-lib-item-row input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 15px;
+  height: 15px;
+  border: 1.5px solid var(--border-default, #555);
+  border-radius: 3px;
+  background: var(--bg-elevated);
+  cursor: pointer;
+  flex-shrink: 0;
+  position: relative;
+  transition: background var(--t-fast), border-color var(--t-fast);
+}
+
+.import-lib-item-row input[type="checkbox"]:checked {
+  background: var(--gold);
+  border-color: var(--gold);
+}
+
+.import-lib-item-row input[type="checkbox"]:checked::after {
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: 1px;
+  width: 5px;
+  height: 8px;
+  border: 2px solid var(--bg-base, #111);
+  border-top: none;
+  border-left: none;
+  transform: rotate(45deg);
+}
+
+.import-lib-item-row input[type="checkbox"]:hover:not(:checked) {
+  border-color: var(--gold-dim);
+}
+
+.import-lib-item-thumb {
+  width: 26px;
+  height: 26px;
+  border-radius: 4px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid var(--border-faint);
+}
+
+.import-lib-item-icon-placeholder {
+  width: 26px;
+  height: 26px;
+  border-radius: 4px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-faint);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+  color: var(--gold-dim);
+  flex-shrink: 0;
+}
+
+.import-lib-item-name {
+  font-size: 0.82rem;
+  color: var(--text-primary);
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.import-lib-count-hint {
+  font-size: 0.76rem;
+  color: var(--gold-dim);
+  text-align: right;
+}
+
+/* Footer */
+.import-lib-footer {
+  display: flex;
+  gap: 0.75rem;
+  padding: 1rem 1.5rem;
+  border-top: 1px solid var(--border-faint);
+  flex-shrink: 0;
+}
+
+/* Success screen */
+.import-lib-success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 2rem 1rem;
+  text-align: center;
+}
+
+.import-lib-success-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: rgba(201, 168, 76, 0.1);
+  border: 2px solid var(--gold-dim);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  color: var(--gold);
+}
+
+.import-lib-success-msg {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  color: var(--text-bright);
+}
+
+.import-lib-success-hint {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  max-width: 340px;
+  line-height: 1.5;
+}
+
+/* Empty / error message */
+.import-lib-empty {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  padding: 0.5rem 0;
+}
+
+/* LibraryCard import button */
+.lib-card-import-btn {
+  margin-left: auto;
+}

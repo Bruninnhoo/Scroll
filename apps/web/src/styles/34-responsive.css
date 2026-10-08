@@ -1,0 +1,103 @@
+/* ===== RESPONSIVE ===== */
+@media (max-width: 640px) {
+  .navbar {
+    padding: 1rem 1.25rem;
+  }
+
+  .navbar.scrolled {
+    padding: 0.75rem 1.25rem;
+  }
+
+  .navbar-nav {
+    display: none;
+  }
+
+  .dashboard-features-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .container {
+    padding: 0 1.25rem;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .auth-card {
+    padding: 2.5rem 1.75rem;
+  }
+
+  .char-detail-hero {
+    flex-direction: column;
+  }
+
+  .char-attr-grid.six-col {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .chars-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  /* Library responsive */
+  .lib-filters {
+    grid-template-columns: 1fr;
+  }
+
+  .lib-grid {
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  }
+
+  .lib-detail-header {
+    flex-direction: column;
+  }
+
+  .lib-detail-thumb {
+    width: 100%;
+    max-width: 300px;
+  }
+
+  .lib-attr-block {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .lib-attr-input-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .lib-form-grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .lib-form-span-2 {
+    grid-column: span 1;
+  }
+
+  .lib-form-grid-3 {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .lib-form-body {
+    padding: 1.25rem;
+  }
+
+  .lib-form-footer {
+    padding: 1rem 1.25rem;
+  }
+
+  .lib-modal {
+    margin: 1rem;
+  }
+
+  .lib-tabs {
+    overflow-x: auto;
+  }
+
+  /* Collections responsive */
+  .col-form-layout {
+    grid-template-columns: 1fr;
+  }
+}

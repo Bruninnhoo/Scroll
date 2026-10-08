@@ -1,0 +1,17 @@
+/* ===== LOADING ===== */
+.loading-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 1.25rem;
+  background: var(--bg-void);
+}
+
+.loading-rune {
+  font-family: var(--font-heading);
+  font-size: 3.5rem;
+  color: var(--gold-dim);
+  animation: spin 4s linear infinite;
+}

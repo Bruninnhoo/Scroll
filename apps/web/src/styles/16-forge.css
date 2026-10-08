@@ -1,0 +1,339 @@
+/* ===== FORGE (UNIQUE REGISTER) ===== */
+.forge-page {
+  /* Overrides ou extensões específicas se necessário */
+}
+
+.forge-container {
+  display: flex;
+  width: 100%;
+  max-width: 1000px;
+  height: 660px;
+  /* Altura fixa para evitar que o card aumente com erros */
+  background: linear-gradient(135deg, rgba(20, 15, 30, 0.98), rgba(10, 5, 15, 1));
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow:
+    0 50px 120px rgba(0, 0, 0, 0.9),
+    inset 0 0 60px rgba(212, 175, 55, 0.03);
+  position: relative;
+  z-index: 10;
+  animation: forgeOpen 1s cubic-bezier(0.16, 1, 0.3, 1);
+  backdrop-filter: blur(12px);
+}
+
+@keyframes forgeOpen {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.forge-sidebar {
+  width: 340px;
+  flex-shrink: 0;
+  /* Impede que a barra lateral estique ou encolha */
+  background:
+    linear-gradient(to right, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.2)),
+    url('https://www.transparenttextures.com/patterns/dark-leather.png');
+  /* Sutil textura de couro */
+  border-right: 1px solid rgba(212, 175, 55, 0.15);
+  padding: 4rem 3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+  /* Garante que nada saia lateralmente */
+}
+
+.forge-sidebar::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: -1px;
+  width: 1px;
+  height: 100%;
+  background: linear-gradient(to bottom, transparent, var(--gold-mid), transparent);
+  opacity: 0.3;
+}
+
+.forge-main {
+  flex: 1;
+  padding: 0;
+  position: relative;
+  background: radial-gradient(circle at top right, rgba(139, 51, 34, 0.05), transparent 40%);
+  display: flex;
+  flex-direction: column;
+}
+
+.forge-main-window {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+}
+
+.forge-main-track {
+  display: flex;
+  width: 200%;
+  height: 100%;
+  transition: transform 0.7s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.forge-step-slide {
+  width: 50%;
+  padding: 2.5rem 4rem;
+  /* Reduzido vertical de 4rem para 2.5rem */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.forge-header,
+.forge-form {
+  width: 100%;
+  max-width: 440px;
+  /* Reduzido max-width para não esticar tanto */
+  text-align: left;
+}
+
+.forge-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  /* Gap reduzido para subir o conteúdo */
+}
+
+.forge-step-indicator {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.step-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.step-dot {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  opacity: 0.3;
+  transition: all 0.4s ease;
+}
+
+.step-dot.active {
+  opacity: 1;
+}
+
+.step-number {
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-brand);
+  font-size: 0.95rem;
+  color: var(--gold-dim);
+  background: rgba(0, 0, 0, 0.4);
+  transition: all 0.5s ease;
+}
+
+.step-dot.active .step-number {
+  border-color: var(--gold);
+  color: var(--gold-bright);
+  background: rgba(212, 175, 55, 0.1);
+  box-shadow:
+    0 0 20px rgba(212, 175, 55, 0.2),
+    inset 0 0 10px rgba(212, 175, 55, 0.1);
+  transform: scale(1.1);
+}
+
+.step-label {
+  font-family: var(--font-heading);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  transition: color 0.5s ease;
+}
+
+.step-dot.active .step-label {
+  color: var(--text-bright);
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+}
+
+.step-line {
+  width: 1px;
+  height: 40px;
+  background: rgba(212, 175, 55, 0.1);
+  margin-left: 18px;
+}
+
+.forge-preview {
+  margin-top: auto;
+}
+
+.preview-card {
+  background: linear-gradient(to bottom right, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
+  border: 1px solid rgba(212, 175, 55, 0.1);
+  padding: 1.75rem;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  transition: all 0.5s ease;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.preview-card:hover {
+  border-color: rgba(212, 175, 55, 0.3);
+  transform: translateY(-5px);
+}
+
+.preview-rune {
+  font-family: var(--font-brand);
+  font-size: 2.5rem;
+  color: var(--gold-dim);
+  opacity: 0.5;
+}
+
+.preview-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.preview-label {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+}
+
+.preview-value {
+  font-family: var(--font-brand);
+  font-size: 1.1rem;
+  color: var(--gold);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+}
+
+.forge-header {
+  margin-bottom: 1.5rem;
+}
+
+.forge-form {
+  width: 100%;
+}
+
+.forge-logo {
+  font-family: var(--font-brand);
+  color: var(--gold);
+  letter-spacing: 0.25em;
+  text-decoration: none;
+  font-size: 0.85rem;
+  display: block;
+  margin-bottom: 1.5rem;
+}
+
+.forge-title {
+  font-family: var(--font-brand);
+  font-size: 1.85rem;
+  /* Reduzido de 2.2rem */
+  color: var(--text-bright);
+  margin-bottom: 0.4rem;
+  text-transform: uppercase;
+}
+
+.forge-desc {
+  color: var(--text-muted);
+  font-style: italic;
+  font-size: 1rem;
+}
+
+.forge-input {
+  font-size: 1.1rem !important;
+  padding: 1.2rem !important;
+}
+
+.forge-actions {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+
+.forge-btn-submit {
+  flex: 1;
+}
+
+.forge-footer {
+  margin-top: auto;
+  padding: 1.5rem 4rem;
+  /* Reduzido vertical de 2.5rem */
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  border-top: 1px solid rgba(212, 175, 55, 0.08);
+  background: rgba(0, 0, 0, 0.15);
+}
+
+.forge-footer a {
+  color: var(--gold-dim);
+  text-decoration: none;
+  font-weight: 500;
+  margin-left: 0.4rem;
+  transition: color 0.3s ease;
+}
+
+.forge-footer a:hover {
+  color: var(--gold-bright);
+  text-decoration: underline;
+}
+
+.fade-in {
+  animation: fadeInEffect 0.5s ease forwards;
+}
+
+@keyframes fadeInEffect {
+  from {
+    opacity: 0;
+    transform: translateX(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.auth-footer-text a:hover {
+  color: var(--gold);
+}
+
+.auth-error {
+  background: rgba(200, 75, 49, 0.1);
+  border: 1px solid rgba(200, 75, 49, 0.4);
+  color: var(--crimson-bright);
+  padding: 0.85rem 1rem;
+  font-size: 0.83rem;
+  text-align: center;
+  font-style: italic;
+  line-height: 1.5;
+  margin-bottom: 1.25rem;
+}
