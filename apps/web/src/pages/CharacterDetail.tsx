@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
+import { markRecent } from '../recent'
 import { templatesApi } from '../api/endpoints'
 import { errorMessage } from '../api/client'
 import { initials } from '../components/characters/initials'
@@ -12,6 +13,7 @@ import { useToast } from '../toast'
 
 export function CharacterDetail() {
   const { id = '' } = useParams()
+  useEffect(() => markRecent('template', id), [id])
   const navigate = useNavigate()
   const toast = useToast()
   const queryClient = useQueryClient()

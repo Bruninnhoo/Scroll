@@ -1,7 +1,7 @@
 import type { CampaignStatus } from '@scrollforge/shared'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useEffect, useState, type ReactNode } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { errorMessage } from '../api/client'
 import { campaignsApi } from '../api/endpoints'
 import type { Campaign } from '../api/types'
@@ -133,7 +133,8 @@ export function Campaigns() {
   const queryClient = useQueryClient()
 
   const [section, setSection] = useState<'ativas' | 'arquivadas'>('ativas')
-  const [showJoin, setShowJoin] = useState(false)
+  const [searchParams] = useSearchParams()
+  const [showJoin, setShowJoin] = useState(searchParams.has('join'))
   const [inviteCode, setInviteCode] = useState('')
   const [openMenuId, setOpenMenuId] = useState<string | null>(null)
   const [confirmDelete, setConfirmDelete] = useState<Campaign | null>(null)

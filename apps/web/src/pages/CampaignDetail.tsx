@@ -2,6 +2,7 @@ import type { ContentType } from '@scrollforge/shared'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
+import { markRecent } from '../recent'
 import { errorMessage } from '../api/client'
 import { campaignsApi, charactersApi } from '../api/endpoints'
 import { CampaignHero } from '../components/campaign/CampaignHero'
@@ -46,6 +47,7 @@ const PLAYER_TABS: { tab: Tab; label: string }[] = [
 /** Hub da campanha: cabeçalho + abas. Mestre gerencia conteúdo; jogador vê a própria ficha. */
 export function CampaignDetail() {
   const { id = '' } = useParams()
+  useEffect(() => markRecent('campaign', id), [id])
   const navigate = useNavigate()
   const toast = useToast()
   const [tab, setTab] = useState<Tab>('geral')

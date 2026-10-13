@@ -1,9 +1,5 @@
 /* ===== RESPONSIVE ===== */
 @media (max-width: 900px) {
-  .dashboard-grid {
-    grid-template-columns: 1fr;
-  }
-
   .profile-grid {
     grid-template-columns: 1fr;
   }
