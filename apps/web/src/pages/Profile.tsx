@@ -4,6 +4,7 @@ import { ApiError, errorMessage } from '../api/client'
 import { authApi, uploadImage } from '../api/endpoints'
 import { useAuth, useUser } from '../auth'
 import { ConfirmModal } from '../components/ConfirmModal'
+import { IconCamera, IconKey } from '../components/Icons'
 import { useToast } from '../toast'
 
 const formatDate = (date: string | Date) =>
@@ -95,7 +96,6 @@ export function Profile() {
     <div className="profile-page">
       <div className="container">
         <div className="profile-header">
-          <p className="profile-overline">Configurações</p>
           <h1 className="profile-heading">Meu Pergaminho</h1>
         </div>
 
@@ -119,7 +119,9 @@ export function Profile() {
               ) : (
                 <span className="profile-avatar-initials">{user.username.slice(0, 2).toUpperCase()}</span>
               )}
-              <div className="profile-avatar-overlay">📷</div>
+              <div className="profile-avatar-overlay">
+                <IconCamera />
+              </div>
             </button>
             <div className="profile-username">{user.username}</div>
             <div className="profile-email-display">{user.email}</div>
@@ -173,9 +175,7 @@ export function Profile() {
                 </div>
               </div>
 
-              <div className="rune-divider" style={{ margin: '0.5rem 0' }}>
-                <span className="rune-divider-symbol">ᛁ</span>
-              </div>
+              <div className="rune-divider" style={{ margin: '0.5rem 0' }} />
 
               <div className="form-group">
                 <label className="form-label" htmlFor="p-password">
@@ -195,7 +195,8 @@ export function Profile() {
               {changingCredentials && (
                 <>
                   <div className="credential-change-notice">
-                    ᛟ Para alterar e-mail ou senha, confirme sua runa atual abaixo.
+                    <IconKey />
+                    Para alterar e-mail ou senha, confirme sua runa atual abaixo.
                   </div>
                   <div className="form-group">
                     <label className="form-label" htmlFor="p-current">
@@ -214,7 +215,7 @@ export function Profile() {
                 </>
               )}
 
-              <div style={{ display: 'flex', gap: '0.75rem', marginTop: '0.5rem' }}>
+              <div className="profile-form-actions">
                 <button type="submit" className="btn btn-primary" disabled={saving}>
                   {saving ? 'Gravando Runas...' : 'Salvar Pergaminho'}
                 </button>

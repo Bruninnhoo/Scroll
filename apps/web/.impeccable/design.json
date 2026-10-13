@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-10-12T00:00:00Z",
+  "title": "Design System: Scrollforge",
+  "extensions": {
+    "colorMeta": {
+      "accent": { "role": "primary", "displayName": "Âmbar de Forja", "canonical": "#f5a524", "tonalRamp": ["oklch(22% 0.06 72)", "oklch(32% 0.09 72)", "oklch(44% 0.12 72)", "oklch(56% 0.15 72)", "oklch(67% 0.17 72)", "oklch(78% 0.17 72)", "oklch(88% 0.11 78)", "oklch(95% 0.05 84)"] },
+      "accent-bright": { "role": "primary", "displayName": "Âmbar Claro", "canonical": "#ffb547" },
+      "accent-deep": { "role": "primary", "displayName": "Âmbar Fundo", "canonical": "#d98a12" },
+      "accent-ink": { "role": "primary", "displayName": "Tinta Âmbar", "canonical": "#1a1200" },
+      "accent-faint": { "role": "primary", "displayName": "Véu Âmbar 8%", "canonical": "rgba(245, 165, 36, 0.08)" },
+      "accent-soft": { "role": "primary", "displayName": "Véu Âmbar 16%", "canonical": "rgba(245, 165, 36, 0.16)" },
+      "accent-glow": { "role": "primary", "displayName": "Brasa Âmbar 28%", "canonical": "rgba(245, 165, 36, 0.28)" },
+      "danger": { "role": "semantic", "displayName": "Perigo", "canonical": "#ef5b5b", "tonalRamp": ["oklch(20% 0.08 25)", "oklch(30% 0.12 25)", "oklch(42% 0.16 25)", "oklch(54% 0.19 25)", "oklch(65% 0.19 25)", "oklch(75% 0.14 25)", "oklch(86% 0.08 25)", "oklch(95% 0.03 25)"] },
+      "danger-soft": { "role": "semantic", "displayName": "Perigo Suave", "canonical": "rgba(239, 91, 91, 0.12)" },
+      "success": { "role": "semantic", "displayName": "Sucesso", "canonical": "#3ecf8e", "tonalRamp": ["oklch(20% 0.05 160)", "oklch(30% 0.08 160)", "oklch(42% 0.11 160)", "oklch(54% 0.14 160)", "oklch(66% 0.16 160)", "oklch(76% 0.16 160)", "oklch(87% 0.10 160)", "oklch(95% 0.04 160)"] },
+      "success-soft": { "role": "semantic", "displayName": "Sucesso Suave", "canonical": "rgba(62, 207, 142, 0.12)" },
+      "info": { "role": "semantic", "displayName": "Informação", "canonical": "#5aa9ff", "tonalRamp": ["oklch(20% 0.06 255)", "oklch(30% 0.10 255)", "oklch(42% 0.14 255)", "oklch(54% 0.17 255)", "oklch(66% 0.16 255)", "oklch(76% 0.12 255)", "oklch(87% 0.07 255)", "oklch(95% 0.03 255)"] },
+      "bg-void": { "role": "neutral", "displayName": "Vazio", "canonical": "#0b0c10", "tonalRamp": ["#0b0c10", "#0f1014", "#15171d", "#1b1e26", "#2a2e38", "#3a3f4b", "#8a867d", "#a9a59c"] },
+      "bg-deep": { "role": "neutral", "displayName": "Fundo", "canonical": "#0f1014" },
+      "bg-surface": { "role": "neutral", "displayName": "Superfície", "canonical": "#15171d" },
+      "bg-elevated": { "role": "neutral", "displayName": "Elevado", "canonical": "#1b1e26" },
+      "bg-input": { "role": "neutral", "displayName": "Campo", "canonical": "#111318" },
+      "bg-overlay": { "role": "neutral", "displayName": "Overlay", "canonical": "rgba(11, 12, 16, 0.72)" },
+      "border-faint": { "role": "neutral", "displayName": "Hairline 6%", "canonical": "rgba(255, 255, 255, 0.06)" },
+      "border-subtle": { "role": "neutral", "displayName": "Hairline 10%", "canonical": "rgba(255, 255, 255, 0.1)" },
+      "border-default": { "role": "neutral", "displayName": "Hairline 16%", "canonical": "rgba(255, 255, 255, 0.16)" },
+      "border-strong": { "role": "neutral", "displayName": "Hairline 28%", "canonical": "rgba(255, 255, 255, 0.28)" },
+      "text-bright": { "role": "neutral", "displayName": "Branco Quente", "canonical": "#f7f5f0", "tonalRamp": ["#1a1200", "#3a3730", "#5c584f", "#8a867d", "#a9a59c", "#c8c4bb", "#e6e2da", "#f7f5f0"] },
+      "text-primary": { "role": "neutral", "displayName": "Texto", "canonical": "#e6e2da" },
+      "text-secondary": { "role": "neutral", "displayName": "Texto de Apoio", "canonical": "#a9a59c" },
+      "text-muted": { "role": "neutral", "displayName": "Texto Apagado", "canonical": "#8a867d" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "H1 do hero e H2 do CTA final; Bricolage Grotesque 800 com tracking −0.03 a −0.035em." },
+      "headline": { "displayName": "Headline", "purpose": "H2 de seção dentro de .section-head (42rem)." },
+      "title": { "displayName": "Title", "purpose": "H3 de passo, painel de funcionalidade e card de público (1.15–1.6rem)." },
+      "lead": { "displayName": "Lead", "purpose": "Parágrafo sob o H2 e lead do hero, em text-secondary, 50–60ch." },
+      "body": { "displayName": "Body", "purpose": "Parágrafos e listas, Figtree 400, lh 1.6." },
+      "ui": { "displayName": "UI", "purpose": "Botões (600), links de nav e abas (500), 0.92rem." },
+      "label": { "displayName": "Label", "purpose": "Títulos de coluna do rodapé, rótulo de grupo nos mocks, loading; caixa alta 0.04–0.06em. Nunca kicker acima de H2." }
+    },
+    "shadows": [
+      { "name": "shadow-sm", "value": "0 2px 6px rgba(0, 0, 0, 0.35)", "purpose": "Definido; reservado a pequenos elementos destacados (sem uso na landing)." },
+      { "name": "shadow-md", "value": "0 8px 24px -8px rgba(0, 0, 0, 0.6)", "purpose": "Navbar flutuante, toast de rolagem." },
+      { "name": "shadow-lg", "value": "0 24px 60px -20px rgba(0, 0, 0, 0.7)", "purpose": "Mocks, plate de foto, menu do usuário, gaveta mobile." },
+      { "name": "shadow-accent", "value": "0 10px 28px -10px rgba(245, 165, 36, 0.45)", "purpose": "Botão primário em repouso." },
+      { "name": "token-ring", "value": "0 6px 14px -4px rgba(0, 0, 0, 0.7)", "purpose": "Tokens do tabuleiro mock, com borda branca 2px a 85%." }
+    ],
+    "motion": [
+      { "name": "t-fast", "value": "0.15s ease", "purpose": "Cor, borda e fundo em hover." },
+      { "name": "t-base", "value": "0.25s cubic-bezier(0.2, 0.7, 0.2, 1)", "purpose": "Navbar ao rolar, chevron do FAQ." },
+      { "name": "t-slow", "value": "0.45s cubic-bezier(0.2, 0.7, 0.2, 1)", "purpose": "Transformações de posição (tokens)." },
+      { "name": "rise", "value": "translateY(14px→0) + fade, 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), stagger 0.08s", "purpose": "Entrada do hero." },
+      { "name": "panel-swap", "value": "out: 0.4s −12px fade; in: 0.45s +12px fade, cubic-bezier(0.2, 0.7, 0.2, 1)", "purpose": "Crossfade das abas de funcionalidades." },
+      { "name": "drawer", "value": "transform 0.4s cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Gaveta mobile." },
+      { "name": "menu-in", "value": "0.14s cubic-bezier(0.2, 0.7, 0.2, 1), −6px fade", "purpose": "Menu do usuário." },
+      { "name": "loading-pulse", "value": "1.6s ease-in-out infinite, opacity 0.6→1, scale 0.96→1", "purpose": "Tela de loading." },
+      { "name": "reduced-motion", "value": "prefers-reduced-motion: reduce desliga rise, panel-swap e o parallax --hero-shift", "purpose": "Acessibilidade." }
+    ],
+    "breakpoints": [
+      { "name": "mobile", "value": "600px" },
+      { "name": "tablet", "value": "900px" },
+      { "name": "desktop", "value": "1024px" },
+      { "name": "container", "value": "1180px" }
+    ],
+    "scope": {
+      "built": ["src/styles/00-reset-base.css", "src/styles/03-buttons.css", "src/styles/07-navbar.css", "src/styles/08-hero.css", "src/styles/20-loading.css", "src/components/Icons.tsx", "src/components/Navbar.tsx", "src/components/landing/Mocks.tsx", "src/pages/Landing.tsx"],
+      "legacy": "Login, dashboard, campanhas, fichas, biblioteca e tabuleiro (04, 14–19, 21–47) herdam o mundo só via aliases --gold-* / --crimson-*; estender, não reinventar."
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ação primária em âmbar sólido com tinta escura e sombra âmbar; uma por bloco.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Criar conta grátis</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.7rem 1.35rem; font-family: var(--font-body, Figtree, system-ui, sans-serif); font-size: 0.92rem; font-weight: 600; letter-spacing: 0.005em; line-height: 1; border: 1px solid transparent; border-radius: 999px; cursor: pointer; white-space: nowrap; transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease; } .ds-btn-primary { background: var(--accent, #f5a524); color: var(--accent-ink, #1a1200); box-shadow: var(--shadow-accent, 0 10px 28px -10px rgba(245,165,36,0.45)); } .ds-btn-primary:hover { background: var(--accent-bright, #ffb547); transform: translateY(-1px); } .ds-btn-primary:active { background: var(--accent-deep, #d98a12); transform: translateY(0); } .ds-btn:focus-visible { outline: 2px solid var(--accent, #f5a524); outline-offset: 3px; } .ds-btn:disabled { opacity: 0.45; cursor: not-allowed; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Ação de apoio em grafite elevado com hairline.",
+      "html": "<button class=\"ds-btn ds-btn-secondary\">Entrar</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.7rem 1.35rem; font-family: var(--font-body, Figtree, system-ui, sans-serif); font-size: 0.92rem; font-weight: 600; line-height: 1; border: 1px solid transparent; border-radius: 999px; cursor: pointer; transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease; } .ds-btn-secondary { background: var(--bg-elevated, #1b1e26); color: var(--text-bright, #f7f5f0); border-color: var(--border-default, rgba(255,255,255,0.16)); } .ds-btn-secondary:hover { border-color: var(--border-strong, rgba(255,255,255,0.28)); background: #222631; } .ds-btn:focus-visible { outline: 2px solid var(--accent, #f5a524); outline-offset: 3px; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Ação terciária: transparente com hairline sutil.",
+      "html": "<button class=\"ds-btn ds-btn-ghost\">Ver detalhes</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.7rem 1.35rem; font-family: var(--font-body, Figtree, system-ui, sans-serif); font-size: 0.92rem; font-weight: 600; line-height: 1; border: 1px solid transparent; border-radius: 999px; cursor: pointer; transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease; } .ds-btn-ghost { background: transparent; color: var(--text-primary, #e6e2da); border-color: var(--border-subtle, rgba(255,255,255,0.1)); } .ds-btn-ghost:hover { color: var(--text-bright, #f7f5f0); border-color: var(--border-strong, rgba(255,255,255,0.28)); background: rgba(255,255,255,0.04); } .ds-btn:focus-visible { outline: 2px solid var(--accent, #f5a524); outline-offset: 3px; }"
+    },
+    {
+      "name": "Danger Button",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "Ação destrutiva: contorno vermelho a 35%, preenche com danger-soft no hover.",
+      "html": "<button class=\"ds-btn ds-btn-danger\">Excluir</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.7rem 1.35rem; font-family: var(--font-body, Figtree, system-ui, sans-serif); font-size: 0.92rem; font-weight: 600; line-height: 1; border: 1px solid transparent; border-radius: 999px; cursor: pointer; transition: background 0.15s ease, border-color 0.15s ease; } .ds-btn-danger { background: transparent; color: var(--danger, #ef5b5b); border-color: rgba(239,91,91,0.35); } .ds-btn-danger:hover { background: var(--danger-soft, rgba(239,91,91,0.12)); border-color: var(--danger, #ef5b5b); } .ds-btn:focus-visible { outline: 2px solid var(--accent, #f5a524); outline-offset: 3px; }"
+    },
+    {
+      "name": "Floating Navbar",
+      "kind": "nav",
+      "refersTo": "navbar",
+      "description": "Pílula fixa com vidro, links em pílula e ativo em âmbar sólido.",
+      "html": "<nav class=\"ds-navbar\"><a class=\"ds-navbar-brand\" href=\"#\"><svg width=\"26\" height=\"26\" viewBox=\"0 0 64 64\" aria-hidden=\"true\"><rect width=\"64\" height=\"64\" rx=\"14\" fill=\"#15171d\"/><polygon points=\"32,10 51,21 51,43 32,54 13,43 13,21\" fill=\"none\" stroke=\"#f5a524\" stroke-width=\"3\" stroke-linejoin=\"round\"/><polygon points=\"32,20 43,38 21,38\" fill=\"#f5a524\"/></svg>Scrollforge</a><ul class=\"ds-navbar-nav\"><li><a href=\"#\" class=\"ds-active\">Funcionalidades</a></li><li><a href=\"#\">Tabuleiro</a></li><li><a href=\"#\">Para quem</a></li></ul><div class=\"ds-navbar-actions\"><a href=\"#\" class=\"ds-navbar-ghost\">Entrar</a><a href=\"#\" class=\"ds-navbar-primary\">Criar conta</a></div></nav>",
+      "css": ".ds-navbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.55rem 0.7rem 0.55rem 0.9rem; border-radius: 999px; background: rgba(21,23,29,0.78); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); box-shadow: var(--shadow-md, 0 8px 24px -8px rgba(0,0,0,0.6)); backdrop-filter: blur(14px) saturate(1.2); font-family: var(--font-body, Figtree, system-ui, sans-serif); } .ds-navbar-brand { display: inline-flex; align-items: center; gap: 0.6rem; font-family: var(--font-display, 'Bricolage Grotesque', system-ui, sans-serif); font-weight: 700; font-size: 1.05rem; letter-spacing: -0.01em; color: var(--text-bright, #f7f5f0); text-decoration: none; } .ds-navbar-nav { display: flex; gap: 0.2rem; list-style: none; margin: 0; padding: 0; } .ds-navbar-nav a { display: inline-block; padding: 0.45rem 0.85rem; border-radius: 999px; font-size: 0.92rem; font-weight: 500; color: var(--text-secondary, #a9a59c); text-decoration: none; transition: color 0.15s ease, background 0.15s ease; } .ds-navbar-nav a:hover { color: var(--text-bright, #f7f5f0); background: rgba(255,255,255,0.05); } .ds-navbar-nav a.ds-active { color: var(--accent-ink, #1a1200); background: var(--accent, #f5a524); } .ds-navbar-actions { display: flex; gap: 0.5rem; } .ds-navbar-ghost, .ds-navbar-primary { display: inline-flex; align-items: center; padding: 0.5rem 1rem; border-radius: 999px; font-size: 0.84rem; font-weight: 600; text-decoration: none; border: 1px solid transparent; } .ds-navbar-ghost { color: var(--text-primary, #e6e2da); border-color: var(--border-subtle, rgba(255,255,255,0.1)); } .ds-navbar-ghost:hover { color: var(--text-bright, #f7f5f0); border-color: var(--border-strong, rgba(255,255,255,0.28)); } .ds-navbar-primary { background: var(--accent, #f5a524); color: var(--accent-ink, #1a1200); } .ds-navbar-primary:hover { background: var(--accent-bright, #ffb547); } .ds-navbar a:focus-visible { outline: 2px solid var(--accent, #f5a524); outline-offset: 3px; }"
+    },
+    {
+      "name": "Pill Tabs",
+      "kind": "chip",
+      "refersTo": "tab",
+      "description": "Contêiner pílula com abas; a selecionada vira âmbar sólido e troca o plate com crossfade.",
+      "html": "<div class=\"ds-tabs\" role=\"tablist\"><button class=\"ds-tab\" role=\"tab\" aria-selected=\"true\">Fichas</button><button class=\"ds-tab\" role=\"tab\" aria-selected=\"false\">Campanhas</button><button class=\"ds-tab\" role=\"tab\" aria-selected=\"false\">Biblioteca</button><button class=\"ds-tab\" role=\"tab\" aria-selected=\"false\">Tabuleiro</button></div>",
+      "css": ".ds-tabs { display: inline-flex; flex-wrap: wrap; gap: 0.3rem; padding: 0.3rem; border-radius: 999px; background: var(--bg-surface, #15171d); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); } .ds-tab { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.55rem 1rem; border: none; border-radius: 999px; background: transparent; color: var(--text-secondary, #a9a59c); font-family: var(--font-body, Figtree, system-ui, sans-serif); font-size: 0.92rem; font-weight: 500; cursor: pointer; transition: background 0.15s ease, color 0.15s ease; } .ds-tab:hover { color: var(--text-bright, #f7f5f0); background: rgba(255,255,255,0.05); } .ds-tab[aria-selected='true'] { background: var(--accent, #f5a524); color: var(--accent-ink, #1a1200); font-weight: 600; } .ds-tab:focus-visible { outline: 2px solid var(--accent, #f5a524); outline-offset: 3px; }"
+    },
+    {
+      "name": "Pillar Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Chip informativo em pílula com ícone âmbar de traço único; variantes accent/success usam o véu -soft.",
+      "html": "<span class=\"ds-chip\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 2.5 20.2 7.25v9.5L12 21.5 3.8 16.75v-9.5L12 2.5Z\"/><path d=\"M12 8.25 16.3 15.5H7.7L12 8.25Z\"/></svg>Tabuleiro em tempo real</span> <span class=\"ds-chip ds-chip-sm ds-chip-accent\">D&amp;D 5e</span> <span class=\"ds-chip ds-chip-sm ds-chip-success\">Ativa</span>",
+      "css": ".ds-chip { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.45rem 0.85rem 0.45rem 0.65rem; border-radius: 999px; background: var(--bg-surface, #15171d); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); font-family: var(--font-body, Figtree, system-ui, sans-serif); font-size: 0.88rem; font-weight: 500; color: var(--text-primary, #e6e2da); } .ds-chip svg { color: var(--accent, #f5a524); } .ds-chip-sm { padding: 0.25rem 0.6rem; font-size: 0.7rem; font-weight: 600; background: var(--bg-elevated, #1b1e26); color: var(--text-secondary, #a9a59c); } .ds-chip-accent { background: var(--accent-soft, rgba(245,165,36,0.16)); border-color: transparent; color: var(--accent-bright, #ffb547); } .ds-chip-success { background: var(--success-soft, rgba(62,207,142,0.12)); border-color: transparent; color: var(--success, #3ecf8e); }"
+    },
+    {
+      "name": "Audience Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Card de conteúdo plano: 24px, superfície, hairline, sem sombra; papel como H3 com ícone inline.",
+      "html": "<article class=\"ds-card\"><h3><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"9\" cy=\"8\" r=\"3.25\"/><path d=\"M3.5 19.5c.4-3.4 2.6-5.25 5.5-5.25s5.1 1.85 5.5 5.25\"/><path d=\"M15.5 5.25a3.25 3.25 0 0 1 0 5.5M17.25 14.5c2.1.5 3.2 2.2 3.5 5\"/></svg>Para o mestre</h3><p class=\"ds-card-lead\">Monte a campanha e conduza a sessão de um lugar só.</p><ul><li>Campanhas com convite por código</li><li>Bibliotecas importadas direto para a mesa</li></ul></article>",
+      "css": ".ds-card { padding: 1.9rem 1.9rem 2rem; border-radius: 24px; background: var(--bg-surface, #15171d); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); color: var(--text-primary, #e6e2da); font-family: var(--font-body, Figtree, system-ui, sans-serif); line-height: 1.6; } .ds-card h3 { margin: 0 0 1.2rem; font-family: var(--font-display, 'Bricolage Grotesque', system-ui, sans-serif); font-size: 1.6rem; font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; color: var(--text-bright, #f7f5f0); } .ds-card h3 svg { color: var(--accent, #f5a524); vertical-align: -0.2em; margin-right: 0.4rem; } .ds-card-lead { color: var(--text-secondary, #a9a59c); font-size: 1.02rem; margin: -0.6rem 0 1.2rem; } .ds-card ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.7rem; font-size: 0.97rem; }"
+    },
+    {
+      "name": "FAQ Item",
+      "kind": "custom",
+      "refersTo": "card-compact",
+      "description": "Details nativo em 12px com chevron que gira e fica âmbar ao abrir.",
+      "html": "<details class=\"ds-faq\" open><summary>É gratuito?<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\"/></svg></summary><p>Sim. O registro pede um código de convite gerado por qualquer usuário.</p></details>",
+      "css": ".ds-faq { border-radius: 12px; background: var(--bg-surface, #15171d); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); overflow: hidden; font-family: var(--font-body, Figtree, system-ui, sans-serif); } .ds-faq summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 1.15rem; font-weight: 600; color: var(--text-bright, #f7f5f0); } .ds-faq summary::-webkit-details-marker { display: none; } .ds-faq summary svg { flex: none; color: var(--text-muted, #8a867d); transition: transform 0.25s cubic-bezier(0.2,0.7,0.2,1); } .ds-faq[open] summary svg { transform: rotate(180deg); color: var(--accent, #f5a524); } .ds-faq p { margin: 0; padding: 0 1.15rem 1.1rem; color: var(--text-secondary, #a9a59c); font-size: 0.96rem; line-height: 1.6; } .ds-faq summary:focus-visible { outline: 2px solid var(--accent, #f5a524); outline-offset: -3px; }"
+    },
+    {
+      "name": "Hero Roll Toast",
+      "kind": "custom",
+      "refersTo": "card-compact",
+      "description": "Flutuante de rolagem: dado quadrado âmbar com numeral Bricolage 800 e texto tabular.",
+      "html": "<div class=\"ds-roll\"><span class=\"ds-roll-die\">17</span><span class=\"ds-roll-text\"><strong>Teste de Percepção</strong><span>d20 + 3 = 20</span></span></div>",
+      "css": ".ds-roll { display: inline-flex; align-items: center; gap: 0.7rem; padding: 0.6rem 0.9rem 0.6rem 0.65rem; border-radius: 12px; background: var(--bg-elevated, #1b1e26); border: 1px solid var(--border-default, rgba(255,255,255,0.16)); box-shadow: var(--shadow-md, 0 8px 24px -8px rgba(0,0,0,0.6)); font-family: var(--font-body, Figtree, system-ui, sans-serif); } .ds-roll-die { display: grid; place-items: center; width: 2.35rem; height: 2.35rem; border-radius: 10px; background: var(--accent, #f5a524); color: var(--accent-ink, #1a1200); font-family: var(--font-display, 'Bricolage Grotesque', system-ui, sans-serif); font-weight: 800; font-size: 1.05rem; } .ds-roll-text { display: flex; flex-direction: column; line-height: 1.25; } .ds-roll-text strong { font-size: 0.9rem; color: var(--text-bright, #f7f5f0); } .ds-roll-text span { font-size: 0.76rem; color: var(--text-secondary, #a9a59c); font-variant-numeric: tabular-nums; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "A Forja Moderna",
+    "overview": "Scrollforge é uma plataforma de RPG de mesa que se apresenta como produto de software, não como grimório. O chão é grafite quase preto em quatro degraus próximos; sobre ele, superfícies arredondadas delimitadas por hairlines brancas translúcidas, pílulas para tudo que é clicável e um único acento quente, o âmbar de forja, reservado à ação primária, ao estado ativo e à brasa dos destaques. A fantasia entra por material, nunca por tipografia: dados poliédricos e grade hexagonal em traço fino como tiles de fundo, fotografia real de dados sob luz âmbar como plate, e mockups do produto com dados sintéticos rotulados.\n\nA densidade é editorial-leve: colunas largas (1180px), seções com respiro generoso (4–7.5rem), texto de apoio em branco-quente rebaixado. A hierarquia vem do peso e do tracking negativo do Bricolage Grotesque; o Figtree faz o corpo, os rótulos e toda a UI. Movimento é curto e direcional (subida de 12–14px com fade, 0.4–0.7s, uma curva padrão), desligado em prefers-reduced-motion.\n\nEste mundo substitui dois anteriores (oficina do ferreiro, Grimório Iluminado) que foram descartados. Rejeições confirmadas: serifas místicas e dourado-pergaminho; ornamentos SVG autorais; padrões de fundo fixos com blend; o arranjo \"hero + três cards de ícone\".",
+    "keyCharacteristics": [
+      "Grafite em degraus próximos (#0b0c10 → #1b1e26); profundidade por tom + hairline, sombras só em flutuantes.",
+      "Âmbar de forja (#f5a524) com tinta escura por cima; nunca texto âmbar sobre âmbar.",
+      "Pílulas (999px) para botões, nav, abas, chips; cantos 12–24px para superfícies.",
+      "Display Bricolage Grotesque 700–800 com tracking negativo; Figtree 400–600 para corpo e UI.",
+      "Caracterização por tile geométrico de traço fino e foto real; ícones SVG de traço único 1.75px."
+    ],
+    "rules": [
+      { "name": "The Dark Ink Rule", "body": "Texto sobre âmbar sólido é sempre accent-ink. Âmbar como cor de texto só aparece sobre grafite ou sobre accent-soft.", "section": "colors" },
+      { "name": "The One Ember Rule", "body": "O âmbar marca a ação primária e o estado ativo. Em qualquer bloco, no máximo um botão e um item ativo são âmbar sólido; o resto usa hairline e branco-quente.", "section": "colors" },
+      { "name": "The Hairline Rule", "body": "Bordas são branco translúcido em quatro opacidades. Nenhuma borda colorida em repouso; cor na borda só em estado (hover do avatar, danger/success).", "section": "colors" },
+      { "name": "The No-Kicker Rule", "body": "O label em caixa alta rotula colunas e grupos de campos; não precede títulos. O H2 começa a seção sozinho.", "section": "typography" },
+      { "name": "The Tight Display Rule", "body": "Todo título em Bricolage leva tracking negativo (−0.02em a −0.035em) e text-wrap: balance.", "section": "typography" },
+      { "name": "The Floating-Only Shadow Rule", "body": "Sombra só no que flutua sobre a página (navbar, menus, toasts) ou no que é uma peça do produto exibida (mocks, plate). Cards de conteúdo ficam planos com hairline.", "section": "elevation" },
+      { "name": "The Ember Veil Rule", "body": "A brasa âmbar de fundo é sempre um gradiente radial de 0.10–0.22 de opacidade, nunca um bloco sólido, e sempre atrás de um plate ou faixa com tile.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do usar âmbar sólido só para a ação primária e o estado ativo, sempre com texto accent-ink.",
+      "Do separar seções por hairline border-faint e alternância bg-deep / bg-void, não por divisores desenhados.",
+      "Do manter pílulas (999px) em tudo que é clicável em linha e 12–24px nas superfícies.",
+      "Do caracterizar com dice-tile.svg / hex-grid.svg em traço fino e foto real recortada; registrar a procedência de toda foto em CREDITS.md.",
+      "Do marcar demonstrações com dados sintéticos com o selo \"Dados de exemplo\" e data-plate.",
+      "Do desligar toda animação de entrada e o parallax em prefers-reduced-motion.",
+      "Do estender este sistema às telas internas substituindo --gold-* / --crimson-* por --accent-* / --danger* e os valores rgba(212,175,55) legados pelos tokens de hairline."
+    ],
+    "donts": [
+      "Don't usar serifas, versaletes decorativas ou ornamentos SVG autorais; a fantasia entra por imagem e padrão.",
+      "Don't colocar um rótulo em caixa alta (kicker) acima de um H2; o label só nomeia colunas e grupos de campos.",
+      "Don't aplicar sombra em cards de conteúdo; sombra é para o que flutua ou para plates do produto.",
+      "Don't usar o âmbar como texto sobre âmbar, nem borda colorida em repouso.",
+      "Don't colocar padrão de fundo fixo com mix-blend-mode em página inteira; o único blend permitido é o véu âmbar sobre a foto do CTA final.",
+      "Don't reintroduzir os assets do mundo descartado (d20.png, hero-magic-bg.png, molten-gold.png) nem os ícones de glifo.",
+      "Don't inventar números, depoimentos ou preços nas demonstrações; só funcionalidades implementadas."
+    ]
+  }
+}

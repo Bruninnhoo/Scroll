@@ -7,6 +7,7 @@ import { campaignsApi } from '../api/endpoints'
 import type { Campaign } from '../api/types'
 import { initials } from '../components/characters/initials'
 import { ConfirmModal } from '../components/ConfirmModal'
+import { IconBook, IconKey, IconPlus, IconUsers } from '../components/Icons'
 import { Modal } from '../components/Modal'
 import { useToast } from '../toast'
 
@@ -294,16 +295,13 @@ export function Campaigns() {
     <div className="chars-page">
       <div className="container">
         <div className="chars-header">
-          <div>
-            <p className="chars-overline">Salão das Aventuras</p>
-            <h1 className="chars-title">Minhas Campanhas</h1>
-          </div>
-          <div style={{ display: 'flex', gap: '0.75rem' }}>
+          <h1 className="chars-title">Minhas Campanhas</h1>
+          <div className="chars-header-actions">
             <button className="btn btn-ghost" onClick={() => setShowJoin(true)}>
-              ᛚ Entrar com Código
+              <IconKey /> Entrar com Código
             </button>
             <Link to="/campaigns/new" className="btn btn-primary">
-              ᛚ Nova Campanha
+              <IconPlus /> Nova Campanha
             </Link>
           </div>
         </div>
@@ -337,10 +335,12 @@ export function Campaigns() {
           <div className="chars-grid">{current.data.map(card)}</div>
         ) : current.error ? null : section === 'ativas' ? (
           <div className="chars-empty">
-            <div className="chars-empty-rune">ᛚ</div>
+            <div className="chars-empty-rune">
+              <IconUsers />
+            </div>
             <p className="chars-empty-title">Nenhuma campanha ainda</p>
             <p className="chars-empty-desc">Crie uma nova campanha ou entre com um código de convite.</p>
-            <div style={{ display: 'flex', gap: '0.75rem', marginTop: '1.5rem', justifyContent: 'center' }}>
+            <div className="chars-empty-actions">
               <button className="btn btn-ghost" onClick={() => setShowJoin(true)}>
                 Entrar com Código
               </button>
@@ -351,7 +351,9 @@ export function Campaigns() {
           </div>
         ) : (
           <div className="chars-empty">
-            <div className="chars-empty-rune">🗄</div>
+            <div className="chars-empty-rune">
+              <IconBook />
+            </div>
             <p className="chars-empty-title">Nenhuma campanha arquivada</p>
             <p className="chars-empty-desc">Campanhas arquivadas ficam aqui preservadas para consulta.</p>
           </div>

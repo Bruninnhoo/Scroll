@@ -3,11 +3,11 @@
 
   0%,
   100% {
-    opacity: 0.35;
+    opacity: 0.4;
   }
 
   50% {
-    opacity: 0.65;
+    opacity: 0.75;
   }
 }
 
@@ -15,14 +15,15 @@
 .skeleton-portrait,
 .skeleton-line,
 .skeleton-badge {
-  background: linear-gradient(90deg, var(--bg-elevated), var(--bg-card), var(--bg-elevated));
-  border-radius: 2px;
+  background: var(--bg-elevated);
+  border-radius: var(--radius-sm);
   animation: skeletonPulse 1.8s ease infinite;
 }
 
 .camp-card-skeleton {
   background: var(--bg-surface);
-  border: 1px solid var(--border-faint);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
   overflow: hidden;
 }
 
@@ -30,29 +31,30 @@
   width: 100%;
   aspect-ratio: 16/9;
   border-radius: 0;
-  border-bottom: 1px solid rgba(201, 168, 76, 0.06);
+  border-bottom: 1px solid var(--border-faint);
 }
 
 .char-card-skeleton {
   display: flex;
   align-items: center;
-  gap: 1rem;
-  background: var(--bg-card);
-  border: 1px solid var(--border-faint);
-  padding: 1.25rem;
+  gap: 0.9rem;
+  padding: 1rem 1.1rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
 }
 
 .skeleton-portrait {
-  width: 54px;
-  height: 54px;
-  border-radius: 50%;
+  width: 3.25rem;
+  height: 3.25rem;
   flex-shrink: 0;
+  border-radius: 50%;
 }
 
 .skeleton-line {
   height: 10px;
-  border-radius: 4px;
   margin-bottom: 0.5rem;
+  border-radius: 5px;
 }
 
 .skeleton-line-lg {
@@ -74,7 +76,17 @@
 }
 
 .skeleton-badge {
-  height: 18px;
   width: 60px;
-  border-radius: 3px;
+  height: 18px;
+  border-radius: var(--radius-pill);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .skeleton-banner,
+  .skeleton-portrait,
+  .skeleton-line,
+  .skeleton-badge {
+    animation: none;
+  }
 }

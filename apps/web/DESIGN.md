@@ -1,0 +1,358 @@
+---
+name: Scrollforge
+description: Plataforma brasileira de RPG de mesa em grafite quase preto, âmbar de forja e pílulas.
+colors:
+  accent: "#f5a524"
+  accent-bright: "#ffb547"
+  accent-deep: "#d98a12"
+  accent-ink: "#1a1200"
+  accent-faint: "rgba(245, 165, 36, 0.08)"
+  accent-soft: "rgba(245, 165, 36, 0.16)"
+  accent-glow: "rgba(245, 165, 36, 0.28)"
+  danger: "#ef5b5b"
+  danger-soft: "rgba(239, 91, 91, 0.12)"
+  success: "#3ecf8e"
+  success-soft: "rgba(62, 207, 142, 0.12)"
+  info: "#5aa9ff"
+  bg-void: "#0b0c10"
+  bg-deep: "#0f1014"
+  bg-surface: "#15171d"
+  bg-elevated: "#1b1e26"
+  bg-input: "#111318"
+  bg-overlay: "rgba(11, 12, 16, 0.72)"
+  border-faint: "rgba(255, 255, 255, 0.06)"
+  border-subtle: "rgba(255, 255, 255, 0.1)"
+  border-default: "rgba(255, 255, 255, 0.16)"
+  border-strong: "rgba(255, 255, 255, 0.28)"
+  text-bright: "#f7f5f0"
+  text-primary: "#e6e2da"
+  text-secondary: "#a9a59c"
+  text-muted: "#8a867d"
+typography:
+  display:
+    fontFamily: "Bricolage Grotesque, Segoe UI, system-ui, sans-serif"
+    fontSize: "clamp(2.5rem, 5.4vw, 4.4rem)"
+    fontWeight: 800
+    lineHeight: 1.02
+    letterSpacing: "-0.035em"
+  headline:
+    fontFamily: "Bricolage Grotesque, Segoe UI, system-ui, sans-serif"
+    fontSize: "clamp(1.85rem, 3.4vw, 2.6rem)"
+    fontWeight: 700
+    lineHeight: 1.1
+    letterSpacing: "-0.02em"
+  title:
+    fontFamily: "Bricolage Grotesque, Segoe UI, system-ui, sans-serif"
+    fontSize: "1.15rem"
+    fontWeight: 700
+    lineHeight: 1.1
+    letterSpacing: "-0.02em"
+  body:
+    fontFamily: "Figtree, Segoe UI, system-ui, sans-serif"
+    fontSize: "1rem"
+    fontWeight: 400
+    lineHeight: 1.6
+    letterSpacing: "normal"
+  lead:
+    fontFamily: "Figtree, Segoe UI, system-ui, sans-serif"
+    fontSize: "1.08rem"
+    fontWeight: 400
+    lineHeight: 1.6
+    letterSpacing: "normal"
+  ui:
+    fontFamily: "Figtree, Segoe UI, system-ui, sans-serif"
+    fontSize: "0.92rem"
+    fontWeight: 500
+    lineHeight: 1
+    letterSpacing: "0.005em"
+  label:
+    fontFamily: "Figtree, Segoe UI, system-ui, sans-serif"
+    fontSize: "0.8rem"
+    fontWeight: 600
+    lineHeight: 1.4
+    letterSpacing: "0.04em"
+rounded:
+  sm: "8px"
+  md: "12px"
+  lg: "18px"
+  xl: "24px"
+  pill: "999px"
+spacing:
+  xs: "0.5rem"
+  sm: "0.75rem"
+  md: "1rem"
+  lg: "1.5rem"
+  xl: "2rem"
+  section: "clamp(4rem, 9vw, 7.5rem)"
+components:
+  button-primary:
+    backgroundColor: "{colors.accent}"
+    textColor: "{colors.accent-ink}"
+    typography: "{typography.ui}"
+    rounded: "{rounded.pill}"
+    padding: "0.7rem 1.35rem"
+  button-primary-hover:
+    backgroundColor: "{colors.accent-bright}"
+    textColor: "{colors.accent-ink}"
+  button-primary-active:
+    backgroundColor: "{colors.accent-deep}"
+    textColor: "{colors.accent-ink}"
+  button-secondary:
+    backgroundColor: "{colors.bg-elevated}"
+    textColor: "{colors.text-bright}"
+    typography: "{typography.ui}"
+    rounded: "{rounded.pill}"
+    padding: "0.7rem 1.35rem"
+  button-ghost:
+    backgroundColor: "transparent"
+    textColor: "{colors.text-primary}"
+    typography: "{typography.ui}"
+    rounded: "{rounded.pill}"
+    padding: "0.7rem 1.35rem"
+  button-danger:
+    backgroundColor: "transparent"
+    textColor: "{colors.danger}"
+    typography: "{typography.ui}"
+    rounded: "{rounded.pill}"
+    padding: "0.7rem 1.35rem"
+  button-success:
+    backgroundColor: "transparent"
+    textColor: "{colors.success}"
+    typography: "{typography.ui}"
+    rounded: "{rounded.pill}"
+    padding: "0.7rem 1.35rem"
+  button-lg:
+    padding: "0.95rem 1.7rem"
+  button-sm:
+    padding: "0.5rem 1rem"
+  navbar:
+    backgroundColor: "transparent"
+    textColor: "{colors.text-secondary}"
+    rounded: "0"
+    padding: "0 max(1.5rem, calc((100% - 1180px) / 2))"
+    height: "4rem"
+  navbar-scrolled:
+    backgroundColor: "rgba(15, 16, 20, 0.86)"
+    borderColor: "{colors.border-subtle}"
+  nav-link:
+    textColor: "{colors.text-secondary}"
+    typography: "{typography.ui}"
+    rounded: "0"
+    padding: "0 0.85rem"
+  nav-link-active:
+    textColor: "{colors.text-bright}"
+    borderColor: "{colors.accent}"
+  tab:
+    backgroundColor: "transparent"
+    textColor: "{colors.text-secondary}"
+    typography: "{typography.ui}"
+    rounded: "{rounded.pill}"
+    padding: "0.55rem 1rem"
+  tab-selected:
+    backgroundColor: "{colors.accent}"
+    textColor: "{colors.accent-ink}"
+  chip:
+    backgroundColor: "{colors.bg-surface}"
+    textColor: "{colors.text-primary}"
+    rounded: "{rounded.pill}"
+    padding: "0.45rem 0.85rem 0.45rem 0.65rem"
+  chip-accent:
+    backgroundColor: "{colors.accent-soft}"
+    textColor: "{colors.accent-bright}"
+    rounded: "{rounded.pill}"
+    padding: "0.25rem 0.6rem"
+  card:
+    backgroundColor: "{colors.bg-surface}"
+    textColor: "{colors.text-primary}"
+    rounded: "{rounded.xl}"
+    padding: "1.9rem 1.9rem 2rem"
+  card-compact:
+    backgroundColor: "{colors.bg-surface}"
+    textColor: "{colors.text-bright}"
+    rounded: "{rounded.md}"
+    padding: "1rem 1.15rem"
+  plate:
+    backgroundColor: "{colors.bg-surface}"
+    textColor: "{colors.text-primary}"
+    rounded: "{rounded.lg}"
+---
+
+# Design System: Scrollforge
+
+## Overview
+
+**Creative North Star: "A Forja Moderna"**
+
+Scrollforge é uma plataforma de RPG de mesa que se apresenta como produto de software, não como grimório. O chão é grafite quase preto em quatro degraus próximos; sobre ele, superfícies arredondadas delimitadas por hairlines brancas translúcidas, pílulas para tudo que é clicável e um único acento quente, o âmbar de forja, reservado à ação primária, ao estado ativo e à brasa dos destaques. A fantasia entra por material, nunca por tipografia: dados poliédricos e grade hexagonal em traço fino como tiles de fundo, fotografia real de dados sob luz âmbar como plate, e mockups do produto com dados sintéticos rotulados.
+
+A densidade é editorial-leve: colunas largas (1180px), seções com respiro generoso (4–7.5rem), texto de apoio em branco-quente rebaixado. A hierarquia vem do peso e do tracking negativo do Bricolage Grotesque; o Figtree faz o corpo, os rótulos e toda a UI. Movimento é curto e direcional (subida de 12–14px com fade, 0.4–0.7s, uma curva padrão), desligado em `prefers-reduced-motion`.
+
+Este mundo substitui dois anteriores (oficina do ferreiro, Grimório Iluminado) que foram descartados. Rejeições confirmadas: serifas místicas e dourado-pergaminho; ornamentos SVG autorais; padrões de fundo fixos com blend; o arranjo "hero + três cards de ícone".
+
+**Escopo construído (2026-10-13):** tokens, botões, navbar, landing completa e as telas internas principais: login e registro (`14`, `16`), formulários (`04`), dashboard (`17`), perfil (`18`), toasts (`19`), concha de página, estado vazio, cards e detalhe de ficha (`21`), listas e modais de campanhas (`24`), marketplace da biblioteca (`31`, `47`) e skeletons (`39`). Ícones de traço único em `src/components/Icons.tsx` substituem os glifos rúnicos. Ainda no CSS legado, herdando só os tokens: tabuleiro (`27`–`30`), fichas de criatura/item/magia (`43`–`45`), diário (`46`), modais de recorte/importação (`35`, `36`) e os formulários de biblioteca (`40`–`41`). Trabalho futuro nessas telas deve estender este sistema, não inventar outro.
+
+**Key Characteristics:**
+- Grafite em degraus próximos (#0b0c10 → #1b1e26); profundidade por tom + hairline, sombras só em flutuantes.
+- Âmbar de forja (#f5a524) com tinta escura por cima; nunca texto âmbar sobre âmbar.
+- Pílulas (999px) para botões, nav, abas, chips; cantos 12–24px para superfícies.
+- Display Bricolage Grotesque 700–800 com tracking negativo; Figtree 400–600 para corpo e UI.
+- Caracterização por tile geométrico de traço fino e foto real; ícones SVG de traço único 1.75px.
+
+## Colors
+
+Grafite quase preto, branco-quente e um só acento de brasa; estados verde/vermelho/azul aparecem apenas como semântica.
+
+### Primary
+- **Âmbar de Forja** (`accent`): fundo do botão primário, sublinhado do link ativo da navbar, aba selecionada, filtro ligado, `em` do H1, ícones dos pilares e da lista de funcionalidades, anel de foco, seleção de texto, caret.
+- **Âmbar Claro** (`accent-bright`): hover do primário, texto sobre `accent-soft` (avatar do mock, chip accent, link ativo do drawer mobile), ícone dos nós do fluxo.
+- **Âmbar Fundo** (`accent-deep`): estado pressionado do primário; fim do gradiente do trilho do fluxo.
+- **Tinta Âmbar** (`accent-ink`): o texto que vai sobre qualquer superfície âmbar sólida.
+- **Véus** (`accent-faint` / `accent-soft` / `accent-glow`): fundos de chips e avatares em âmbar, brasa radial atrás do plate do hero e da faixa hex, sombra do botão primário.
+
+### Neutral
+- **Vazio** (`bg-void`): seções de contraste (funcionalidades, FAQ, rodapé) e selo "Dados de exemplo".
+- **Fundo** (`bg-deep`): `body` e chão padrão das seções; a navbar rolada é este tom a 86% com blur.
+- **Superfície** (`bg-surface`): cards, mocks, contêiner das abas, chips de pilar, gaveta mobile.
+- **Elevado** (`bg-elevated`): botão secundário, menu do usuário, toast de rolagem, linhas e células dentro dos mocks.
+- **Campo** (`bg-input`): trilho da barra de PV, bloco do código de convite, fundo de arte dos mini-cards.
+- **Overlay** (`bg-overlay`): backdrop da gaveta mobile.
+- **Hairlines** (`border-faint` → `border-strong`): quatro opacidades de branco. `faint` separa seções e linhas internas; `subtle` contorna cards e pílulas; `default` contorna elementos interativos e menus; `strong` é o hover.
+- **Branco Quente** (`text-bright` / `text-primary` / `text-secondary` / `text-muted`): títulos e botões; corpo; parágrafos de apoio e nav em repouso; rótulos, notas e legendas.
+
+### Semantic
+- **Perigo** (`danger`, `danger-soft`): botão danger, item "Sair" do menu.
+- **Sucesso** (`success`, `success-soft`): barra de PV, chip de status, rodapé do mock de ficha.
+- **Informação** (`info`): ícone do card de jogador; único uso.
+
+### Named Rules
+**The Dark Ink Rule.** Texto sobre âmbar sólido é sempre `accent-ink`. Âmbar como cor de texto só aparece sobre grafite ou sobre `accent-soft`.
+
+**The One Ember Rule.** O âmbar marca a ação primária e o estado ativo. Em qualquer bloco, no máximo um botão e um item ativo são âmbar sólido; o resto usa hairline e branco-quente.
+
+**The Hairline Rule.** Bordas são branco translúcido em quatro opacidades. Nenhuma borda colorida em repouso; cor na borda só em estado (hover do avatar, danger/success).
+
+## Typography
+
+**Display Font:** Bricolage Grotesque (opsz 12–96, pesos 500–800; fallback Segoe UI, system-ui)
+**Body Font:** Figtree (400–700, itálico 400; fallback Segoe UI, system-ui)
+
+**Character:** Um grotesco com personalidade, apertado e pesado, sobre um corpo humanista limpo. A fantasia não entra pela letra: nenhuma serifa, nenhuma versalete decorativa.
+
+### Hierarchy
+- **Display** (800, `clamp(2.5rem, 5.4vw, 4.4rem)`, lh 1.02, ls −0.035em): H1 do hero. O H2 do CTA final usa a mesma voz em `clamp(2rem, 4.4vw, 3.3rem)`, ls −0.03em, largura máxima 18ch.
+- **Headline** (700, `clamp(1.85rem, 3.4vw, 2.6rem)`, lh 1.1, ls −0.02em): H2 de seção, dentro de `.section-head` com 42rem de largura.
+- **Title** (700, 1.15–1.6rem, lh 1.1): H3 de passo (1.15rem), de painel de funcionalidade (`clamp(1.5rem, 2.6vw, 2.1rem)`) e de card de público (1.6rem).
+- **Lead** (400, 1.08rem, `text-secondary`, ≤60ch): parágrafo sob o H2; o lead do hero vai a `clamp(1.05rem, 1.5vw, 1.22rem)`, ≤50ch.
+- **Body** (400, 0.95–1rem, lh 1.6): parágrafos e listas; itens de lista em `text-primary` 0.97rem, apoio em `text-secondary`.
+- **UI** (500–600, 0.92rem, lh 1): botões (600), links de nav e abas (500); `btn-lg` 1rem, `btn-sm` 0.84rem.
+- **Label** (600, 0.7–0.8rem, ls 0.04–0.06em, caixa alta, `text-muted`): títulos de coluna do rodapé, rótulo de grupo nos mocks, texto da tela de loading. Nunca acima de um H2.
+- **Numerais** (Bricolage 700–800 em `text-bright` ou `accent`, `tabular-nums`): valores de atributo, resultado de rolagem, dado do toast.
+
+### Named Rules
+**The No-Kicker Rule.** O label em caixa alta rotula colunas e grupos de campos; não precede títulos. O H2 começa a seção sozinho.
+
+**The Tight Display Rule.** Todo título em Bricolage leva tracking negativo (−0.02em a −0.035em) e `text-wrap: balance`.
+
+## Layout
+
+Container de 1180px centrado com 1.5rem de margem lateral (1rem abaixo de 600px). Cada seção ocupa `--section-pad: clamp(4rem, 9vw, 7.5rem)` vertical e separa-se da anterior por uma hairline `border-faint`; seções alternam `bg-deep` e `bg-void` para marcar ritmo sem divisores desenhados. A navbar é fixa, rente ao topo e de largura total (4rem de altura), com o conteúdo alinhado ao container por `padding-inline: max(1.5rem, calc((100% - 1180px) / 2))`; o hero compensa com `padding-top: calc(6rem + 2vw)`.
+
+Grades são de duas colunas assimétricas (`0.8fr / 1.2fr`, `0.85fr / 1.15fr`, `1.05fr / 1fr`) com `gap: clamp(1.5rem, 4vw, 3.5rem)`, texto de um lado e demonstração do outro; o fluxo é a exceção com quatro nós sobre um trilho de 2px em gradiente âmbar. Abaixo de 1024px o fluxo vai a duas colunas e perde o trilho; abaixo de 900px todas as grades empilham em uma coluna, a navbar desktop vira gaveta lateral (`min(20rem, 88vw)`) e o plate do hero muda de 4/4.6 para 16/11; abaixo de 600px o fluxo empilha, os botões do hero ocupam a largura toda e o toast de rolagem some.
+
+Ritmo interno em rem: 0.5 / 0.75 / 1 / 1.5 / 2; gaps de chips 0.4–0.5rem; padding de card 1.9–2rem; de item compacto 0.9–1.15rem. Larguras de leitura: 42rem para cabeçalhos de seção, 50–60ch para leads, 28ch para descrições de passo, 34ch para o texto da marca no rodapé.
+
+## Elevation & Depth
+
+Híbrido: profundidade por tom em repouso (degraus de grafite + hairline), sombra com deslocamento só para o que flutua ou se destaca. Superfícies de seção não têm sombra; cards de público e itens de FAQ também não. Os menus, o toast de rolagem, o plate de foto e os mocks têm sombra escura com offset e blur grandes; o botão primário carrega uma sombra âmbar. Vidro (`backdrop-filter: blur(6–14px)`) aparece na navbar, no selo de dados sintéticos e nos fatos da faixa hex, sempre sobre fundo translúcido de `bg-surface`/`bg-void`.
+
+### Shadow Vocabulary
+- **sm** (`box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35)`): definido, ainda sem uso na landing; reservado a elementos pequenos destacados.
+- **md** (`box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.6)`): toast de rolagem.
+- **lg** (`box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.7)`): mocks, plate de foto do hero, menu do usuário, gaveta mobile.
+- **accent** (`box-shadow: 0 10px 28px -10px rgba(245, 165, 36, 0.45)`): botão primário em repouso.
+- **token ring** (`0 6px 14px -4px rgba(0, 0, 0, 0.7)` + borda branca 2px): tokens no tabuleiro mock.
+
+### Named Rules
+**The Floating-Only Shadow Rule.** Sombra só no que flutua sobre a página (menus, toasts; a navbar é plana, separada por hairline) ou no que é uma peça do produto exibida (mocks, plate). Cards de conteúdo ficam planos com hairline.
+
+**The Ember Veil Rule.** A brasa âmbar de fundo é sempre um gradiente radial de 0.10–0.22 de opacidade, nunca um bloco sólido, e sempre atrás de um plate ou faixa com tile.
+
+## Shapes
+
+Dois vocabulários: pílula (999px) para tudo que se clica em linha (botões, links de nav, abas, chips, filtros, barra de ferramentas do tabuleiro, selo) e cantos arredondados para superfícies, em quatro degraus: 8px para células internas (atributos, itens de lista, dados), 12px para itens compactos (FAQ, fatos, menu, toast, mini-cards), 18px para plates e mocks, 24px para cards grandes e o plate de foto. Avatares, nós do fluxo, tokens e hambúrguer são círculos. Bordas são hairlines de 1px (2px no avatar, nos nós do fluxo e nos tokens); o código de convite usa borda tracejada 1px `border-default`. Imagens são sempre recortadas pelo contêiner (`overflow: hidden`) e levam um gradiente de `bg-void` subindo da base.
+
+Padrões: `dice-tile.svg` (260×260, traço branco 1px a 9%) como fundo do hero com máscara vertical e parallax de uma camada, e como arte dos mini-cards a 160px; `hex-grid.svg` (84×48, traço branco 1px a 8%) como fundo da faixa do tabuleiro e da capa do mock de campanha. Fotos (Unsplash, créditos em `public/assets/photos/CREDITS.md`) só dentro de plate recortado ou como fundo do CTA final com `saturate(0.55)` e véu âmbar em `mix-blend-mode: color`.
+
+## Components
+
+### Buttons
+Pílulas firmes, texto Figtree 600 a 0.92rem, ícone a 1.05em; transições de 0.15s.
+- **Shape:** pílula (999px), borda 1px (transparente no primário).
+- **Primary:** âmbar sobre tinta escura, sombra âmbar; padding 0.7rem 1.35rem. Hover sobe 1px e clareia (`accent-bright`); pressionado volta e escurece (`accent-deep`).
+- **Secondary:** `bg-elevated` + `border-default`, texto `text-bright`; hover `border-strong` e fundo levemente mais claro.
+- **Ghost:** transparente + `border-subtle`, texto `text-primary`; hover `border-strong` e véu branco 4%.
+- **Danger / Success:** transparentes com borda da cor semântica a 35% e texto na cor; hover preenche com o `-soft`.
+- **Sizes:** `lg` 0.95rem 1.7rem / 1rem; `sm` 0.5rem 1rem / 0.84rem; `full` 100%. Desabilitado: opacidade 0.45.
+- **Focus:** anel global de 2px `accent` com offset 3px.
+
+### Chips
+- **Pilar** (hero): pílula `bg-surface` + `border-subtle`, ícone âmbar 1rem à esquerda, texto 0.88rem 500.
+- **Status / Sistema** (mocks): pílula 0.7rem 600 em `bg-elevated`; variantes `accent` e `success` usam o `-soft` como fundo, sem borda.
+- **Filtro** (mock de biblioteca): pílula 0.74rem; ligado vira âmbar sólido com tinta escura.
+- **Selo de dado sintético:** pílula 0.68rem em `bg-void` a 75% com blur 6px, canto superior direito de cada demonstração.
+
+### Cards / Containers
+- **Card de público:** 24px, `bg-surface`, `border-subtle`, padding 1.9rem; H3 1.6rem com ícone 1.5rem inline (âmbar para mestre, `info` para jogador); lista com ícones `text-muted`. Sem sombra.
+- **Item compacto** (FAQ, fatos do tabuleiro): 12px, `bg-surface` (85% + blur na faixa hex), `border-subtle`, padding ~1rem 1.15rem. FAQ é `<details>` com chevron que gira 180° e fica âmbar ao abrir.
+- **Mock / Plate:** 18px, `bg-surface`, `border-subtle`, `shadow-lg`, fonte 0.86rem, cabeçalho com hairline `border-faint` inferior e avatar circular em `accent-soft`. Marcado `data-plate` para troca por screenshot real.
+
+### Inputs / Fields
+- **Campo** (`.form-input`): fundo `bg-input`, borda 1px `border-default`, raio `md`, padding 0.75rem 0.95rem, texto `text-primary` 0.95rem, placeholder `text-muted` sem itálico. Hover `border-strong`; foco borda `accent` + anel 3px `accent-soft`; erro borda `danger` + anel `danger-soft`. Select com chevron SVG `text-muted`; textarea 110px mínimo.
+- **Rótulo** (`.form-label`): Figtree 500 0.86rem `text-secondary`, sem caixa alta; sufixo opcional em `text-muted` 400.
+- **Avisos inline** (`.auth-error`, `.success-banner`, `.credential-change-notice`): raio `md`, fundo `-soft` da cor semântica com borda a 35%, texto 0.86rem; nunca barra colorida lateral.
+- **Senha**: botão de olho circular 2rem dentro do campo, `text-muted` → `text-bright`.
+
+### Page Shell (telas internas)
+Chão `bg-deep`, `padding: 6.5rem 0 5rem` sob a navbar, container de 1180px. Cabeçalho de página é só o H1 em Headline (sem kicker) com as ações à direita, separado por hairline `border-faint`. Estado vazio: card 24px `bg-surface` com ícone em círculo `accent-soft` 3.5rem, título Title 1.3rem e lead curto. Cards de lista (ficha, campanha, biblioteca) são 18px `bg-surface` + `border-subtle`; hover `border-strong`, sobe 2px, `shadow-md` só nos que têm imagem. Modais: `bg-surface`, `border-default`, 18px, `shadow-lg`, backdrop `bg-overlay` com blur 4px.
+
+### Navigation
+- **Navbar:** barra fixa rente ao topo, largura total, 4rem (3.5rem no mobile), grid `auto 1fr auto` com links centrados e conteúdo alinhado ao container (`padding-inline: max(1.5rem, calc((100% - 1180px) / 2 + 1.5rem))`); transparente sobre o hero, após 40px de rolagem (ou fora da landing) vira `bg-deep` a 86% com blur 14px e hairline `border-subtle` inferior. Sem sombra. Marca em Bricolage 700 1.1rem com o logo (quadrado 14px de raio em `bg-surface`, d20 em traço âmbar 3px com face frontal cheia).
+- **Links:** texto 0.92rem 500 em `text-secondary` ocupando a altura toda; hover `text-bright`; ativo `text-bright` com sublinhado âmbar de 2px rente à hairline, que cresce do centro (`scaleX`, `--t-base`).
+- **Ações:** "Entrar" como `btn-ghost`/secondary, "Criar conta" como `btn-primary`; usuário logado vê botão de convite (pílula hairline) e avatar circular 2.35rem com borda 2px que fica âmbar no hover.
+- **Menu do usuário:** 12px, `bg-elevated`, `border-default`, `shadow-lg`, entrada de 0.14s descendo 6px; item "Sair" em `danger`.
+- **Mobile (≤900px):** hambúrguer circular; gaveta direita `bg-surface` com `shadow-lg`, links 1.05rem em 12px, ativo em `accent-soft` + `accent-bright`; backdrop `bg-overlay` com blur 4px.
+
+### Pill Tabs (signature)
+Contêiner pílula `bg-surface` + `border-subtle` com 0.3rem de padding; abas são pílulas 0.92rem 500 com ícone 1rem; a selecionada (`aria-selected`) vira âmbar sólido, tinta escura, 600. Trocar de aba faz o painel antigo sair subindo 12px com fade (0.4s) enquanto o novo entra subindo de +12px (0.45s), ambos na curva padrão; com `prefers-reduced-motion` a troca é instantânea.
+
+### Flow Rail (signature)
+Quatro passos sem cards: ícones circulares 3rem em `bg-deep` com borda 2px âmbar e anel de 6px na cor do fundo, unidos por um trilho de 2px em gradiente `accent → accent-deep → border-default` a 70%; o último nó é âmbar sólido. Abaixo de 1024px o trilho desaparece.
+
+### Hero Roll Toast (signature)
+Pequeno flutuante 12px em `bg-elevated` + `border-default` + `shadow-md` com dado quadrado 2.35rem (10px, âmbar, numeral Bricolage 800) e duas linhas de texto tabular; entra com atraso de 0.9s. Oculto abaixo de 600px.
+
+### Icons
+Marca `Logo` (viewBox 64) e 21 ícones de traço único (viewBox 24, `stroke-width` 1.75, pontas e junções arredondadas, `currentColor`, `aria-hidden`), dimensionados pelo contexto entre 0.8rem e 1.5rem. Nenhum glifo de fonte, nenhum emoji.
+
+### Motion
+Três durações: `--t-fast` 0.15s ease para cor e borda; `--t-base` 0.25s e `--t-slow` 0.45s na curva `cubic-bezier(0.2, 0.7, 0.2, 1)` para transformações. Entradas são "subir e aparecer" (12–14px) com escalonamento de 0.08s; a gaveta mobile usa `cubic-bezier(0.16, 1, 0.3, 1)` em 0.4s; o loading pulsa 1.6s. O tile do hero desloca com o scroll via `--hero-shift`. Tudo é desligado em `prefers-reduced-motion: reduce`.
+
+## Do's and Don'ts
+
+### Do:
+- **Do** usar âmbar sólido só para a ação primária e o estado ativo, sempre com texto `accent-ink`.
+- **Do** separar seções por hairline `border-faint` e alternância `bg-deep` / `bg-void`, não por divisores desenhados.
+- **Do** manter pílulas (999px) em tudo que é clicável em linha e 12–24px nas superfícies.
+- **Do** caracterizar com `dice-tile.svg` / `hex-grid.svg` em traço fino e foto real recortada; registrar a procedência de toda foto em `CREDITS.md`.
+- **Do** marcar demonstrações com dados sintéticos com o selo "Dados de exemplo" e `data-plate`.
+- **Do** desligar toda animação de entrada e o parallax em `prefers-reduced-motion`.
+- **Do** estender este sistema às telas internas substituindo `--gold-*` / `--crimson-*` por `--accent-*` / `--danger*` e os valores rgba(212,175,55) legados pelos tokens de hairline.
+
+### Don't:
+- **Don't** usar serifas, versaletes decorativas ou ornamentos SVG autorais; a fantasia entra por imagem e padrão.
+- **Don't** colocar um rótulo em caixa alta (kicker) acima de um H2; o label só nomeia colunas e grupos de campos.
+- **Don't** aplicar sombra em cards de conteúdo; sombra é para o que flutua ou para plates do produto.
+- **Don't** usar o âmbar como texto sobre âmbar, nem borda colorida em repouso.
+- **Don't** colocar padrão de fundo fixo com `mix-blend-mode` em página inteira; o único blend permitido é o véu âmbar sobre a foto do CTA final.
+- **Don't** reintroduzir os assets do mundo descartado (`d20.png`, `hero-magic-bg.png`, `molten-gold.png`) nem os ícones de glifo.
+- **Don't** inventar números, depoimentos ou preços nas demonstrações; só funcionalidades implementadas.

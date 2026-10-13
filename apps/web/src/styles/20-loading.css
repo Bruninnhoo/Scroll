@@ -5,13 +5,32 @@
   align-items: center;
   justify-content: center;
   flex-direction: column;
-  gap: 1.25rem;
-  background: var(--bg-void);
+  gap: 1.1rem;
+  background: var(--bg-deep);
 }
 
 .loading-rune {
-  font-family: var(--font-heading);
-  font-size: 3.5rem;
-  color: var(--gold-dim);
-  animation: spin 4s linear infinite;
+  display: inline-flex;
+  animation: loading-pulse 1.6s ease-in-out infinite;
+}
+
+.loading-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+@keyframes loading-pulse {
+  0%,
+  100% {
+    opacity: 0.6;
+    transform: scale(0.96);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
 }

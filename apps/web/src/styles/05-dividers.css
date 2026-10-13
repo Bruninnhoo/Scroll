@@ -1,23 +1,10 @@
 /* ===== DIVIDERS ===== */
 .rune-divider {
-  display: flex;
-  align-items: center;
-  gap: 1.5rem;
-  margin: 2rem 0;
-  user-select: none;
-}
-
-.rune-divider::before,
-.rune-divider::after {
-  content: '';
-  flex: 1;
   height: 1px;
-  background: linear-gradient(90deg, transparent, var(--border-default), transparent);
+  margin: 1.5rem 0;
+  background: var(--border-faint);
 }
 
 .rune-divider-symbol {
-  color: var(--gold-dim);
-  font-family: var(--font-heading);
-  font-size: 1.1rem;
-  opacity: 0.6;
+  display: none;
 }

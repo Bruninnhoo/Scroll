@@ -227,12 +227,9 @@ function CharacterFormBody({ systems, template }: { systems: RpgSystem[]; templa
     <div className="chars-page">
       <div className="container">
         <div className="chars-header">
-          <div>
-            <p className="chars-overline">{isEdit ? 'Editar Ficha' : 'Nova Ficha'}</p>
-            <h1 className="chars-title">{isEdit ? 'Atualizar Personagem' : 'Forjar Personagem'}</h1>
-          </div>
+          <h1 className="chars-title">{isEdit ? 'Atualizar Personagem' : 'Forjar Personagem'}</h1>
           <Link to="/characters" className="btn btn-ghost">
-            ← Voltar
+            Voltar
           </Link>
         </div>
 

@@ -79,13 +79,20 @@
 }
 
 .invite-modal-rune {
-  font-family: var(--font-heading);
-  font-size: 2.5rem;
-  color: var(--gold-dim);
-  text-align: center;
-  margin-bottom: 1.25rem;
-  opacity: 0.6;
-  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  margin: 0 auto 1.25rem;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent-bright);
+}
+
+.invite-modal-rune svg {
+  width: 1.5rem;
+  height: 1.5rem;
 }
 
 .invite-modal-desc {
@@ -787,7 +794,7 @@
 }
 
 .lib-star.interactive:hover {
-  color: #fff0a0;
+  color: var(--accent-bright);
 }
 
 /* Reviews section */

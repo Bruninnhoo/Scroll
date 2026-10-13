@@ -74,7 +74,7 @@
 }
 
 .spell-sheet-concentration-badge {
-  color: #a78bfa;
+  color: var(--primary-bright);
   border: 1px solid rgba(167, 139, 250, 0.25);
   background: rgba(167, 139, 250, 0.08);
 }

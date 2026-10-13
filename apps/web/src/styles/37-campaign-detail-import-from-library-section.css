@@ -229,7 +229,7 @@
 
 .ifl-mode-badge--partial {
   background: rgba(242, 201, 76, 0.1);
-  color: #f2c94c;
+  color: var(--accent);
   border: 1px solid rgba(242, 201, 76, 0.22);
 }
 

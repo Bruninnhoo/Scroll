@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import type { Library } from '../../api/types'
 import { useRpgSystems } from '../../hooks/useRpgSystems'
+import { IconBag, IconBolt, IconDownload, IconHeart, IconLibrary, IconMap, IconStar, IconUsers } from '../Icons'
 import { ImageLoader } from '../ImageLoader'
 import { ImportLibraryModal } from '../ImportLibraryModal'
 
@@ -45,7 +46,9 @@ export function LibraryCard({
             className="lib-card-img"
             fallback={
               <div className="lib-card-placeholder">
-                <span className="lib-card-placeholder-icon">✦</span>
+                <span className="lib-card-placeholder-icon">
+                  <IconLibrary />
+                </span>
                 <span className="lib-card-placeholder-type">Biblioteca</span>
               </div>
             }
@@ -91,17 +94,17 @@ export function LibraryCard({
 
           <div className="lib-card-stats">
             <span className="lib-card-stat" title="Curtidas">
-              ♥ {library.likesCount}
+              <IconHeart /> {library.likesCount}
             </span>
             <span
               className="lib-card-stat"
               title={`${library.reviewsCount ? library.reviewsAvg.toFixed(1) : '—'} (${library.reviewsCount} avaliações)`}
             >
-              ★ {library.reviewsCount ? library.reviewsAvg.toFixed(1) : '—'}
+              <IconStar /> {library.reviewsCount ? library.reviewsAvg.toFixed(1) : '—'}
               <span className="lib-card-stat-sub">({library.reviewsCount})</span>
             </span>
             <span className="lib-card-stat" title="Importações">
-              ⬇ {library.importsCount}
+              <IconDownload /> {library.importsCount}
             </span>
           </div>
         </div>
@@ -115,7 +118,7 @@ export function LibraryCard({
           aria-pressed={library.liked}
           disabled={!onLike || likeBusy}
         >
-          {library.liked ? '♥' : '♡'}
+          <IconHeart />
         </button>
         <button
           className="btn btn-secondary btn-sm lib-card-import-btn"
@@ -138,10 +141,10 @@ export function LibraryCard({
 }
 
 const COUNT_ENTRIES = [
-  { key: 'creatures', icon: '☠', label: 'criaturas' },
-  { key: 'items', icon: '⚔', label: 'itens' },
-  { key: 'spells', icon: '✦', label: 'magias' },
-  { key: 'maps', icon: '◈', label: 'mapas' },
+  { key: 'creatures', icon: <IconUsers />, label: 'criaturas' },
+  { key: 'items', icon: <IconBag />, label: 'itens' },
+  { key: 'spells', icon: <IconBolt />, label: 'magias' },
+  { key: 'maps', icon: <IconMap />, label: 'mapas' },
 ] as const
 
 function ContentCounts({ counts }: { counts: NonNullable<Library['counts']> }) {

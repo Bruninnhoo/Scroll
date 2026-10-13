@@ -2,6 +2,7 @@ import { useMutation } from '@tanstack/react-query'
 import { useState } from 'react'
 import { errorMessage } from '../api/client'
 import { inviteCodesApi } from '../api/endpoints'
+import { IconKey } from './Icons'
 import { Modal } from './Modal'
 
 const hhmm = (iso: string | Date) => new Date(iso).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })
@@ -43,7 +44,7 @@ export function InviteCodeModal({ onClose }: { onClose: () => void }) {
           {!invite ? (
             <div className="invite-modal-intro">
               <div className="invite-modal-rune" aria-hidden="true">
-                ᚱ
+                <IconKey />
               </div>
               <p className="invite-modal-desc">
                 Compartilhe um código de convite com alguém que queira entrar no Scrollforge.

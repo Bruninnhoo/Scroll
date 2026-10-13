@@ -44,9 +44,9 @@
 
 /* Badge unlisted */
 .lib-card-badge--unlisted {
-  background: rgba(120, 80, 200, 0.45);
-  color: #d4b8ff;
-  border: 1px solid rgba(180, 130, 255, 0.25);
+  background: rgba(11, 12, 16, 0.75);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
 }
 
 /* ── CollectionForm: layout geral ── */

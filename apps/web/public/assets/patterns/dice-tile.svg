@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="260" viewBox="0 0 260 260" fill="none" stroke="#ffffff" stroke-width="1" stroke-linejoin="round" stroke-opacity="0.09">
+  <!-- d20 -->
+  <g transform="translate(40 44)">
+    <polygon points="0,-22 19,-11 19,11 0,22 -19,11 -19,-11"/>
+    <polygon points="0,-12 11,7 -11,7"/>
+    <line x1="0" y1="-22" x2="0" y2="-12"/><line x1="19" y1="-11" x2="11" y2="7"/><line x1="-19" y1="-11" x2="-11" y2="7"/>
+    <line x1="19" y1="11" x2="11" y2="7"/><line x1="-19" y1="11" x2="-11" y2="7"/><line x1="0" y1="22" x2="0" y2="7"/>
+  </g>
+  <!-- d6 -->
+  <g transform="translate(150 60)">
+    <polygon points="0,-20 17,-10 17,10 0,20 -17,10 -17,-10"/>
+    <polyline points="-17,-10 0,0 17,-10"/><line x1="0" y1="0" x2="0" y2="20"/>
+  </g>
+  <!-- d4 -->
+  <g transform="translate(215 150)">
+    <polygon points="0,-20 18,12 -18,12"/><line x1="0" y1="-20" x2="0" y2="2"/><line x1="0" y1="2" x2="18" y2="12"/><line x1="0" y1="2" x2="-18" y2="12"/>
+  </g>
+  <!-- d8 -->
+  <g transform="translate(90 170)">
+    <polygon points="0,-22 18,0 0,22 -18,0"/><polyline points="-18,0 0,6 18,0"/><line x1="0" y1="6" x2="0" y2="22"/>
+  </g>
+  <!-- d12 -->
+  <g transform="translate(180 230)">
+    <polygon points="0,-18 14,-10 17,5 7,16 -7,16 -17,5 -14,-10"/>
+    <polygon points="0,-7 7,-2 4,6 -4,6 -7,-2"/>
+    <line x1="0" y1="-18" x2="0" y2="-7"/><line x1="14" y1="-10" x2="7" y2="-2"/><line x1="17" y1="5" x2="4" y2="6"/><line x1="-17" y1="5" x2="-4" y2="6"/><line x1="-14" y1="-10" x2="-7" y2="-2"/>
+  </g>
+</svg>

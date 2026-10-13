@@ -15,6 +15,11 @@
 }
 
 .lib-card-count-icon {
-  font-size: 0.78rem;
-  opacity: 0.7;
+  display: flex;
+  color: var(--text-muted);
+}
+
+.lib-card-count-icon svg {
+  width: 0.85rem;
+  height: 0.85rem;
 }

@@ -2,8 +2,8 @@ import { useState, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { ApiError, errorMessage } from '../api/client'
 import { useAuth } from '../auth'
+import { IconArrowRight, IconUser, Logo } from '../components/Icons'
 import { PasswordInput } from '../components/PasswordInput'
-import { RuneCanvas } from '../components/RuneCanvas'
 import { useToast } from '../toast'
 
 /** Mensagens de um 422 (C5: `details`) ou a mensagem única do erro. */
@@ -63,42 +63,47 @@ export function Register() {
     </div>
   )
 
+  const brand = (
+    <Link to="/" className="forge-logo">
+      <Logo size={26} />
+      Scrollforge
+    </Link>
+  )
+
   return (
     <div className="auth-page forge-page">
-      <RuneCanvas />
       <div className="forge-container">
-        <div className="forge-sidebar">
+        <aside className="forge-sidebar">
           <div className="forge-step-indicator">
             <div className="step-dot active">
-              <span className="step-number">01</span>
+              <span className="step-number">1</span>
               <span className="step-label">Identidade</span>
             </div>
-            <div className="step-line"></div>
+            <div className="step-line" />
             <div className={`step-dot ${step === 2 ? 'active' : ''}`}>
-              <span className="step-number">02</span>
+              <span className="step-number">2</span>
               <span className="step-label">Segurança</span>
             </div>
           </div>
           <div className="forge-preview">
             <div className="preview-card">
-              <div className="preview-rune">ᛟ</div>
+              <div className="preview-rune">
+                <IconUser />
+              </div>
               <div className="preview-info">
                 <span className="preview-label">Aventureiro</span>
                 <span className="preview-value">{form.username || '---'}</span>
               </div>
             </div>
           </div>
-        </div>
+        </aside>
 
         <div className="forge-main">
-          <div className="auth-card-top-line" />
           <div className="forge-main-window">
             <div className="forge-main-track" style={{ transform: `translateX(${step === 1 ? '0%' : '-50%'})` }}>
-              <div className="forge-step-slide">
+              <div className="forge-step-slide" aria-hidden={step !== 1}>
                 <header className="forge-header">
-                  <Link to="/" className="forge-logo">
-                    SCROLLFORGE
-                  </Link>
+                  {brand}
                   <h1 className="forge-title">Primeiro Passo</h1>
                   <p className="forge-desc">Como você será conhecido nas tavernas e reinos?</p>
                 </header>
@@ -133,16 +138,15 @@ export function Register() {
                   </div>
                   {step === 1 && errorBox}
                   <button type="button" className="btn btn-primary btn-full forge-btn" onClick={nextStep}>
-                    Continuar Forjando →
+                    Continuar Forjando
+                    <IconArrowRight />
                   </button>
                 </div>
               </div>
 
-              <div className="forge-step-slide">
+              <div className="forge-step-slide" aria-hidden={step !== 2}>
                 <header className="forge-header">
-                  <Link to="/" className="forge-logo">
-                    SCROLLFORGE
-                  </Link>
+                  {brand}
                   <h1 className="forge-title">Toque Final</h1>
                   <p className="forge-desc">Proteja seu grimório com runas de alto nível.</p>
                 </header>
@@ -176,7 +180,7 @@ export function Register() {
                   {step === 2 && errorBox}
                   <div className="forge-actions">
                     <button type="button" className="btn btn-ghost" onClick={() => setStep(1)}>
-                      ← Voltar
+                      Voltar
                     </button>
                     <button type="submit" className="btn btn-primary forge-btn-submit" disabled={loading}>
                       {loading ? 'Selando...' : 'Finalizar Forja'}

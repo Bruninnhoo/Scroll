@@ -33,7 +33,7 @@ export function App() {
       <BrowserRouter>
         <AuthProvider>
           <ToastProvider>
-            <div className="grain-overlay" />
+            
             <Routes>
               <Route path="/" element={<Landing />} />
               <Route path="/login" element={<Login />} />

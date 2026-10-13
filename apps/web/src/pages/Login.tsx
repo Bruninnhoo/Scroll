@@ -2,8 +2,8 @@ import { useState, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { errorMessage } from '../api/client'
 import { useAuth } from '../auth'
+import { IconKey, Logo } from '../components/Icons'
 import { PasswordInput } from '../components/PasswordInput'
-import { RuneCanvas } from '../components/RuneCanvas'
 import { useToast } from '../toast'
 
 export function Login() {
@@ -41,34 +41,35 @@ export function Login() {
 
   return (
     <div className="auth-page forge-page">
-      <RuneCanvas />
       <div className="forge-container">
-        <div className="forge-sidebar">
+        <aside className="forge-sidebar">
           <div className="forge-step-indicator">
             <div className="step-dot active">
-              <span className="step-number">ᛉ</span>
+              <span className="step-number">1</span>
               <span className="step-label">Acesso ao Portal</span>
             </div>
           </div>
           <div className="forge-preview">
             <div className="preview-card">
-              <div className="preview-rune">ᛟ</div>
+              <div className="preview-rune">
+                <IconKey />
+              </div>
               <div className="preview-info">
                 <span className="preview-label">Status do Portal</span>
                 <span className="preview-value">Aguardando Credenciais</span>
               </div>
             </div>
           </div>
-        </div>
+        </aside>
 
         <div className="forge-main">
-          <div className="auth-card-top-line" />
           <div className="forge-main-window">
             <div className="forge-main-track">
               <div className="forge-step-slide">
                 <header className="forge-header">
                   <Link to="/" className="forge-logo">
-                    SCROLLFORGE
+                    <Logo size={26} />
+                    Scrollforge
                   </Link>
                   <h1 className="forge-title">Entrar no Portal</h1>
                   <p className="forge-desc">Insira suas runas de acesso para continuar sua jornada.</p>

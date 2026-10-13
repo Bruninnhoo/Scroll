@@ -1,22 +1,15 @@
 import { Navigate, Outlet } from 'react-router-dom'
 import { useAuth } from '../auth'
 import { Navbar } from './Navbar'
+import { Logo } from './Icons'
 
-export function LoadingScreen({ label = 'Abrindo o Portal...' }: { label?: string }) {
+export function LoadingScreen({ label = 'Carregando...' }: { label?: string }) {
   return (
-    <div className="loading-screen">
-      <span className="loading-rune">ᛟ</span>
-      <p
-        style={{
-          fontFamily: 'var(--font-heading)',
-          fontSize: '0.75rem',
-          letterSpacing: '0.2em',
-          color: 'var(--text-muted)',
-          textTransform: 'uppercase',
-        }}
-      >
-        {label}
-      </p>
+    <div className="loading-screen" role="status">
+      <span className="loading-rune">
+        <Logo size={44} />
+      </span>
+      <p className="loading-label">{label}</p>
     </div>
   )
 }

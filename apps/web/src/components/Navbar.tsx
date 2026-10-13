@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../auth'
 import { InviteCodeModal } from './InviteCodeModal'
+import { IconClose, IconKey, IconMenu, Logo } from './Icons'
 
 type NavItem = { to: string; label: string; end?: boolean } | { href: string; label: string }
 
@@ -47,21 +48,23 @@ export function Navbar({ transparent = false }: { transparent?: boolean }) {
 
   const navLinks: NavItem[] = user
     ? [
-        { to: '/dashboard', label: 'Portal', end: true },
+        { to: '/dashboard', label: 'Início', end: true },
         { to: '/campaigns', label: 'Campanhas' },
         { to: '/characters', label: 'Fichas' },
         { to: '/library', label: 'Biblioteca' },
       ]
     : [
-        { href: '#features', label: 'Funcionalidades' },
-        { href: '#cta', label: 'Sobre' },
+        { href: '#funcionalidades', label: 'Funcionalidades' },
+        { href: '#tabuleiro', label: 'Tabuleiro' },
+        { href: '#para-quem', label: 'Para quem' },
+        { href: '#perguntas', label: 'Perguntas' },
       ]
 
   return (
     <>
-      <nav className={`navbar ${scrolled || !transparent ? 'scrolled' : ''}`}>
+      <nav className={`navbar ${scrolled || !transparent ? 'scrolled' : ''}`} aria-label="Principal">
         <Link to={user ? '/dashboard' : '/'} className="navbar-brand">
-          <span className="navbar-brand-rune">ᛟ</span>
+          <Logo size={30} />
           Scrollforge
         </Link>
 
@@ -83,19 +86,22 @@ export function Navbar({ transparent = false }: { transparent?: boolean }) {
 
         <div className="navbar-actions">
           {user && (
-            <button
-              className="navbar-invite-btn navbar-desktop-only"
-              title="Convidar Aventureiros"
-              onClick={() => setInviteOpen(true)}
-            >
-              ✦ Convidar
+            <button className="navbar-invite-btn navbar-desktop-only" onClick={() => setInviteOpen(true)}>
+              <IconKey />
+              Convidar
             </button>
           )}
           {user ? (
             <div className="navbar-avatar-wrapper">
-              <button className="navbar-avatar" title={user.username} onClick={() => setMenuOpen((v) => !v)}>
+              <button
+                className="navbar-avatar"
+                title={user.username}
+                aria-label={`Conta de ${user.username}`}
+                aria-expanded={menuOpen}
+                onClick={() => setMenuOpen((v) => !v)}
+              >
                 {user.avatarUrl ? (
-                  <img src={user.avatarUrl} alt={user.username} />
+                  <img src={user.avatarUrl} alt="" />
                 ) : (
                   <span>{user.username.slice(0, 2).toUpperCase()}</span>
                 )}
@@ -108,7 +114,7 @@ export function Navbar({ transparent = false }: { transparent?: boolean }) {
                   </div>
                   <div className="navbar-user-menu-divider" />
                   <Link to="/profile" className="navbar-user-menu-item" onClick={() => setMenuOpen(false)}>
-                    Conta do Scrollforge
+                    Minha conta
                   </Link>
                   <div className="navbar-user-menu-divider" />
                   <button className="navbar-user-menu-item danger" onClick={handleLogout}>
@@ -123,28 +129,32 @@ export function Navbar({ transparent = false }: { transparent?: boolean }) {
                 Entrar
               </Link>
               <Link to="/register" className="btn btn-primary btn-sm navbar-desktop-only">
-                Começar
+                Criar conta
               </Link>
             </>
           )}
           <button
-            className={`navbar-hamburger ${mobileOpen ? 'open' : ''}`}
+            className="navbar-hamburger"
             onClick={() => setMobileOpen((v) => !v)}
-            aria-label="Menu"
+            aria-label={mobileOpen ? 'Fechar menu' : 'Abrir menu'}
+            aria-expanded={mobileOpen}
           >
-            <span />
-            <span />
-            <span />
+            {mobileOpen ? <IconClose /> : <IconMenu />}
           </button>
         </div>
       </nav>
 
       <div className={`navbar-mobile-backdrop ${mobileOpen ? 'open' : ''}`} onClick={() => setMobileOpen(false)} />
-      <div className={`navbar-mobile-drawer ${mobileOpen ? 'open' : ''}`}>
-        <div className="navbar-mobile-brand">
-          <span className="navbar-brand-rune">ᛟ</span> Scrollforge
+      <div className={`navbar-mobile-drawer ${mobileOpen ? 'open' : ''}`} aria-hidden={!mobileOpen}>
+        <div className="navbar-mobile-head">
+          <div className="navbar-mobile-brand">
+            <Logo size={28} /> Scrollforge
+          </div>
+          <button className="navbar-hamburger" onClick={() => setMobileOpen(false)} aria-label="Fechar menu">
+            <IconClose />
+          </button>
         </div>
-        <nav className="navbar-mobile-nav">
+        <nav className="navbar-mobile-nav" aria-label="Menu">
           {navLinks.map((l) =>
             'to' in l ? (
               <NavLink key={l.to} to={l.to} end={l.end} className="navbar-mobile-link">
@@ -163,7 +173,7 @@ export function Navbar({ transparent = false }: { transparent?: boolean }) {
               Entrar
             </Link>
             <Link to="/register" className="btn btn-primary btn-full">
-              Começar
+              Criar conta grátis
             </Link>
           </div>
         ) : (
@@ -175,10 +185,10 @@ export function Navbar({ transparent = false }: { transparent?: boolean }) {
                 setInviteOpen(true)
               }}
             >
-              ✦ Convidar Aventureiros
+              <IconKey /> Convidar jogadores
             </button>
             <Link to="/profile" className="btn btn-ghost btn-full">
-              Minha Conta
+              Minha conta
             </Link>
             <button className="btn btn-danger btn-full" onClick={handleLogout}>
               Sair

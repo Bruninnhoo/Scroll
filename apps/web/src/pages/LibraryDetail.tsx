@@ -5,6 +5,7 @@ import { errorMessage } from '../api/client'
 import { librariesApi, marketplaceApi } from '../api/endpoints'
 import type { LibraryDetail as LibraryDetailT } from '../api/types'
 import { ConfirmModal } from '../components/ConfirmModal'
+import { IconLibrary } from '../components/Icons'
 import { CONTENT_GROUPS, ImportLibraryModal } from '../components/ImportLibraryModal'
 import { ContentGrid, SINGULAR } from '../components/library/ContentGrid'
 import { ReviewsSection } from '../components/library/ReviewsSection'
@@ -78,7 +79,9 @@ export function LibraryDetail() {
       <div className="lib-page">
         <div className="container">
           <div className="chars-empty" style={{ marginTop: '6rem' }}>
-            <div className="chars-empty-rune">✦</div>
+            <div className="chars-empty-rune">
+              <IconLibrary />
+            </div>
             <p className="chars-empty-title">Biblioteca não encontrada</p>
             <p className="chars-empty-desc">
               {errorMessage(query.error)} <Link to="/library">Voltar à Biblioteca</Link>
@@ -107,7 +110,7 @@ export function LibraryDetail() {
             <img src={library.thumbnailUrl} alt={library.name} className="lib-detail-banner-img" />
           ) : (
             <div className="lib-detail-banner-placeholder">
-              <span>✦</span>
+              <IconLibrary />
             </div>
           )}
           <div className="lib-detail-banner-overlay" />
@@ -119,7 +122,7 @@ export function LibraryDetail() {
               <img src={library.iconUrl} alt={library.name} className="lib-detail-icon-img" />
             ) : (
               <div className="lib-detail-icon-placeholder">
-                <span>✦</span>
+                <IconLibrary />
               </div>
             )}
           </div>
@@ -217,9 +220,7 @@ export function LibraryDetail() {
           <ContentGrid key={tab} libraryId={library.id} group={group} items={library.contents[tab]} isOwner={isOwner} />
         )}
 
-        <div className="rune-divider">
-          <span className="rune-divider-symbol">✦</span>
-        </div>
+        <div className="rune-divider" />
         <ReviewsSection libraryId={library.id} />
       </div>
 

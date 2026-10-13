@@ -7,6 +7,7 @@ import { errorMessage } from '../api/client'
 import { librariesApi, marketplaceApi } from '../api/endpoints'
 import type { Library as LibraryT, Paginated } from '../api/types'
 import { useUser } from '../auth'
+import { IconAlert, IconLibrary, IconPlus } from '../components/Icons'
 import { LibraryCard } from '../components/library/LibraryCard'
 import { useRpgSystems } from '../hooks/useRpgSystems'
 import { useToast } from '../toast'
@@ -116,7 +117,6 @@ export function Library() {
       <div className="container">
         <div className="lib-header">
           <div>
-            <p className="chars-overline">Repositório de Conteúdo</p>
             <h1 className="chars-title">Biblioteca</h1>
             {!!data?.total && (
               <p className="lib-header-count">
@@ -125,7 +125,7 @@ export function Library() {
             )}
           </div>
           <Link to="/library/new" className="btn btn-primary">
-            ✦ Nova Biblioteca
+            <IconPlus /> Nova Biblioteca
           </Link>
         </div>
 
@@ -190,13 +190,17 @@ export function Library() {
           <div className="chars-loading">Invocando bibliotecas...</div>
         ) : list.isError ? (
           <div className="chars-empty">
-            <div className="chars-empty-rune">✗</div>
+            <div className="chars-empty-rune">
+              <IconAlert />
+            </div>
             <p className="chars-empty-title">Não foi possível carregar as bibliotecas</p>
             <p className="chars-empty-desc">{errorMessage(list.error)}</p>
           </div>
         ) : !data?.data.length ? (
           <div className="chars-empty">
-            <div className="chars-empty-rune">✦</div>
+            <div className="chars-empty-rune">
+              <IconLibrary />
+            </div>
             <p className="chars-empty-title">Nenhuma biblioteca encontrada</p>
             <p className="chars-empty-desc">
               Tente outros filtros ou <Link to="/library/new">crie a primeira</Link>.

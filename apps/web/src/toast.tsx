@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react'
+import { IconAlert, IconCheck, IconClose, IconInfo } from './components/Icons'
 
 type ToastType = 'success' | 'error' | 'info'
 type Toast = { id: number; type: ToastType; title?: string; message?: string; dismissing: boolean }
@@ -33,13 +34,15 @@ export function ToastProvider({ children }: { children: ReactNode }) {
         <div className="toast-container">
           {toasts.map((t) => (
             <div key={t.id} className={`toast ${t.type} ${t.dismissing ? 'dismissing' : ''}`}>
-              <span className="toast-icon">{t.type === 'success' ? '✦' : t.type === 'error' ? '✗' : '◈'}</span>
+              <span className="toast-icon">
+                {t.type === 'success' ? <IconCheck /> : t.type === 'error' ? <IconAlert /> : <IconInfo />}
+              </span>
               <div className="toast-content">
                 {t.title && <div className="toast-title">{t.title}</div>}
                 {t.message && <div className="toast-message">{t.message}</div>}
               </div>
-              <button className="toast-close" onClick={() => dismiss(t.id)}>
-                ×
+              <button className="toast-close" onClick={() => dismiss(t.id)} aria-label="Fechar aviso">
+                <IconClose />
               </button>
             </div>
           ))}

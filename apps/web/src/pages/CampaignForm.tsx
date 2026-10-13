@@ -120,12 +120,9 @@ function CampaignFormBody({ systems, campaign }: { systems: RpgSystem[]; campaig
     <div className="chars-page">
       <div className="container">
         <div className="chars-header">
-          <div>
-            <p className="chars-overline">{isEdit ? 'Editar Campanha' : 'Nova Campanha'}</p>
-            <h1 className="chars-title">{isEdit ? 'Atualizar Campanha' : 'Forjar Campanha'}</h1>
-          </div>
+          <h1 className="chars-title">{isEdit ? 'Atualizar Campanha' : 'Forjar Campanha'}</h1>
           <Link to="/campaigns" className="btn btn-ghost">
-            ← Voltar
+            Voltar
           </Link>
         </div>
 
