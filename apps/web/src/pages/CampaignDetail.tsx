@@ -1,11 +1,11 @@
 import type { ContentType } from '@scrollforge/shared'
-import { useMutation, useQuery } from '@tanstack/react-query'
-import { useEffect, useState } from 'react'
-import { Link, useNavigate, useParams } from 'react-router-dom'
-import { markRecent } from '../recent'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useEffect, useState, type ReactNode } from 'react'
+import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
 import { errorMessage } from '../api/client'
-import { campaignsApi, charactersApi } from '../api/endpoints'
-import { CampaignHero } from '../components/campaign/CampaignHero'
+import { campaignsApi, charactersApi, sessionsApi } from '../api/endpoints'
+import type { Campaign, CampaignImport, Session } from '../api/types'
+import { Avatar, CampaignHeader, Facepile } from '../components/campaign/CampaignHero'
 import { AddCharModal } from '../components/campaign/CharacterModals'
 import { CharactersSection, NoCharacter } from '../components/campaign/CharactersSection'
 import { ImportFromLibrary } from '../components/campaign/ImportFromLibrary'
@@ -14,43 +14,204 @@ import { JournalPanel } from '../components/campaign/JournalPanel'
 import { MyCharacterTab } from '../components/campaign/MyCharacterTab'
 import { SessionsSection } from '../components/campaign/SessionsSection'
 import { TypedImportsTab } from '../components/campaign/TypedImportsTab'
+import { IconArrowRight, IconBag, IconBolt, IconBook, IconCalendar, IconEdit, IconGrid, IconInfo, IconLibrary, IconLogout, IconMap, IconSheet, IconTrash, IconUsers } from '../components/Icons'
 import { Modal } from '../components/Modal'
+import { markRecent } from '../recent'
 import { useToast } from '../toast'
 
-type Tab =
-  | 'geral'
-  | 'bestiario'
-  | 'arsenal'
-  | 'grimorio'
-  | 'cartografia'
-  | 'biblioteca'
-  | 'minha_ficha'
-  | 'inventario'
-  | 'meu_grimorio'
-  | 'diario'
+type GmSection = 'geral' | 'jogadores' | 'sessoes' | 'bestiario' | 'arsenal' | 'grimorio' | 'mapas' | 'biblioteca'
+type PlayerSection = 'ficha' | 'inventario' | 'diario'
 
-const TYPED_TABS: { tab: Tab; label: string; type: ContentType }[] = [
-  { tab: 'bestiario', label: 'Bestiário', type: 'creature' },
-  { tab: 'arsenal', label: 'Arsenal', type: 'item' },
-  { tab: 'grimorio', label: 'Grimório', type: 'spell' },
-  { tab: 'cartografia', label: 'Cartografia', type: 'map' },
+const TYPED: { section: GmSection; label: string; type: ContentType; icon: ReactNode }[] = [
+  { section: 'bestiario', label: 'Bestiário', type: 'creature', icon: <IconBolt /> },
+  { section: 'arsenal', label: 'Arsenal', type: 'item', icon: <IconBag /> },
+  { section: 'grimorio', label: 'Grimório', type: 'spell', icon: <IconBook /> },
+  { section: 'mapas', label: 'Mapas', type: 'map', icon: <IconMap /> },
 ]
 
-const PLAYER_TABS: { tab: Tab; label: string }[] = [
-  { tab: 'geral', label: 'Geral' },
-  { tab: 'minha_ficha', label: 'Minha Ficha' },
-  { tab: 'inventario', label: 'Inventário' },
-  { tab: 'meu_grimorio', label: 'Meu Grimório' },
-  { tab: 'diario', label: 'Diário' },
+const GM_SECTIONS: GmSection[] = ['geral', 'jogadores', 'sessoes', 'bestiario', 'arsenal', 'grimorio', 'mapas', 'biblioteca']
+const PLAYER_SECTIONS: { section: PlayerSection; label: string }[] = [
+  { section: 'ficha', label: 'Ficha' },
+  { section: 'inventario', label: 'Inventário' },
+  { section: 'diario', label: 'Diário' },
 ]
 
-/** Hub da campanha: cabeçalho + abas. Mestre gerencia conteúdo; jogador vê a própria ficha. */
+const fmtDate = (iso: string) => new Date(iso).toLocaleDateString('pt-BR', { weekday: 'short', day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })
+
+/** Faixa "ao vivo": sessão em andamento, próxima agendada ou convite para agendar. Visível em qualquer seção. */
+function LivePanel({ campaign, readOnly, sessions }: { campaign: Campaign; readOnly: boolean; sessions: Session[] | undefined }) {
+  if (readOnly) {
+    return (
+      <div className="camp-live camp-live-readonly" role="status">
+        <IconInfo />
+        <span>{campaign.status === 'finished' ? 'Campanha finalizada: o conteúdo é somente leitura.' : 'Campanha arquivada: o conteúdo é somente leitura.'}</span>
+      </div>
+    )
+  }
+  if (!sessions) return <div className="camp-live camp-live-skeleton" aria-hidden />
+
+  const active = sessions.find((s) => s.status === 'active')
+  const next = sessions
+    .filter((s) => s.status === 'scheduled')
+    .sort((a, b) => (a.scheduledAt ? Date.parse(a.scheduledAt) : Infinity) - (b.scheduledAt ? Date.parse(b.scheduledAt) : Infinity))[0]
+  const board = (s: Session) => `/campaigns/${campaign.id}/sessions/${s.id}/board`
+
+  if (active) {
+    return (
+      <div className="camp-live camp-live-active">
+        <span className="camp-live-dot" aria-hidden />
+        <div className="camp-live-text">
+          <strong>Sessão {active.sessionNumber} em andamento</strong>
+          <span>
+            {active.title ?? 'Sem título'}
+            {active.attendeeCount > 0 && ` · ${active.attendeeCount} ${active.attendeeCount === 1 ? 'presente' : 'presentes'}`}
+          </span>
+        </div>
+        <Link to={board(active)} className="btn btn-primary">
+          <IconGrid /> Abrir tabuleiro
+        </Link>
+      </div>
+    )
+  }
+  if (next) {
+    return (
+      <div className="camp-live">
+        <span className="camp-live-icon">
+          <IconCalendar />
+        </span>
+        <div className="camp-live-text">
+          <strong>Próxima sessão{next.scheduledAt ? `: ${fmtDate(next.scheduledAt)}` : ' sem data'}</strong>
+          <span>
+            Sessão {next.sessionNumber}
+            {next.title && ` · ${next.title}`}
+          </span>
+        </div>
+        {campaign.isOwner && (
+          <Link to={board(next)} className="btn btn-secondary">
+            <IconMap /> Preparar
+          </Link>
+        )}
+      </div>
+    )
+  }
+  return (
+    <div className="camp-live">
+      <span className="camp-live-icon">
+        <IconCalendar />
+      </span>
+      <div className="camp-live-text">
+        <strong>Nenhuma sessão agendada</strong>
+        <span>{campaign.isOwner ? 'Agende a próxima para a mesa se organizar.' : 'O Mestre ainda não agendou a próxima sessão.'}</span>
+      </div>
+      {campaign.isOwner && campaign.status !== 'on_hiatus' && (
+        <Link to={`/campaigns/${campaign.id}/sessoes`} className="btn btn-secondary">
+          Agendar sessão
+        </Link>
+      )}
+    </div>
+  )
+}
+
+/** Visão geral do Mestre: cards que levam às seções. */
+function Overview({ campaign, imports, sessions, charCount }: { campaign: Campaign; imports: CampaignImport[]; sessions: Session[] | undefined; charCount: number }) {
+  const base = `/campaigns/${campaign.id}`
+  const players = (campaign.members ?? []).filter((m) => m.role === 'player')
+  const ended = sessions?.filter((s) => s.status === 'ended').length ?? 0
+  const libraries = new Set(imports.map((i) => i.libraryId).filter(Boolean)).size
+  const countOf = (type: ContentType) => imports.filter((i) => i.contentType === type).length
+
+  return (
+    <div className="camp-overview">
+      {campaign.description && <p className="camp-overview-desc">{campaign.description}</p>}
+      <div className="camp-overview-grid">
+        <Link to={`${base}/jogadores`} className="camp-ov-card">
+          <span className="camp-ov-title">
+            <IconUsers /> Jogadores
+          </span>
+          <Facepile members={players} maxPlayers={campaign.maxPlayers} />
+          <span className="camp-ov-foot">
+            {charCount} {charCount === 1 ? 'ficha vinculada' : 'fichas vinculadas'} <IconArrowRight />
+          </span>
+        </Link>
+        <Link to={`${base}/sessoes`} className="camp-ov-card">
+          <span className="camp-ov-title">
+            <IconCalendar /> Sessões
+          </span>
+          <span className="camp-ov-big">{sessions?.length ?? '–'}</span>
+          <span className="camp-ov-foot">
+            {ended} {ended === 1 ? 'encerrada' : 'encerradas'} <IconArrowRight />
+          </span>
+        </Link>
+        <div className="camp-ov-card camp-ov-acervo">
+          <span className="camp-ov-title">
+            <IconSheet /> Acervo da campanha
+          </span>
+          <ul className="camp-ov-acervo-list">
+            {TYPED.map((t) => (
+              <li key={t.section}>
+                <Link to={`${base}/${t.section}`}>
+                  {t.icon}
+                  <span>{t.label}</span>
+                  <strong>{countOf(t.type)}</strong>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <Link to={`${base}/biblioteca`} className="camp-ov-card">
+          <span className="camp-ov-title">
+            <IconLibrary /> Bibliotecas
+          </span>
+          <span className="camp-ov-big">{libraries}</span>
+          <span className="camp-ov-foot">
+            {libraries === 1 ? 'importada' : 'importadas'} · importar mais <IconArrowRight />
+          </span>
+        </Link>
+      </div>
+    </div>
+  )
+}
+
+/** Painel da mesa para o jogador: Mestre, jogadores, lotação. */
+function TablePanel({ campaign }: { campaign: Campaign }) {
+  const players = (campaign.members ?? []).filter((m) => m.role === 'player')
+  return (
+    <aside className="camp-table" aria-label="A mesa">
+      {campaign.owner && (
+        <div className="camp-table-gm">
+          <span className="gm-badge-avatar">
+            <Avatar url={campaign.owner.avatarUrl} name={campaign.owner.username} />
+          </span>
+          <span className="gm-badge-label">
+            Mestrada por <strong>{campaign.owner.username}</strong>
+          </span>
+        </div>
+      )}
+      <Facepile members={players} maxPlayers={campaign.maxPlayers} />
+      {players.length > 0 && (
+        <ul className="camp-table-list">
+          {players.map((m) => (
+            <li key={m.id}>
+              <span className="facepile-avatar">
+                <Avatar url={m.avatarUrl} name={m.username} />
+              </span>
+              {m.username}
+            </li>
+          ))}
+        </ul>
+      )}
+      {campaign.description && <p className="camp-table-desc">{campaign.description}</p>}
+    </aside>
+  )
+}
+
+/** Hub da campanha. Mestre: menu lateral de gestão. Jogador: ficha em primeiro plano. */
 export function CampaignDetail() {
-  const { id = '' } = useParams()
+  const { id = '', section } = useParams()
   useEffect(() => markRecent('campaign', id), [id])
   const navigate = useNavigate()
   const toast = useToast()
-  const [tab, setTab] = useState<Tab>('geral')
+  const queryClient = useQueryClient()
   const [showAddChar, setShowAddChar] = useState(false)
   const [confirmDelete, setConfirmDelete] = useState(false)
   const [deleteLibrary, setDeleteLibrary] = useState(false)
@@ -58,6 +219,7 @@ export function CampaignDetail() {
   const campaignQuery = useQuery({ queryKey: ['campaign', id], queryFn: () => campaignsApi.get(id) })
   const characters = useQuery({ queryKey: ['campaign', id, 'characters'], queryFn: () => charactersApi.list(id) })
   const importsQuery = useQuery({ queryKey: ['campaign', id, 'imports'], queryFn: () => campaignsApi.imports(id) })
+  const sessions = useQuery({ queryKey: ['campaign', id, 'sessions'], queryFn: () => sessionsApi.list(id) })
 
   useEffect(() => {
     if (!campaignQuery.isError) return
@@ -68,7 +230,8 @@ export function CampaignDetail() {
   const remove = useMutation({
     mutationFn: () => campaignsApi.remove(id, deleteLibrary),
     onSuccess: () => {
-      toast.success('Campanha Removida', 'A campanha foi encerrada.')
+      void queryClient.invalidateQueries({ queryKey: ['campaigns'] })
+      toast.success('Campanha excluída', 'A campanha foi removida.')
       navigate('/campaigns')
     },
     onError: (err) => toast.error('Erro', errorMessage(err)),
@@ -76,6 +239,7 @@ export function CampaignDetail() {
   const leave = useMutation({
     mutationFn: () => campaignsApi.leave(id),
     onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: ['campaigns'] })
       toast.success('Você saiu', `Saiu de "${campaignQuery.data?.name}".`)
       navigate('/campaigns')
     },
@@ -86,8 +250,11 @@ export function CampaignDetail() {
   if (!campaign) {
     return (
       <div className="chars-page">
-        <div className="container">
-          <div className="chars-loading">Consultando o salão...</div>
+        <div className="container camp-shell">
+          <div className="camp-head camp-head-skeleton">
+            <div className="skeleton-banner" />
+          </div>
+          <div className="camp-live camp-live-skeleton" />
         </div>
       </div>
     )
@@ -99,105 +266,97 @@ export function CampaignDetail() {
   const imports = importsQuery.data ?? []
   const charList = characters.data ?? []
   const myChar = charList.find((c) => c.isMine)
-  const addChar = () => setShowAddChar(true)
-  const countOf = (type: ContentType) => imports.filter((i) => i.contentType === type).length
-  const libraryCount = new Set(imports.map((i) => i.libraryId).filter(Boolean)).size
+  const base = `/campaigns/${id}`
 
-  const tabs: { tab: Tab; label: string; badge?: number }[] = isOwner
-    ? [
-        { tab: 'geral', label: 'Geral' },
-        ...TYPED_TABS.map((t) => ({ tab: t.tab, label: t.label, badge: countOf(t.type) })),
-        { tab: 'biblioteca', label: 'Biblioteca', badge: libraryCount },
-      ]
-    : PLAYER_TABS
-  const typed = isOwner ? TYPED_TABS.find((t) => t.tab === tab) : undefined
+  // Seção pela URL; inválida ou ausente cai na inicial do papel.
+  const gmSection = GM_SECTIONS.includes(section as GmSection) ? (section as GmSection) : null
+  const playerSection = PLAYER_SECTIONS.some((p) => p.section === section) ? (section as PlayerSection) : null
+  if (isOwner && !gmSection) return <Navigate to={`${base}/geral`} replace />
+  if (!isOwner && !playerSection) return <Navigate to={`${base}/ficha`} replace />
 
   const closeDelete = () => {
     setConfirmDelete(false)
     setDeleteLibrary(false)
   }
 
+  const actions = isOwner ? (
+    <>
+      <Link to={`${base}/edit`} className="btn btn-secondary btn-sm">
+        <IconEdit /> Editar
+      </Link>
+      <button className="btn btn-danger btn-sm" onClick={() => setConfirmDelete(true)}>
+        <IconTrash /> Excluir
+      </button>
+    </>
+  ) : (
+    <button className="btn btn-danger btn-sm" onClick={() => leave.mutate()} disabled={leave.isPending}>
+      <IconLogout /> {leave.isPending ? 'Saindo…' : 'Sair'}
+    </button>
+  )
+
+  const countOf = (type: ContentType) => imports.filter((i) => i.contentType === type).length
+  const libraryCount = new Set(imports.map((i) => i.libraryId).filter(Boolean)).size
+  const nav: { section: GmSection; label: string; icon: ReactNode; count?: number }[] = [
+    { section: 'geral', label: 'Visão geral', icon: <IconGrid /> },
+    { section: 'jogadores', label: 'Jogadores', icon: <IconUsers />, count: charList.length },
+    { section: 'sessoes', label: 'Sessões', icon: <IconCalendar />, count: sessions.data?.length },
+    ...TYPED.map((t) => ({ section: t.section, label: t.label, icon: t.icon, count: countOf(t.type) })),
+    { section: 'biblioteca', label: 'Biblioteca', icon: <IconLibrary />, count: libraryCount },
+  ]
+  const typed = TYPED.find((t) => t.section === gmSection)
+
   return (
     <div className="chars-page">
-      <div className="container">
-        <div className="chars-header">
-          <Link to="/campaigns" className="btn btn-ghost">
-            ← Campanhas
-          </Link>
-          <div style={{ display: 'flex', gap: '0.75rem' }}>
-            {isOwner ? (
-              <>
-                <Link to={`/campaigns/${id}/edit`} className="btn btn-secondary btn-sm">
-                  Editar
+      <div className="container camp-shell">
+        <CampaignHeader campaign={campaign} actions={actions} />
+        <LivePanel campaign={campaign} readOnly={readOnly} sessions={sessions.data} />
+
+        {isOwner ? (
+          <div className="camp-body">
+            <nav className="camp-nav" aria-label="Seções da campanha">
+              {nav.map((n) => (
+                <Link key={n.section} to={`${base}/${n.section}`} className="camp-nav-item" aria-current={gmSection === n.section ? 'page' : undefined}>
+                  {n.icon}
+                  <span>{n.label}</span>
+                  {n.count != null && n.count > 0 && <span className="camp-nav-count">{n.count}</span>}
                 </Link>
-                <button className="btn btn-danger btn-sm" onClick={() => setConfirmDelete(true)}>
-                  Excluir
-                </button>
-              </>
-            ) : (
-              <button className="btn btn-danger btn-sm" onClick={() => leave.mutate()} disabled={leave.isPending}>
-                {leave.isPending ? 'Saindo...' : 'Sair da Campanha'}
-              </button>
-            )}
+              ))}
+            </nav>
+            <main key={gmSection} className="camp-content">
+              {gmSection === 'geral' && <Overview campaign={campaign} imports={imports} sessions={sessions.data} charCount={charList.length} />}
+              {gmSection === 'jogadores' && (
+                <CharactersSection campaign={campaign} characters={charList} imports={imports} loading={characters.isPending} readOnly={readOnly} onAdd={() => setShowAddChar(true)} />
+              )}
+              {gmSection === 'sessoes' && <SessionsSection campaign={campaign} readOnly={readOnly} />}
+              {typed && <TypedImportsTab key={typed.type} campaignId={id} imports={imports} contentType={typed.type} label={typed.label} readOnly={readOnly} />}
+              {gmSection === 'biblioteca' && <ImportFromLibrary campaignId={id} imports={imports} readOnly={readOnly} />}
+            </main>
           </div>
-        </div>
-
-        <CampaignHero campaign={campaign} />
-
-        {readOnly && (
-          <div className="camp-readonly-banner">
-            {campaign.status === 'finished'
-              ? 'Esta campanha foi finalizada. O conteúdo é somente leitura.'
-              : 'Esta campanha está arquivada. O conteúdo é somente leitura.'}
-          </div>
-        )}
-
-        <div className="camp-tabs">
-          {tabs.map((t) => (
-            <button key={t.tab} className={`camp-tab${tab === t.tab ? ' camp-tab--active' : ''}`} onClick={() => setTab(t.tab)}>
-              {t.label}
-              {!!t.badge && <span className="camp-tab-badge">{t.badge}</span>}
-            </button>
-          ))}
-        </div>
-
-        {tab === 'geral' && (
-          <>
-            <CharactersSection
-              campaign={campaign}
-              characters={charList}
-              imports={imports}
-              loading={characters.isPending}
-              readOnly={readOnly}
-              onAdd={addChar}
-            />
-            <SessionsSection campaign={campaign} readOnly={readOnly} />
-          </>
-        )}
-
-        {/* Abas do Mestre */}
-        {typed && (
-          <TypedImportsTab key={typed.type} campaignId={id} imports={imports} contentType={typed.type} label={typed.label} readOnly={readOnly} />
-        )}
-        {isOwner && tab === 'biblioteca' && <ImportFromLibrary campaignId={id} imports={imports} readOnly={readOnly} />}
-
-        {/* Abas do Jogador */}
-        {!isOwner && ['minha_ficha', 'inventario', 'diario'].includes(tab) && !myChar && !characters.isPending && (
-          <NoCharacter readOnly={readOnly} onAdd={addChar} />
-        )}
-        {!isOwner && myChar && tab === 'minha_ficha' && <MyCharacterTab character={myChar} />}
-        {!isOwner && myChar && tab === 'inventario' && (
-          <InventoryPanel campaignId={id} characterId={myChar.id} imports={imports} isGm={false} readOnly={readOnly} />
-        )}
-        {!isOwner && myChar && tab === 'diario' && <JournalPanel campaignId={id} characterId={myChar.id} canWrite={!readOnly} />}
-        {!isOwner && tab === 'meu_grimorio' && (
-          <div className="char-detail-section">
-            <div className="char-form-section-header">
-              <div className="char-detail-section-title">Meu Grimório</div>
-            </div>
-            <div className="cc-empty">
-              <p>As magias do seu personagem estarão disponíveis em breve.</p>
-            </div>
+        ) : (
+          <div className="camp-body camp-body-player">
+            <main className="camp-content">
+              <div className="tabs camp-tabs" role="tablist" aria-label="Meu personagem">
+                {PLAYER_SECTIONS.map((p) => (
+                  <Link key={p.section} to={`${base}/${p.section}`} role="tab" className="tab" aria-selected={playerSection === p.section}>
+                    {p.label}
+                  </Link>
+                ))}
+              </div>
+              <div key={playerSection} className="camp-content-panel">
+                {characters.isPending ? (
+                  <div className="skeleton-line skeleton-line-lg" />
+                ) : !myChar ? (
+                  <NoCharacter readOnly={readOnly} onAdd={() => setShowAddChar(true)} />
+                ) : playerSection === 'ficha' ? (
+                  <MyCharacterTab character={myChar} />
+                ) : playerSection === 'inventario' ? (
+                  <InventoryPanel campaignId={id} characterId={myChar.id} imports={imports} isGm={false} readOnly={readOnly} />
+                ) : (
+                  <JournalPanel campaignId={id} characterId={myChar.id} canWrite={!readOnly} />
+                )}
+              </div>
+            </main>
+            <TablePanel campaign={campaign} />
           </div>
         )}
       </div>
@@ -208,9 +367,7 @@ export function CampaignDetail() {
         <Modal onClose={closeDelete} className="confirm-modal-backdrop">
           <div className="confirm-modal">
             <h3 className="confirm-modal-title">Excluir campanha?</h3>
-            <p className="confirm-modal-body">
-              Esta ação é permanente e não pode ser desfeita. Todos os membros, sessões e conteúdo importado serão removidos.
-            </p>
+            <p className="confirm-modal-body">Esta ação é permanente. Membros, sessões e conteúdo importado serão removidos.</p>
             <label className="confirm-modal-check">
               <input type="checkbox" checked={deleteLibrary} onChange={(e) => setDeleteLibrary(e.target.checked)} />
               Apagar também a biblioteca vinculada a esta campanha
@@ -220,7 +377,7 @@ export function CampaignDetail() {
                 Cancelar
               </button>
               <button className="btn btn-danger btn-sm" onClick={() => remove.mutate()} disabled={remove.isPending}>
-                {remove.isPending ? 'Excluindo...' : 'Confirmar exclusão'}
+                {remove.isPending ? 'Excluindo…' : 'Excluir campanha'}
               </button>
             </div>
           </div>

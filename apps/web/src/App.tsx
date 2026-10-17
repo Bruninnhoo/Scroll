@@ -54,7 +54,7 @@ export function App() {
 
                   <Route path="/campaigns" element={<Campaigns />} />
                   <Route path="/campaigns/new" element={<CampaignForm />} />
-                  <Route path="/campaigns/:id" element={<CampaignDetail />} />
+                  <Route path="/campaigns/:id/:section?" element={<CampaignDetail />} />
                   <Route path="/campaigns/:id/edit" element={<CampaignForm />} />
 
                   <Route path="/library" element={<Library />} />

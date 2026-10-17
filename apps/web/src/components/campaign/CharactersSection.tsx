@@ -8,6 +8,7 @@ import { ConfirmModal } from '../ConfirmModal'
 import { EditCharModal, getInitials } from './CharacterModals'
 import { InventoryPanel } from './InventoryPanel'
 import { JournalPanel } from './JournalPanel'
+import { IconBag, IconBook, IconEdit, IconPlus, IconTrash } from '../Icons'
 
 /** RF-P06: barra de PV com cor por faixa. */
 export function HpBar({ current, max }: { current: number | null; max: number | null }) {
@@ -16,10 +17,10 @@ export function HpBar({ current, max }: { current: number | null; max: number | 
   const pct = max > 0 ? Math.max(0, Math.min(100, (value / max) * 100)) : 0
   const color =
     pct > 50
-      ? 'linear-gradient(90deg,#16a34a,#4ade80)'
+      ? 'var(--success)'
       : pct > 25
-        ? 'linear-gradient(90deg,#d97706,#fbbf24)'
-        : 'linear-gradient(90deg,#b91c1c,#f87171)'
+        ? 'var(--accent)'
+        : 'var(--danger)'
   return (
     <div className="cc-hp-bar-wrap">
       <div className="cc-hp-bar-header">
@@ -28,7 +29,7 @@ export function HpBar({ current, max }: { current: number | null; max: number | 
         </span>
       </div>
       <div className="cc-hp-bar-track">
-        <div className="cc-hp-bar-fill" style={{ width: `${pct}%`, background: color }} />
+        <div className="cc-hp-bar-fill" style={{ transform: `scaleX(${pct / 100})`, background: color }} />
       </div>
     </div>
   )
@@ -89,10 +90,10 @@ export function CharactersSection({
   return (
     <div className="char-detail-section">
       <div className="char-form-section-header">
-        <div className="char-detail-section-title">Fichas na Campanha ({characters.length})</div>
+        <div className="char-detail-section-title">Fichas na campanha ({characters.length})</div>
         {!isOwner && !hasMyChar && !readOnly && (
           <button className="btn btn-primary btn-sm" onClick={onAdd}>
-            + Adicionar minha ficha
+            <IconPlus /> Adicionar minha ficha
           </button>
         )}
       </div>
@@ -130,29 +131,21 @@ export function CharactersSection({
                     {/* RN-08/RN-09: o Mestre consulta inventário e diário dos jogadores. */}
                     {isOwner && (
                       <>
-                        <button className="cc-icon-btn" title="Inventário" onClick={() => setInspect({ cc, panel: 'inventory' })}>
-                          ⚔
+                        <button className="cc-icon-btn" title="Inventário" aria-label="Inventário" onClick={() => setInspect({ cc, panel: 'inventory' })}>
+                          <IconBag />
                         </button>
-                        <button className="cc-icon-btn" title="Diário" onClick={() => setInspect({ cc, panel: 'journal' })}>
-                          ✎
+                        <button className="cc-icon-btn" title="Diário" aria-label="Diário" onClick={() => setInspect({ cc, panel: 'journal' })}>
+                          <IconBook />
                         </button>
                       </>
                     )}
                     {!readOnly && (
                       <>
-                        <button className="cc-icon-btn" title="Editar ficha" onClick={() => setEditing(cc)}>
-                          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
-                            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
-                          </svg>
+                        <button className="cc-icon-btn" title="Editar ficha" aria-label="Editar ficha" onClick={() => setEditing(cc)}>
+                          <IconEdit />
                         </button>
-                        <button className="cc-icon-btn danger" title="Remover ficha" onClick={() => setRemoving(cc)}>
-                          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                            <polyline points="3 6 5 6 21 6" />
-                            <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
-                            <path d="M10 11v6M14 11v6" />
-                            <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
-                          </svg>
+                        <button className="cc-icon-btn danger" title="Remover ficha" aria-label="Remover ficha" onClick={() => setRemoving(cc)}>
+                          <IconTrash />
                         </button>
                       </>
                     )}

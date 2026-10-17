@@ -1,35 +1,26 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import type { Campaign, CampaignMemberJson } from '../../api/types'
-
-const STATUS_META: Record<Campaign['status'], { label: string; cls: string }> = {
-  active: { label: 'Ativa', cls: 'active' },
-  on_hiatus: { label: 'Em Hiato', cls: 'on-hiatus' },
-  finished: { label: 'Finalizada', cls: 'finished' },
-  archived: { label: 'Arquivada', cls: 'archived' },
-}
+import { IconArrowRight, IconCopy, IconEye, IconEyeOff } from '../Icons'
+import { CampaignCover, StatusChip } from './CampaignCard'
 
 const INVITE_VISIBLE_KEY = 'camp_invite_visible'
 const MAX_VISIBLE = 5
 
 const initials = (name: string | null) => (name || '?').slice(0, 2).toUpperCase()
 
-function Avatar({ url, name }: { url: string | null; name: string | null }) {
-  return url ? <img src={url} alt={name ?? ''} /> : <span>{initials(name)}</span>
+export function Avatar({ url, name }: { url: string | null; name: string | null }) {
+  return url ? <img src={url} alt="" /> : <span>{initials(name)}</span>
 }
 
-function Facepile({ members, maxPlayers }: { members: CampaignMemberJson[]; maxPlayers: number | null }) {
+/** Jogadores (sem o Mestre) em pilha, com vagas fantasmas quando há limite. */
+export function Facepile({ members, maxPlayers }: { members: CampaignMemberJson[]; maxPlayers: number | null }) {
   const count = members.length
   const overflow = count > MAX_VISIBLE ? count - (MAX_VISIBLE - 1) : 0
   const visible = members.slice(0, overflow > 0 ? MAX_VISIBLE - 1 : MAX_VISIBLE)
-  const ghostCount =
-    maxPlayers !== null ? Math.max(0, Math.min(maxPlayers - count, MAX_VISIBLE - visible.length - (overflow > 0 ? 1 : 0))) : 0
+  const ghostCount = maxPlayers !== null ? Math.max(0, Math.min(maxPlayers - count, MAX_VISIBLE - visible.length - (overflow > 0 ? 1 : 0))) : 0
   const isFull = maxPlayers !== null && count >= maxPlayers
-  const capacity =
-    maxPlayers !== null
-      ? isFull
-        ? 'Mesa lotada'
-        : `${count} de ${maxPlayers} vagas`
-      : `${count} jogador${count !== 1 ? 'es' : ''}`
+  const capacity = maxPlayers !== null ? (isFull ? 'Mesa lotada' : `${count} de ${maxPlayers} vagas`) : `${count} jogador${count !== 1 ? 'es' : ''}`
 
   return (
     <div className="facepile-wrap">
@@ -39,15 +30,13 @@ function Facepile({ members, maxPlayers }: { members: CampaignMemberJson[]; maxP
             <div className="facepile-avatar">
               <Avatar url={m.avatarUrl} name={m.username} />
             </div>
-            <div className="facepile-profile-card">
+            <div className="facepile-profile-card" role="tooltip">
               <div className="facepile-profile-card-thumb">
                 <Avatar url={m.avatarUrl} name={m.username} />
               </div>
               <div className="facepile-profile-card-info">
                 <span className="facepile-profile-card-name">{m.username}</span>
-                <span className="facepile-profile-card-since">
-                  Membro desde {new Date(m.memberSince).toLocaleDateString('pt-BR')}
-                </span>
+                <span className="facepile-profile-card-since">Desde {new Date(m.memberSince).toLocaleDateString('pt-BR')}</span>
               </div>
             </div>
           </div>
@@ -68,14 +57,8 @@ function Facepile({ members, maxPlayers }: { members: CampaignMemberJson[]; maxP
   )
 }
 
-const Icon = ({ children }: { children: React.ReactNode }) => (
-  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    {children}
-  </svg>
-)
-
-/** C7: o código só chega para o Mestre; o mascaramento é preferência local, como no legado. */
-function InviteCode({ code }: { code: string }) {
+/** C7: o código só chega para o Mestre; o mascaramento é preferência local. */
+export function InviteCode({ code }: { code: string }) {
   const [visible, setVisible] = useState(() => localStorage.getItem(INVITE_VISIBLE_KEY) === 'true')
   const [copied, setCopied] = useState(false)
 
@@ -90,86 +73,46 @@ function InviteCode({ code }: { code: string }) {
   }
 
   return (
-    <div className="camp-detail-invite">
-      <span className="camp-detail-invite-label">Código de convite</span>
-      <div className="camp-detail-invite-row">
-        <span className="camp-invite-code">{visible ? code : '•'.repeat(code.length)}</span>
-        <button className="btn btn-ghost btn-sm camp-detail-invite-toggle" title={visible ? 'Ocultar código' : 'Exibir código'} onClick={toggle}>
-          {visible ? (
-            <Icon>
-              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
-              <circle cx="12" cy="12" r="3" />
-            </Icon>
-          ) : (
-            <Icon>
-              <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94" />
-              <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19" />
-              <line x1="1" y1="1" x2="23" y2="23" />
-            </Icon>
-          )}
-        </button>
-        <button className="btn btn-ghost btn-sm camp-detail-invite-toggle" title={copied ? 'Copiado!' : 'Copiar código'} onClick={copy}>
-          {copied ? (
-            <Icon>
-              <polyline points="20 6 9 17 4 12" />
-            </Icon>
-          ) : (
-            <Icon>
-              <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
-              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-            </Icon>
-          )}
-        </button>
-      </div>
+    <div className="camp-invite">
+      <span className="camp-invite-label">Convite</span>
+      <span className="camp-invite-code" aria-label={visible ? code : 'Código oculto'}>
+        {visible ? code : '••••••••'}
+      </span>
+      <button className="camp-invite-btn" title={visible ? 'Ocultar código' : 'Mostrar código'} aria-pressed={visible} onClick={toggle}>
+        {visible ? <IconEyeOff /> : <IconEye />}
+      </button>
+      <button className={`camp-invite-btn${copied ? ' copied' : ''}`} title="Copiar código" onClick={copy}>
+        <IconCopy />
+      </button>
+      <span className="camp-invite-hint" aria-live="polite">
+        {copied ? 'Copiado!' : ''}
+      </span>
     </div>
   )
 }
 
-export function CampaignHero({ campaign }: { campaign: Campaign }) {
-  const status = STATUS_META[campaign.status]
-  const owner = campaign.owner
-
+/** Cabeçalho compacto: capa como faixa, identidade e ações. */
+export function CampaignHeader({ campaign, actions }: { campaign: Campaign; actions: React.ReactNode }) {
   return (
-    <div
-      className="camp-detail-hero"
-      style={campaign.coverImageUrl ? { backgroundImage: `url(${campaign.coverImageUrl})` } : undefined}
-    >
-      <div className="camp-detail-hero-overlay" />
-      <div className="camp-detail-hero-content">
-        <div className="camp-detail-meta">
-          <div className="camp-detail-badges">
-            <span className={`camp-status-badge ${status.cls}`}>{status.label}</span>
-            <span className={`camp-role-badge ${campaign.isOwner ? 'owner' : 'member'}`}>
-              {campaign.isOwner ? 'Mestre' : 'Jogador'}
-            </span>
+    <header className="camp-head">
+      <CampaignCover url={campaign.coverImageUrl} name={campaign.name} className="camp-head-cover" />
+      <div className="camp-head-top">
+        <Link to="/campaigns" className="camp-back">
+          <IconArrowRight /> Campanhas
+        </Link>
+        <div className="camp-detail-actions">{actions}</div>
+      </div>
+      <div className="camp-head-main">
+        <div className="camp-head-id">
+          <div className="camp-hero-chips">
+            <StatusChip status={campaign.status} />
+            <span className={`camp-chip${campaign.isOwner ? ' camp-chip-owner' : ''}`}>{campaign.isOwner ? 'Mestre' : 'Jogador'}</span>
+            {campaign.systemName && <span className="camp-tag camp-tag-system">{campaign.systemName}</span>}
           </div>
-          <h1 className="char-detail-name">{campaign.name}</h1>
-          {(campaign.systemName || campaign.tags.length > 0) && (
-            <div className="lib-card-tags" style={{ margin: '0.4rem 0 0.75rem' }}>
-              {campaign.systemName && <span className="lib-tag lib-tag--system">{campaign.systemName}</span>}
-              {campaign.tags.map((t) => (
-                <span key={t} className="lib-tag">
-                  {t}
-                </span>
-              ))}
-            </div>
-          )}
-          {owner && (
-            <div className="gm-badge">
-              <div className="gm-badge-avatar">
-                <Avatar url={owner.avatarUrl} name={owner.username} />
-              </div>
-              <span className="gm-badge-label">
-                Mestrado por <strong>{owner.username}</strong>
-              </span>
-            </div>
-          )}
-          {campaign.description && <p className="camp-detail-desc">{campaign.description}</p>}
-          {/* `members` inclui o Mestre; a lotação conta só jogadores (como `memberCount`). */}
-          <Facepile members={(campaign.members ?? []).filter((m) => m.role === 'player')} maxPlayers={campaign.maxPlayers} />
+          <h1 className="camp-head-name">{campaign.name}</h1>
         </div>
         {campaign.inviteCode && <InviteCode code={campaign.inviteCode} />}
       </div>
-    </div>
+    </header>
   )
 }

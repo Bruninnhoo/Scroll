@@ -5,6 +5,7 @@ import { errorMessage } from '../../api/client'
 import { sessionsApi } from '../../api/endpoints'
 import type { Campaign, Session } from '../../api/types'
 import { useToast } from '../../toast'
+import { IconCalendar, IconCheck, IconGrid, IconMap, IconPlay, IconPlus } from '../Icons'
 import { Modal } from '../Modal'
 
 const STATUS_LABELS: Record<Session['status'], string> = { scheduled: 'Agendada', active: 'Em Andamento', ended: 'Encerrada' }
@@ -46,7 +47,7 @@ function SessionModal({ campaignId, session, onClose }: { campaignId: string; se
     <Modal onClose={onClose} className="cc-modal-backdrop">
       <div className="cc-modal">
         <div className="cc-modal-header">
-          <span className="cc-modal-title">{session ? 'Editar Sessão' : 'Nova Sessão'}</span>
+          <span className="cc-modal-title">{session ? 'Editar sessão' : 'Nova sessão'}</span>
           <button className="dice-close-btn" onClick={onClose}>
             ✕
           </button>
@@ -81,7 +82,7 @@ function SessionModal({ campaignId, session, onClose }: { campaignId: string; se
 
         <div className="cc-modal-footer">
           <button className="btn btn-primary" onClick={() => save.mutate()} disabled={save.isPending}>
-            {save.isPending ? 'Salvando...' : session ? 'Salvar' : 'Criar Sessão'}
+            {save.isPending ? 'Salvando...' : session ? 'Salvar' : 'Criar sessão'}
           </button>
           <button className="btn btn-ghost" onClick={onClose}>
             Cancelar
@@ -122,7 +123,7 @@ export function SessionsSection({ campaign, readOnly }: { campaign: Campaign; re
         <div className="char-detail-section-title">Sessões ({list.length})</div>
         {canCreate && (
           <button className="btn btn-primary btn-sm" onClick={() => setModal({ session: null })}>
-            + Nova Sessão
+            <IconPlus /> Nova sessão
           </button>
         )}
       </div>
@@ -138,7 +139,7 @@ export function SessionsSection({ campaign, readOnly }: { campaign: Campaign; re
           <p>Nenhuma sessão criada ainda.</p>
           {canCreate && (
             <button className="btn btn-primary btn-sm" style={{ marginTop: '0.75rem' }} onClick={() => setModal({ session: null })}>
-              Criar Primeira Sessão
+              Criar primeira sessão
             </button>
           )}
         </div>
@@ -162,11 +163,19 @@ export function SessionsSection({ campaign, readOnly }: { campaign: Campaign; re
                   </div>
                 </div>
                 <div className="session-meta">
-                  {s.status === 'scheduled' && s.scheduledAt && <span>📅 {formatDate(s.scheduledAt)}</span>}
-                  {s.status === 'active' && s.startedAt && <span>▶ Iniciada em {formatDate(s.startedAt)}</span>}
+                  {s.status === 'scheduled' && s.scheduledAt && (
+                    <span>
+                      <IconCalendar /> {formatDate(s.scheduledAt)}
+                    </span>
+                  )}
+                  {s.status === 'active' && s.startedAt && (
+                    <span>
+                      <IconPlay /> Iniciada em {formatDate(s.startedAt)}
+                    </span>
+                  )}
                   {s.status === 'ended' && s.endedAt && (
                     <span>
-                      ✓ {formatDate(s.endedAt)}
+                      <IconCheck /> {formatDate(s.endedAt)}
                       {s.durationMin != null ? ` · ${s.durationMin} min` : ''}
                     </span>
                   )}
@@ -176,12 +185,12 @@ export function SessionsSection({ campaign, readOnly }: { campaign: Campaign; re
               <div className="session-card-actions">
                 {s.status === 'active' && (
                   <Link to={`/campaigns/${cid}/sessions/${s.id}/board`} className="btn btn-primary btn-sm">
-                    ⚔ Tabuleiro
+                    <IconGrid /> Tabuleiro
                   </Link>
                 )}
                 {s.status === 'scheduled' && campaign.isOwner && (
                   <Link to={`/campaigns/${cid}/sessions/${s.id}/board`} className="btn btn-secondary btn-sm">
-                    🗺 Preparar
+                    <IconMap /> Preparar
                   </Link>
                 )}
               </div>
