@@ -269,3 +269,9 @@ dist
 node_modules/
 dist/
 .env
+
+# capturas de verificação do Impeccable
+apps/web/.impeccable/review/
+
+# estado em runtime do servidor MCP do markdown-collab (token, pid)
+.markdown-collab/.mcp-server.json
