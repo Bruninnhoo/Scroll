@@ -1,18 +1,8 @@
 import type { SchemaField } from '@scrollforge/shared'
 import type { LibrarySpell, SystemAdaptation } from '../../api/types'
 import { useRpgSystems } from '../../hooks/useRpgSystems'
-import { adaptationName, formatStat, isBlank, Narrative, schemaFor, SectionDivider, SheetFrame, SheetStats } from './CreatureSheet'
-
-const SCHOOL_ICONS: Record<string, string> = {
-  Abjuração: '🛡',
-  Conjuração: '✦',
-  Adivinhação: '👁',
-  Encantamento: '💫',
-  Evocação: '🔥',
-  Ilusão: '🌀',
-  Necromancia: '💀',
-  Transmutação: '⚗',
-}
+import { IconBolt } from '../Icons'
+import { formatStat, isBlank, Mechanics, Narrative, Portrait, schemaFor, SheetFrame, SheetStats } from './CreatureSheet'
 
 // Layout de grimório para as chaves do `spellSchema` do seed D&D 5e; o resto cai na grade genérica.
 const CASTING = ['casting_time', 'reaction_trigger', 'range', 'duration'] as const
@@ -53,7 +43,20 @@ const levelLabel = (level: unknown) => {
   return n === 0 ? 'Truque' : `${ORDINALS[n] ?? `${n}º`} Nível`
 }
 
-function SpellAdaptation({ adaptation, name, fields }: { adaptation: SystemAdaptation; name: string | null; fields: SchemaField[] }) {
+function Tiles({ keys, stats, label }: { keys: readonly string[]; stats: Record<string, unknown>; label: (k: string) => string }) {
+  return (
+    <div className="sheet-tiles sheet-tiles-auto">
+      {keys.map((k) => (
+        <div key={k} className="sheet-tile">
+          <span className="sheet-tile-value is-small is-text">{formatStat(stats[k])}</span>
+          <span className="sheet-tile-label">{label(k)}</span>
+        </div>
+      ))}
+    </div>
+  )
+}
+
+function SpellAdaptation({ adaptation, fields }: { adaptation: SystemAdaptation; fields: SchemaField[] }) {
   const s = adaptation.stats
   const label = (k: string) => fields.find((f) => f.key === k)?.label ?? FALLBACK_LABELS[k] ?? k
   const school = typeof s.school === 'string' ? s.school : null
@@ -71,86 +74,48 @@ function SpellAdaptation({ adaptation, name, fields }: { adaptation: SystemAdapt
   const classes = Array.isArray(s.classes) ? s.classes.map(String) : []
 
   return (
-    <div className="spell-sheet-adaptation">
-      {name && <div className="spell-sheet-system-badge">{name}</div>}
-
-      <div className="spell-sheet-identity">
-        {!isBlank(s.spell_level) && <span className="spell-sheet-level-badge">{levelLabel(s.spell_level)}</span>}
-        {school && (
-          <span className="spell-sheet-school">
-            <span className="spell-sheet-school-icon">{SCHOOL_ICONS[school] ?? '✦'}</span>
-            {school}
+    <>
+      <div className="lib-sheet-tags">
+        {!isBlank(s.spell_level) && <span className="lib-tag lib-tag--accent">{levelLabel(s.spell_level)}</span>}
+        {school && <span className="lib-tag">{school}</span>}
+        {s.ritual === true && <span className="lib-tag">Ritual</span>}
+        {s.concentration === true && <span className="lib-tag lib-tag--primary">Concentração</span>}
+        {components.map((c) => (
+          <span key={c} className="lib-tag lib-tag--teal" aria-label={`Componente ${c}`}>
+            {c}
           </span>
-        )}
-        {s.ritual === true && <span className="spell-sheet-ritual-badge">Ritual</span>}
-        {s.concentration === true && <span className="spell-sheet-concentration-badge">Concentração</span>}
+        ))}
+        {s.material_consumed === true && <span className="lib-tag">Material consumido</span>}
       </div>
 
-      {casting.length > 0 && (
-        <div className="spell-sheet-casting-block">
-          {casting.map((k) => (
-            <div
-              key={k}
-              className={`spell-sheet-casting-stat${k === 'reaction_trigger' ? ' spell-sheet-casting-stat--wide' : ''}`}
-            >
-              <span className="spell-sheet-casting-label">{label(k)}</span>
-              <span className="spell-sheet-casting-value">{formatStat(s[k])}</span>
-            </div>
-          ))}
-        </div>
+      {casting.length > 0 && <Tiles keys={casting} stats={s} label={label} />}
+
+      {!isBlank(s.material_description) && (
+        <p className="lib-sheet-text">
+          <span className="lib-sheet-row-name">Material: </span>
+          {formatStat(s.material_description)}
+          {!isBlank(s.material_cost) && ` (${formatStat(s.material_cost)} po)`}
+        </p>
       )}
 
-      {(components.length > 0 || !isBlank(s.material_description)) && (
-        <div className="spell-sheet-components-block">
-          {components.length > 0 && (
-            <div className="spell-sheet-components-badges">
-              {components.map((c) => (
-                <span key={c} className="spell-sheet-component-badge">
-                  {c}
-                </span>
-              ))}
-              {s.material_consumed === true && (
-                <span className="spell-sheet-component-badge spell-sheet-component-badge--consumed">Consumido</span>
-              )}
-            </div>
-          )}
-          {!isBlank(s.material_description) && (
-            <p className="spell-sheet-material-desc">
-              <em>Material:</em> {formatStat(s.material_description)}
-              {!isBlank(s.material_cost) && ` (${formatStat(s.material_cost)} po)`}
-            </p>
-          )}
-        </div>
-      )}
-
-      {mechanics.length > 0 && (
-        <div className="spell-sheet-mechanics-block">
-          {mechanics.map((k) => (
-            <div key={k} className="spell-sheet-mechanic-stat">
-              <span className="spell-sheet-casting-label">{label(k)}</span>
-              <span className="spell-sheet-casting-value">{formatStat(s[k])}</span>
-            </div>
-          ))}
-          {s.half_on_save === true && (
-            <div className="spell-sheet-mechanic-stat">
-              <span className="spell-sheet-casting-label">Metade no Sucesso</span>
-              <span className="spell-sheet-casting-value">Sim</span>
-            </div>
-          )}
+      {(mechanics.length > 0 || s.half_on_save === true) && (
+        <div className="lib-sheet-group">
+          <h4 className="sheet-group-title">Efeito</h4>
+          <Tiles keys={[...mechanics, ...(s.half_on_save === true ? ['half_on_save'] : [])]} stats={{ ...s, half_on_save: 'Metade no sucesso' }} label={(k) => (k === 'half_on_save' ? 'Teste' : label(k))} />
         </div>
       )}
 
       {!isBlank(s.higher_levels) && (
-        <div className="spell-sheet-higher-levels">
-          <span className="spell-sheet-section-title">Em Níveis Superiores</span>
-          <p className="spell-sheet-higher-levels-text">{formatStat(s.higher_levels)}</p>
+        <div className="lib-sheet-group">
+          <h4 className="lib-sheet-label">Em níveis superiores</h4>
+          <p className="lib-sheet-text">{formatStat(s.higher_levels)}</p>
         </div>
       )}
 
       {classes.length > 0 && (
-        <div className="spell-sheet-classes-block">
-          <span className="spell-sheet-section-title">Classes</span>
-          <div className="spell-sheet-classes-list">
+        <div className="lib-sheet-group">
+          <h4 className="lib-sheet-label">Classes</h4>
+          <div className="lib-sheet-tags">
             {classes.map((c) => (
               <span key={c} className="lib-tag">
                 {c}
@@ -162,52 +127,33 @@ function SpellAdaptation({ adaptation, name, fields }: { adaptation: SystemAdapt
 
       {/* Sistemas com outro `spellSchema`: campos fora do layout acima, com os rótulos do schema. */}
       {Object.keys(s).some((k) => !LAID_OUT.includes(k) && !isBlank(s[k])) && (
-        <div className="creature-sheet-block">
-          <SectionDivider label="Atributos" />
+        <div className="lib-sheet-group">
+          <h4 className="sheet-group-title">Atributos</h4>
           <SheetStats stats={s} fields={fields} skip={LAID_OUT} />
         </div>
       )}
-    </div>
+    </>
   )
 }
 
 export function SpellSheet({ spell, onClose }: { spell: LibrarySpell; onClose: () => void }) {
   const { data: systems } = useRpgSystems()
-  const firstSchool = spell.systemAdaptations[0]?.stats.school
-  const icon = (typeof firstSchool === 'string' && SCHOOL_ICONS[firstSchool]) || '✦'
 
   return (
     <SheetFrame
       title={spell.name}
       onClose={onClose}
       tags={spell.tags}
-      cardClass="spell-sheet-card"
-      token={
-        <div className="creature-sheet-token spell-sheet-token" style={{ borderColor: 'var(--gold-dim)' }}>
-          {spell.thumbnailUrl ? (
-            <img src={spell.thumbnailUrl} alt={spell.name} className="creature-sheet-token-img" />
-          ) : (
-            <span className="creature-sheet-token-placeholder spell-sheet-token-icon">{icon}</span>
-          )}
-        </div>
+      portrait={
+        <Portrait image={spell.thumbnailUrl} alt="">
+          <IconBolt />
+        </Portrait>
       }
     >
       <Narrative blocks={[['Descrição', spell.description]]} />
-      {spell.systemAdaptations.length > 0 && (
-        <section className="creature-sheet-mechanics">
-          <div className="creature-sheet-mechanics-header">
-            <span className="creature-sheet-mechanics-title">Mecânicas</span>
-          </div>
-          {spell.systemAdaptations.map((a) => (
-            <SpellAdaptation
-              key={a.id}
-              adaptation={a}
-              name={adaptationName(a, systems)}
-              fields={schemaFor(a, systems, 'spellSchema')}
-            />
-          ))}
-        </section>
-      )}
+      <Mechanics adaptations={spell.systemAdaptations} systems={systems}>
+        {(a) => <SpellAdaptation adaptation={a} fields={schemaFor(a, systems, 'spellSchema')} />}
+      </Mechanics>
     </SheetFrame>
   )
 }

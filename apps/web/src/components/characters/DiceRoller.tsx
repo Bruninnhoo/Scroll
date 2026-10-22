@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { IconClose, IconD20 } from '../Icons'
 import { Modal } from '../Modal'
 
 const DICE_TYPES = [4, 6, 8, 10, 12, 20, 100]
@@ -25,7 +26,7 @@ function loadPrefs(): Config {
   return DEFAULT
 }
 
-const rollDie = (sides: number) => Math.floor(Math.random() * sides) + 1
+export const rollDie = (sides: number) => Math.floor(Math.random() * sides) + 1
 
 /**
  * Rolador de dados da ficha. Renderize só quando aberto (o pai controla a montagem).
@@ -87,11 +88,13 @@ export function DiceRoller({
       <div className="dice-modal">
         <div className="dice-header">
           <div className="dice-title">
-            <span className="dice-rune">⚄</span>
+            <span className="dice-rune">
+              <IconD20 />
+            </span>
             {label ? `Rolando: ${label}` : 'Lançar Dados'}
           </div>
           <button type="button" className="dice-close-btn" onClick={onClose} aria-label="Fechar">
-            ✕
+            <IconClose />
           </button>
         </div>
 

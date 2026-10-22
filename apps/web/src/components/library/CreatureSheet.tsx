@@ -1,13 +1,15 @@
 import type { SchemaField } from '@scrollforge/shared'
 import type { LibraryCreature, RpgSystem, SystemAdaptation } from '../../api/types'
 import { useRpgSystems } from '../../hooks/useRpgSystems'
+import { initials } from '../characters/initials'
+import { IconClose } from '../Icons'
 import { Modal } from '../Modal'
 
-const ACTION_TYPE_LABELS: Record<string, string> = {
-  attack: 'Ataque',
-  ability: 'Habilidade',
-  reaction: 'Reação',
-  legendary: 'Lendário',
+const ACTION_TYPES: Record<string, { label: string; cls: string }> = {
+  attack: { label: 'Ataque', cls: 'lib-tag--accent' },
+  ability: { label: 'Habilidade', cls: '' },
+  reaction: { label: 'Reação', cls: 'lib-tag--teal' },
+  legendary: { label: 'Lendário', cls: 'lib-tag--primary' },
 }
 
 // Chaves internas das adaptações seguem C6 (camelCase); doc 02 §4: `dropChance`.
@@ -43,75 +45,72 @@ export function schemaFor(
   return systems?.find((s) => s.id === a.systemId)?.[key] ?? []
 }
 
-/** Grade de `stats` com rótulos do schema (antes duplicada em CreatureSheet/ItemSheet — doc 05 §3). */
+/** Tiles de `stats` com rótulos do schema, na mesma linguagem dos tiles da ficha de personagem. */
 export function SheetStats({
   stats,
   fields,
   skip = [],
-  item = false,
 }: {
   stats: Record<string, unknown>
   fields: SchemaField[]
   skip?: string[]
-  /** acrescenta as classes `item-sheet-*` do CSS legado */
-  item?: boolean
 }) {
-  const entries = Object.entries(stats).filter(([k, v]) => !isBlank(v) && !skip.includes(k))
+  // jsonb não preserva a ordem das chaves: segue a ordem do schema, e o resto no fim.
+  const pos = (k: string) => {
+    const i = fields.findIndex((f) => f.key === k)
+    return i < 0 ? fields.length : i
+  }
+  const entries = Object.entries(stats)
+    .filter(([k, v]) => !isBlank(v) && !skip.includes(k))
+    .sort(([a], [b]) => pos(a) - pos(b))
   if (!entries.length) return null
-  const extra = (cls: string) => (item ? ` item-sheet-${cls}` : '')
   return (
-    <div className={item ? 'item-sheet-stats-grid' : 'creature-sheet-stats-grid'}>
-      {entries.map(([key, value]) => (
-        <div key={key} className={`creature-sheet-stat-box${extra('stat-box')}`}>
-          <span className={`creature-sheet-stat-key${extra('stat-key')}`}>
-            {fields.find((f) => f.key === key)?.label ?? key}
-          </span>
-          <span className={`creature-sheet-stat-value${extra('stat-value')}`}>{formatStat(value)}</span>
-        </div>
-      ))}
+    <div className="sheet-tiles sheet-tiles-auto">
+      {entries.map(([key, value]) => {
+        const text = formatStat(value)
+        const numeric = /^-?\d+([.,]\d+)?$/.test(text)
+        return (
+          <div key={key} className="sheet-tile">
+            <span className={`sheet-tile-value is-small${numeric ? '' : ' is-text'}`}>{text}</span>
+            <span className="sheet-tile-label">{fields.find((f) => f.key === key)?.label ?? key.replace(/_/g, ' ')}</span>
+          </div>
+        )
+      })}
     </div>
   )
 }
 
-export function SectionDivider({ label }: { label: string }) {
-  return (
-    <div className="creature-sheet-divider">
-      <span className="creature-sheet-divider-label">{label}</span>
-    </div>
-  )
-}
-
-/** Moldura comum das três fichas: overlay, botão fechar, cabeçalho e ornamento. */
+/** Moldura comum das três fichas da biblioteca: overlay, fechar, cabeçalho com retrato e chips. */
 export function SheetFrame({
   title,
   onClose,
-  token,
+  portrait,
   meta,
   tags,
-  cardClass = '',
   children,
 }: {
   title: string
   onClose: () => void
-  token: React.ReactNode
+  portrait: React.ReactNode
   meta?: React.ReactNode
   tags: string[]
-  cardClass?: string
   children: React.ReactNode
 }) {
   return (
-    <Modal onClose={onClose} className="creature-sheet-overlay">
-      <div className={`creature-sheet-card ${cardClass}`} aria-label={`Ficha de ${title}`}>
-        <button className="creature-sheet-close" onClick={onClose} aria-label="Fechar ficha">
-          ×
+    <Modal onClose={onClose} className="lib-sheet-overlay" labelledBy="lib-sheet-title">
+      <article className="lib-sheet">
+        <button type="button" className="lib-sheet-close" onClick={onClose} aria-label="Fechar ficha">
+          <IconClose />
         </button>
-        <header className="creature-sheet-header">
-          {token}
-          <div className="creature-sheet-header-info">
-            <h2 className="creature-sheet-name">{title}</h2>
-            {meta && <div className="creature-sheet-header-meta">{meta}</div>}
+        <header className="lib-sheet-head">
+          {portrait}
+          <div className="lib-sheet-head-info">
+            <h2 id="lib-sheet-title" className="lib-sheet-name">
+              {title}
+            </h2>
+            {meta && <div className="lib-sheet-meta">{meta}</div>}
             {tags.length > 0 && (
-              <div className="creature-sheet-tags">
+              <div className="lib-sheet-tags">
                 {tags.map((t) => (
                   <span key={t} className="lib-tag">
                     {t}
@@ -121,10 +120,17 @@ export function SheetFrame({
             )}
           </div>
         </header>
-        <div className="creature-sheet-ornament" />
         {children}
-      </div>
+      </article>
     </Modal>
+  )
+}
+
+export function Portrait({ borderColor, image, alt, children }: { borderColor?: string | null; image?: string | null; alt: string; children?: React.ReactNode }) {
+  return (
+    <div className="lib-sheet-portrait" style={borderColor ? { borderColor } : undefined}>
+      {image ? <img src={image} alt={alt} /> : children}
+    </div>
   )
 }
 
@@ -132,107 +138,118 @@ export function Narrative({ blocks }: { blocks: [string, string | null][] }) {
   const present = blocks.filter(([, text]) => text?.trim())
   if (!present.length) return null
   return (
-    <section className="creature-sheet-narrative">
+    <section className="lib-sheet-section lib-sheet-narrative">
       {present.map(([title, text]) => (
-        <div key={title} className="creature-sheet-narrative-block">
-          <h3 className="creature-sheet-narrative-title">{title}</h3>
-          <p className="creature-sheet-narrative-text">{text}</p>
+        <div key={title}>
+          <h3 className="lib-sheet-label">{title}</h3>
+          <p className="lib-sheet-text">{text}</p>
         </div>
       ))}
     </section>
   )
 }
 
+/** Bloco "Mecânicas": uma faixa por adaptação de sistema, com o nome do sistema como título. */
+export function Mechanics({ adaptations, systems, children }: { adaptations: SystemAdaptation[]; systems: RpgSystem[] | undefined; children: (a: SystemAdaptation, name: string | null) => React.ReactNode }) {
+  if (!adaptations.length) return null
+  return (
+    <>
+      {adaptations.map((a) => (
+        <section key={a.id} className="lib-sheet-section lib-sheet-adaptation">
+          <h3 className="lib-sheet-system">{adaptationName(a, systems) ?? 'Mecânicas'}</h3>
+          {children(a, adaptationName(a, systems))}
+        </section>
+      ))}
+    </>
+  )
+}
+
 function Adaptation({ adaptation, systems }: { adaptation: SystemAdaptation; systems: RpgSystem[] | undefined }) {
   const { actions, specialAbilities, defenses, lootTable } = adaptation
-  const name = adaptationName(adaptation, systems)
   const defenseGroups = DEFENSE_LABELS.map(([k, label]) => [label, strList(defenses[k])] as const).filter(
     ([, items]) => items.length,
   )
 
   return (
-    <div className="creature-sheet-adaptation">
-      {name && <div className="creature-sheet-system-name">{name}</div>}
+    <>
       <SheetStats stats={adaptation.stats} fields={schemaFor(adaptation, systems, 'creatureSchema')} />
 
       {actions.length > 0 && (
-        <div className="creature-sheet-block">
-          <SectionDivider label="Ações" />
-          <div className="creature-sheet-actions-list">
-            {actions.map((a, i) => (
-              <div key={i} className="creature-sheet-action-card">
-                <div className="creature-sheet-action-header">
-                  <span className="creature-sheet-action-name">{str(a.name)}</span>
-                  <div className="creature-sheet-action-badges">
-                    {str(a.type) && (
-                      <span className={`creature-sheet-action-badge creature-sheet-action-badge--${str(a.type)}`}>
-                        {ACTION_TYPE_LABELS[str(a.type)] ?? str(a.type)}
+        <div className="lib-sheet-group">
+          <h4 className="sheet-group-title">Ações</h4>
+          <ul className="lib-sheet-rows">
+            {actions.map((a, i) => {
+              const type = ACTION_TYPES[str(a.type)]
+              return (
+                <li key={i} className="lib-sheet-row">
+                  <div className="lib-sheet-row-head">
+                    <span className="lib-sheet-row-name">{str(a.name)}</span>
+                    {str(a.type) && <span className={`lib-tag ${type?.cls ?? ''}`}>{type?.label ?? str(a.type)}</span>}
+                    {str(a.recharge) && <span className="lib-sheet-row-note">Recarga {str(a.recharge)}</span>}
+                    {(str(a.damage) || str(a.damageType)) && (
+                      <span className="lib-sheet-row-damage">
+                        {str(a.damage)}
+                        {str(a.damageType) && <span className="lib-sheet-row-note"> {str(a.damageType)}</span>}
                       </span>
                     )}
-                    {str(a.recharge) && <span className="creature-sheet-recharge">Recarga {str(a.recharge)}</span>}
                   </div>
-                </div>
-                {(str(a.damage) || str(a.damageType)) && (
-                  <div className="creature-sheet-action-damage">
-                    {str(a.damage) && <span>{str(a.damage)}</span>}
-                    {str(a.damageType) && <span className="creature-sheet-damage-type">{str(a.damageType)}</span>}
-                  </div>
-                )}
-                {str(a.description) && <p className="creature-sheet-action-desc">{str(a.description)}</p>}
-              </div>
-            ))}
-          </div>
+                  {str(a.description) && <p className="lib-sheet-row-desc">{str(a.description)}</p>}
+                </li>
+              )
+            })}
+          </ul>
         </div>
       )}
 
       {specialAbilities.length > 0 && (
-        <div className="creature-sheet-block">
-          <SectionDivider label="Habilidades Especiais" />
-          <div className="creature-sheet-abilities-list">
+        <div className="lib-sheet-group">
+          <h4 className="sheet-group-title">Habilidades especiais</h4>
+          <ul className="lib-sheet-rows">
             {specialAbilities.map((ab, i) => (
-              <div key={i} className="creature-sheet-ability-item">
-                <span className="creature-sheet-ability-name">{str(ab.name)}.</span>{' '}
-                {str(ab.description) && <span className="creature-sheet-ability-desc">{str(ab.description)}</span>}
-              </div>
+              <li key={i} className="lib-sheet-row">
+                <p className="lib-sheet-row-desc">
+                  <span className="lib-sheet-row-name">{str(ab.name)}.</span> {str(ab.description)}
+                </p>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       )}
 
       {defenseGroups.length > 0 && (
-        <div className="creature-sheet-block">
-          <SectionDivider label="Defesas" />
-          <div className="creature-sheet-defenses">
+        <div className="lib-sheet-group">
+          <h4 className="sheet-group-title">Defesas</h4>
+          <dl className="lib-sheet-defenses">
             {defenseGroups.map(([label, items]) => (
-              <div key={label} className="creature-sheet-defense-group">
-                <span className="creature-sheet-defense-label">{label}</span>
-                <div className="creature-sheet-defense-pills">
+              <div key={label} className="lib-sheet-defense">
+                <dt className="lib-sheet-label">{label}</dt>
+                <dd className="lib-sheet-tags">
                   {items.map((it, i) => (
-                    <span key={i} className="creature-sheet-defense-pill">
+                    <span key={i} className="lib-tag">
                       {it}
                     </span>
                   ))}
-                </div>
+                </dd>
               </div>
             ))}
-          </div>
+          </dl>
         </div>
       )}
 
       {lootTable.length > 0 && (
-        <div className="creature-sheet-block">
-          <SectionDivider label="Loot" />
-          <div className="creature-sheet-loot-list">
+        <div className="lib-sheet-group">
+          <h4 className="sheet-group-title">Loot</h4>
+          <ul className="lib-sheet-rows">
             {lootTable.map((entry, i) => (
-              <div key={i} className="creature-sheet-loot-item">
-                <span className="creature-sheet-loot-name">{str(entry.name)}</span>
-                {str(entry.dropChance) && <span className="creature-sheet-loot-chance">{str(entry.dropChance)}%</span>}
-              </div>
+              <li key={i} className="lib-sheet-row lib-sheet-row-split">
+                <span className="lib-sheet-row-name">{str(entry.name)}</span>
+                {str(entry.dropChance) && <span className="lib-sheet-row-chance">{str(entry.dropChance)}%</span>}
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       )}
-    </div>
+    </>
   )
 }
 
@@ -240,29 +257,22 @@ function Adaptation({ adaptation, systems }: { adaptation: SystemAdaptation; sys
 export function CreatureSheet({ creature, onClose }: { creature: LibraryCreature; onClose: () => void }) {
   const { data: systems } = useRpgSystems()
   const hero = creature.token.imageUrl ?? creature.token.thumbnailUrl ?? creature.thumbnailUrl
-  const names = creature.systemAdaptations.map((a) => adaptationName(a, systems)).filter(Boolean)
 
   return (
     <SheetFrame
       title={creature.name}
       onClose={onClose}
       tags={creature.tags}
-      token={
-        <div className="creature-sheet-token" style={{ borderColor: creature.token.borderColor ?? 'var(--gold-dim)' }}>
-          {hero ? (
-            <img src={hero} alt={creature.name} className="creature-sheet-token-img" />
-          ) : (
-            <span className="creature-sheet-token-placeholder">☠</span>
-          )}
-        </div>
+      portrait={
+        <Portrait borderColor={creature.token.borderColor} image={hero} alt="">
+          {initials(creature.name)}
+        </Portrait>
       }
       meta={
         <>
-          <span className="creature-sheet-size-label">
-            Tamanho: <strong>{creature.size > 1 ? `${creature.size}×${creature.size} casas` : '1×1 casa'}</strong>
-          </span>
-          {names.map((n) => (
-            <span key={n} className="creature-sheet-system-badge">
+          <span className="lib-tag">{creature.size > 1 ? `${creature.size}×${creature.size} casas` : '1×1 casa'}</span>
+          {creature.systemAdaptations.map((a) => adaptationName(a, systems)).filter(Boolean).map((n) => (
+            <span key={n} className="lib-tag lib-tag--system">
               {n}
             </span>
           ))}
@@ -277,16 +287,9 @@ export function CreatureSheet({ creature, onClose }: { creature: LibraryCreature
           ['Personalidade', creature.personality],
         ]}
       />
-      {creature.systemAdaptations.length > 0 && (
-        <section className="creature-sheet-mechanics">
-          <div className="creature-sheet-mechanics-header">
-            <span className="creature-sheet-mechanics-title">Mecânicas</span>
-          </div>
-          {creature.systemAdaptations.map((a) => (
-            <Adaptation key={a.id} adaptation={a} systems={systems} />
-          ))}
-        </section>
-      )}
+      <Mechanics adaptations={creature.systemAdaptations} systems={systems}>
+        {(a) => <Adaptation adaptation={a} systems={systems} />}
+      </Mechanics>
     </SheetFrame>
   )
 }

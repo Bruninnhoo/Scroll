@@ -8,10 +8,6 @@
     flex-direction: column;
   }
 
-  .char-attr-grid.six-col {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
   .chars-header {
     flex-direction: column;
     align-items: flex-start;

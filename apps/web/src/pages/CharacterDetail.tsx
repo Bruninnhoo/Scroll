@@ -5,11 +5,15 @@ import { markRecent } from '../recent'
 import { templatesApi } from '../api/endpoints'
 import { errorMessage } from '../api/client'
 import { initials } from '../components/characters/initials'
+import { SheetPlate, SheetText, SheetTile } from '../components/characters/SheetPlate'
 import { ConfirmModal } from '../components/ConfirmModal'
+import { IconArrowRight, IconEdit, IconTrash } from '../components/Icons'
 import { LoadingScreen } from '../components/Layout'
-import { StatsGrid } from '../components/StatsGrid'
+import { GROUP_LABELS } from '../components/StatsGrid'
 import { useRpgSystems } from '../hooks/useRpgSystems'
 import { useToast } from '../toast'
+
+const show = (v: unknown) => (v === undefined || v === null || v === '' ? '—' : String(v))
 
 export function CharacterDetail() {
   const { id = '' } = useParams()
@@ -44,58 +48,82 @@ export function CharacterDetail() {
   if (!template) return <LoadingScreen label="Consultando o grimório..." />
 
   // doc 05 §1.3: a ficha é lida pelas definições do sistema, não por chaves D&D fixas.
-  const definitions = systems?.find((s) => s.id === template.systemId)?.attributeDefinitions ?? []
+  const definitions = [...(systems?.find((s) => s.id === template.systemId)?.attributeDefinitions ?? [])].sort(
+    (a, b) => a.position - b.position,
+  )
+  const values = template.attributeValues
+  // O nome já é o título da prancha.
+  const basics = definitions.filter((d) => d.group === 'basic' && d.key !== 'name')
+  const tileGroups = (['ability_scores', 'combat'] as const)
+    .map((group) => ({ group, defs: definitions.filter((d) => d.group === group) }))
+    .filter((g) => g.defs.length)
 
   return (
-    <div className="chars-page">
+    <div className="sheet-page">
       <div className="container">
-        <div className="chars-header">
-          <Link to="/characters" className="btn btn-ghost">
-            ← Fichas
+        <div className="sheet-bar">
+          <Link to="/characters" className="btn btn-ghost btn-sm">
+            <span className="icon-flip">
+              <IconArrowRight />
+            </span>
+            Fichas
           </Link>
-          <div style={{ display: 'flex', gap: '0.75rem' }}>
+          <div className="sheet-bar-actions">
             <Link to={`/characters/${id}/edit`} className="btn btn-secondary btn-sm">
-              Editar Ficha
+              <IconEdit /> Editar
             </Link>
             <button className="btn btn-sm btn-danger" onClick={() => setConfirmDelete(true)}>
-              Deletar
+              <IconTrash /> Deletar
             </button>
           </div>
         </div>
 
-        <div className="char-detail-hero">
-          <div className="char-detail-portrait">
-            {template.portraitUrl ? (
-              <img src={template.portraitUrl} alt={template.name} />
-            ) : (
-              <span className="char-detail-initials">{initials(template.name)}</span>
-            )}
-          </div>
-          <div className="char-detail-meta">
-            <h1 className="char-detail-name">{template.name}</h1>
-            {template.systemName && <p className="char-detail-subtitle">{template.systemName}</p>}
-          </div>
-        </div>
-
-        <StatsGrid definitions={definitions} values={template.attributeValues} />
-
-        {(template.backstory || template.notes) && (
-          <div className="char-detail-section">
-            <div className="char-detail-section-title">História & Anotações</div>
-            {template.backstory && (
-              <div className="char-text-block">
-                <div className="char-text-label">Backstory</div>
-                <p className="char-text-content">{template.backstory}</p>
+        <SheetPlate
+          side={
+            <>
+              <div className="sheet-portrait">
+                {template.portraitUrl ? <img src={template.portraitUrl} alt="" /> : <span>{initials(template.name)}</span>}
               </div>
-            )}
-            {template.notes && (
-              <div className="char-text-block" style={{ marginTop: '1rem' }}>
-                <div className="char-text-label">Anotações</div>
-                <p className="char-text-content">{template.notes}</p>
+              <div>
+                <h1 className="sheet-name">{template.name}</h1>
+                {template.systemName && <span className="sheet-system">{template.systemName}</span>}
               </div>
-            )}
-          </div>
-        )}
+              {basics.length > 0 && (
+                <dl className="sheet-basics">
+                  {basics.map((d) => (
+                    <div key={d.key} className="sheet-basic">
+                      <dt>{d.label}</dt>
+                      <dd>{show(values[d.key])}</dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
+            </>
+          }
+          groups={tileGroups.map(({ group, defs }) => ({
+            title: GROUP_LABELS[group],
+            cols: group === 'ability_scores' ? 6 : 4,
+            tiles: defs.map((d) => {
+              const v = values[d.key]
+              const empty = v === undefined || v === null || v === ''
+              return (
+                <SheetTile key={d.key} label={d.label}>
+                  <span className={`sheet-tile-value${empty ? ' is-empty' : ''}`}>{show(v)}</span>
+                </SheetTile>
+              )
+            }),
+          }))}
+          texts={
+            <>
+              <SheetText title="História" empty={!template.backstory}>
+                {template.backstory ? <p className="sheet-text-body">{template.backstory}</p> : 'Sem história registrada.'}
+              </SheetText>
+              <SheetText title="Anotações" empty={!template.notes}>
+                {template.notes ? <p className="sheet-text-body">{template.notes}</p> : 'Sem anotações.'}
+              </SheetText>
+            </>
+          }
+        />
       </div>
 
       {confirmDelete && (

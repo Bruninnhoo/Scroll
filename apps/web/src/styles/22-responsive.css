@@ -8,14 +8,6 @@
     grid-template-columns: 1fr;
   }
 
-  .char-attr-grid.six-col {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  .char-attr-grid.four-col {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
   .char-stats-grid.six-col {
     grid-template-columns: repeat(3, 1fr);
   }
