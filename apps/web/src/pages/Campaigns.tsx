@@ -24,7 +24,7 @@ function SkeletonGrid({ count }: { count: number }) {
     <div className="camp-grid">
       {Array.from({ length: count }, (_, i) => (
         <div key={i} className="camp-card camp-card-skeleton">
-          <div className="skeleton-banner" />
+          <div className="skeleton-banner camp-cover" />
           <div className="camp-card-body">
             <div className="skeleton-line skeleton-line-lg" />
             <div className="skeleton-badges">
@@ -170,8 +170,19 @@ export function Campaigns() {
   return (
     <div className="chars-page">
       <div className="container">
-        <div className="chars-header">
+        <div className="chars-header camp-header">
           <h1 className="chars-title">Campanhas</h1>
+          <div className="tabs camp-tabs" role="tablist" aria-label="Campanhas">
+            {(['ativas', 'arquivadas'] as const).map((s) => {
+              const n = (s === 'ativas' ? active : archived).data?.length
+              return (
+                <button key={s} role="tab" className="tab" aria-selected={section === s} onClick={() => setSection(s)}>
+                  {s === 'ativas' ? 'Ativas' : 'Arquivadas'}
+                  {!!n && <span className="camp-tab-badge">{n}</span>}
+                </button>
+              )
+            })}
+          </div>
           <div className="chars-header-actions">
             <button className="btn btn-ghost" onClick={() => setShowJoin(true)}>
               <IconKey /> Entrar com código
@@ -180,18 +191,6 @@ export function Campaigns() {
               <IconPlus /> Nova campanha
             </Link>
           </div>
-        </div>
-
-        <div className="tabs camp-tabs" role="tablist" aria-label="Campanhas">
-          {(['ativas', 'arquivadas'] as const).map((s) => {
-            const n = (s === 'ativas' ? active : archived).data?.length
-            return (
-              <button key={s} role="tab" className="tab" aria-selected={section === s} onClick={() => setSection(s)}>
-                {s === 'ativas' ? 'Ativas' : 'Arquivadas'}
-                {!!n && <span className="camp-tab-badge">{n}</span>}
-              </button>
-            )
-          })}
         </div>
 
         {current.error && <div className="auth-error" style={{ marginBottom: '1.5rem' }}>Não foi possível carregar as campanhas. {errorMessage(current.error)}</div>}

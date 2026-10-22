@@ -4,7 +4,7 @@ import { campaignsApi, templatesApi } from '../api/endpoints'
 import type { Campaign, CharacterTemplate } from '../api/types'
 import { useUser } from '../auth'
 import { initials } from '../components/characters/initials'
-import { IconArrowRight, IconKey, IconLibrary, IconPlus, IconSheet, IconUsers } from '../components/Icons'
+import { IconArrowRight, IconKey, IconLibrary, IconPlus, IconSheet, IconUser, IconUsers } from '../components/Icons'
 import { recentIndex } from '../recent'
 
 const STATUS_LABEL: Record<Campaign['status'], string> = {
@@ -74,9 +74,11 @@ export function Dashboard() {
             <h1 className="dash-title">
               {greeting()}, <span>{user.username}</span>.
             </h1>
-            <p className="dash-summary" aria-live="polite">
-              {loaded ? summary(owned, joined, sheets) : <span className="skeleton-line skeleton-line-lg" />}
-            </p>
+            <dl className="dash-stats" aria-live="polite">
+              <Stat n={owned} label={owned === 1 ? 'campanha mestrada' : 'campanhas mestradas'} loaded={loaded} />
+              <Stat n={joined} label={joined === 1 ? 'mesa como jogador' : 'mesas como jogador'} loaded={loaded} />
+              <Stat n={sheets} label={sheets === 1 ? 'ficha' : 'fichas'} loaded={loaded} />
+            </dl>
           </div>
           <div className="dash-head-actions">
             <Link to="/campaigns/new" className="btn btn-primary">
@@ -88,178 +90,151 @@ export function Dashboard() {
           </div>
         </header>
 
-        <div className="dash-grid">
-          <div className="dash-main">
-            {top && (
-              <section className="dash-continue" aria-labelledby="dash-continue-title">
-                <h2 id="dash-continue-title" className="dash-section-title">
-                  Continuar de onde parou
-                </h2>
-                {top.kind === 'campaign' ? (
-                  <ContinueCampaign c={top.c} at={top.at} visited={top.visited} />
-                ) : (
-                  <ContinueTemplate t={top.t} at={top.at} visited={top.visited} />
-                )}
-              </section>
-            )}
+        <nav className="dash-shortcuts" aria-label="Atalhos">
+          <Link to="/library" className="dash-shortcut dash-shortcut-library">
+            <IconLibrary /> Biblioteca
+          </Link>
+          <Link to="/campaigns?join" className="dash-shortcut">
+            <IconKey /> Entrar com código
+          </Link>
+          <Link to="/profile" className="dash-shortcut">
+            <span className="dash-avatar">
+              {user.avatarUrl ? <img src={user.avatarUrl} alt="" /> : <IconUser />}
+            </span>
+            Perfil
+          </Link>
+        </nav>
 
-            <section aria-labelledby="dash-camps-title">
-              <div className="dash-section-head">
-                <h2 id="dash-camps-title" className="dash-section-title">
-                  Campanhas recentes
-                </h2>
-                <Link to="/campaigns" className="dash-section-link">
-                  Ver todas <IconArrowRight />
-                </Link>
-              </div>
-              {campaigns.isPending ? (
-                <div className="dash-camp-grid">
-                  {[0, 1, 2].map((i) => (
-                    <div key={i} className="dash-camp dash-skel">
-                      <div className="skeleton-banner" />
-                      <div className="dash-camp-body">
-                        <div className="skeleton-line skeleton-line-lg" />
-                        <div className="skeleton-line skeleton-line-sm" />
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              ) : campaigns.isError ? (
-                <p className="auth-error">Não foi possível carregar suas campanhas.</p>
-              ) : recentCampaigns.length === 0 ? (
-                <Empty icon={<IconUsers />} title="Nenhuma campanha ainda" lead="Crie a sua ou entre em uma mesa com o código do Mestre.">
-                  <Link to="/campaigns/new" className="btn btn-primary btn-sm">
-                    Criar campanha
-                  </Link>
-                  <Link to="/campaigns?join" className="btn btn-ghost btn-sm">
-                    <IconKey /> Entrar com código
-                  </Link>
-                </Empty>
+        <div className="dash-main">
+          {top && (
+            <section className="dash-continue" aria-labelledby="dash-continue-title">
+              <h2 id="dash-continue-title" className="dash-section-title">
+                Continuar de onde parou
+              </h2>
+              {top.kind === 'campaign' ? (
+                <ContinueCampaign c={top.c} at={top.at} visited={top.visited} />
               ) : (
-                <ul className="dash-camp-grid">
-                  {recentCampaigns.slice(top?.kind === 'campaign' ? 1 : 0, 4).map(({ item: c, at, visited }, i) => (
-                    <li key={c.id} className="dash-reveal" style={{ animationDelay: `${i * 60}ms` }}>
-                      <Link to={`/campaigns/${c.id}`} className="dash-camp">
-                        <Cover c={c} />
-                        <div className="dash-camp-body">
-                          <div className="dash-camp-name">{c.name}</div>
-                          <div className="dash-meta">
-                            <span className={`dash-chip ${c.status}`}>{STATUS_LABEL[c.status]}</span>
-                            <span className="dash-chip">{c.isOwner ? 'Mestre' : 'Jogador'}</span>
-                            {c.systemName && <span className="dash-meta-sys">{c.systemName}</span>}
-                          </div>
-                          <div className="dash-time">{visited ? 'Acessada' : 'Editada'} {timeAgo(at)}</div>
-                        </div>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
+                <ContinueTemplate t={top.t} at={top.at} visited={top.visited} />
               )}
             </section>
+          )}
 
-            <section aria-labelledby="dash-sheets-title">
-              <div className="dash-section-head">
-                <h2 id="dash-sheets-title" className="dash-section-title">
-                  Fichas recentes
-                </h2>
-                <Link to="/characters" className="dash-section-link">
-                  Ver todas <IconArrowRight />
-                </Link>
-              </div>
-              {templates.isPending ? (
-                <div className="dash-sheet-grid">
-                  {[0, 1, 2, 3].map((i) => (
-                    <div key={i} className="dash-sheet dash-skel">
-                      <div className="skeleton-portrait" />
-                      <div className="dash-sheet-body">
-                        <div className="skeleton-line skeleton-line-lg" />
-                        <div className="skeleton-line skeleton-line-xs" />
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              ) : templates.isError ? (
-                <p className="auth-error">Não foi possível carregar suas fichas.</p>
-              ) : recentTemplates.length === 0 ? (
-                <Empty icon={<IconSheet />} title="Nenhuma ficha ainda" lead="A ficha é gerada pelo sistema da campanha: atributos validados, sem campos soltos.">
-                  <Link to="/characters/new" className="btn btn-primary btn-sm">
-                    Criar ficha
-                  </Link>
-                </Empty>
-              ) : (
-                <ul className="dash-sheet-grid">
-                  {recentTemplates.slice(top?.kind === 'template' ? 1 : 0, 5).map(({ item: t, at, visited }, i) => (
-                    <li key={t.id} className="dash-reveal" style={{ animationDelay: `${i * 60}ms` }}>
-                      <Link to={`/characters/${t.id}`} className="dash-sheet">
-                        <Portrait t={t} />
-                        <div className="dash-sheet-body">
-                          <div className="dash-sheet-name">{t.name}</div>
-                          <div className="dash-time">
-                            {t.systemName && <span>{t.systemName} · </span>}
-                            {visited ? 'acessada' : 'editada'} {timeAgo(at)}
-                          </div>
-                        </div>
-                        <IconArrowRight />
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </section>
-          </div>
-
-          <aside className="dash-rail">
-            <Link to="/library" className="dash-rail-card dash-rail-library">
-              <span className="dash-rail-icon">
-                <IconLibrary />
-              </span>
-              <span>
-                <span className="dash-rail-title">Biblioteca</span>
-                <span className="dash-rail-lead">Criaturas, itens, magias e mapas, seus ou da comunidade, para importar na campanha.</span>
-              </span>
-              <IconArrowRight />
-            </Link>
-
-            <Link to="/campaigns?join" className="dash-rail-card">
-              <span className="dash-rail-icon">
-                <IconKey />
-              </span>
-              <span>
-                <span className="dash-rail-title">Entrar em uma campanha</span>
-                <span className="dash-rail-lead">Use o código de 8 caracteres que o Mestre enviou.</span>
-              </span>
-              <IconArrowRight />
-            </Link>
-
-            <div className="dash-rail-card dash-profile">
-              <span className="dash-avatar">
-                {user.avatarUrl ? <img src={user.avatarUrl} alt="" /> : initials(user.username)}
-              </span>
-              <span>
-                <span className="dash-rail-title">{user.username}</span>
-                <span className="dash-rail-lead">
-                  Na mesa desde {new Date(user.createdAt).toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' })}
-                </span>
-              </span>
-              <Link to="/profile" className="btn btn-ghost btn-sm">
-                Perfil
+          <section aria-labelledby="dash-camps-title">
+            <div className="dash-section-head">
+              <h2 id="dash-camps-title" className="dash-section-title">
+                Campanhas recentes
+              </h2>
+              <Link to="/campaigns" className="dash-section-link">
+                Ver todas <IconArrowRight />
               </Link>
             </div>
-          </aside>
+            {campaigns.isPending ? (
+              <div className="dash-camp-grid">
+                {[0, 1, 2, 3].map((i) => (
+                  <div key={i} className="dash-card dash-camp dash-skel">
+                    <div className="skeleton-banner dash-cover" />
+                    <div className="dash-camp-body">
+                      <div className="skeleton-line skeleton-line-lg" />
+                      <div className="skeleton-line skeleton-line-sm" />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ) : campaigns.isError ? (
+              <p className="auth-error">Não foi possível carregar suas campanhas.</p>
+            ) : recentCampaigns.length === 0 ? (
+              <Empty icon={<IconUsers />} title="Nenhuma campanha ainda" lead="Crie a sua ou entre em uma mesa com o código do Mestre.">
+                <Link to="/campaigns/new" className="btn btn-primary btn-sm">
+                  Criar campanha
+                </Link>
+                <Link to="/campaigns?join" className="btn btn-ghost btn-sm">
+                  <IconKey /> Entrar com código
+                </Link>
+              </Empty>
+            ) : (
+              <ul className="dash-camp-grid">
+                {recentCampaigns.slice(top?.kind === 'campaign' ? 1 : 0, 5).map(({ item: c, at, visited }, i) => (
+                  <li key={c.id} className="dash-reveal" style={{ animationDelay: `${i * 60}ms` }}>
+                    <Link to={`/campaigns/${c.id}`} className="dash-card dash-camp">
+                      <Cover c={c} />
+                      <div className="dash-camp-body">
+                        <div className="dash-camp-name">{c.name}</div>
+                        <div className="dash-meta">
+                          <span className={`dash-chip ${c.status}`}>{STATUS_LABEL[c.status]}</span>
+                          <span className="dash-chip">{c.isOwner ? 'Mestre' : 'Jogador'}</span>
+                          {c.systemName && <span className="dash-meta-sys">{c.systemName}</span>}
+                        </div>
+                        <div className="dash-time">{visited ? 'Acessada' : 'Editada'} {timeAgo(at)}</div>
+                      </div>
+                      <IconArrowRight />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+
+          <section aria-labelledby="dash-sheets-title">
+            <div className="dash-section-head">
+              <h2 id="dash-sheets-title" className="dash-section-title">
+                Fichas recentes
+              </h2>
+              <Link to="/characters" className="dash-section-link">
+                Ver todas <IconArrowRight />
+              </Link>
+            </div>
+            {templates.isPending ? (
+              <div className="dash-sheet-grid">
+                {[0, 1, 2, 3].map((i) => (
+                  <div key={i} className="dash-card dash-sheet dash-skel">
+                    <div className="skeleton-portrait dash-portrait" />
+                    <div className="dash-sheet-body">
+                      <div className="skeleton-line skeleton-line-lg" />
+                      <div className="skeleton-line skeleton-line-xs" />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ) : templates.isError ? (
+              <p className="auth-error">Não foi possível carregar suas fichas.</p>
+            ) : recentTemplates.length === 0 ? (
+              <Empty icon={<IconSheet />} title="Nenhuma ficha ainda" lead="A ficha é gerada pelo sistema da campanha: atributos validados, sem campos soltos.">
+                <Link to="/characters/new" className="btn btn-primary btn-sm">
+                  Criar ficha
+                </Link>
+              </Empty>
+            ) : (
+              <ul className="dash-sheet-grid">
+                {recentTemplates.slice(top?.kind === 'template' ? 1 : 0, 5).map(({ item: t, at, visited }, i) => (
+                  <li key={t.id} className="dash-reveal" style={{ animationDelay: `${i * 60}ms` }}>
+                    <Link to={`/characters/${t.id}`} className="dash-card dash-sheet">
+                      <Portrait t={t} />
+                      <div className="dash-sheet-body">
+                        <div className="dash-sheet-name">{t.name}</div>
+                        {t.systemName && <div className="dash-meta-sys">{t.systemName}</div>}
+                        <div className="dash-time">
+                          {visited ? 'acessada' : 'editada'} {timeAgo(at)}
+                        </div>
+                      </div>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
         </div>
       </div>
     </div>
   )
 }
 
-function summary(owned: number, joined: number, sheets: number) {
-  const parts = []
-  if (owned) parts.push(`mestra ${owned} ${owned === 1 ? 'campanha' : 'campanhas'}`)
-  if (joined) parts.push(`joga em ${joined}`)
-  if (sheets) parts.push(`tem ${sheets} ${sheets === 1 ? 'ficha' : 'fichas'}`)
-  if (!parts.length) return 'Sua mesa está vazia. Comece por uma campanha ou uma ficha.'
-  const last = parts.pop()
-  return `Você ${parts.length ? `${parts.join(', ')} e ${last}` : last}.`
+function Stat({ n, label, loaded }: { n: number; label: string; loaded: boolean }) {
+  return (
+    <div className="dash-stat">
+      <dd>{loaded ? n : <span className="skeleton-line skeleton-line-xs" />}</dd>
+      <dt>{label}</dt>
+    </div>
+  )
 }
 
 function Cover({ c }: { c: Campaign }) {
@@ -276,8 +251,7 @@ function Portrait({ t }: { t: CharacterTemplate }) {
 
 function ContinueCampaign({ c, at, visited }: { c: Campaign; at: number; visited: boolean }) {
   return (
-    <Link to={`/campaigns/${c.id}`} className="dash-hero">
-      <Cover c={c} />
+    <Link to={`/campaigns/${c.id}`} className="dash-card dash-hero" style={c.coverImageUrl ? { backgroundImage: `url(${c.coverImageUrl})` } : undefined}>
       <div className="dash-hero-body">
         <div className="dash-meta">
           <span className={`dash-chip ${c.status}`}>{STATUS_LABEL[c.status]}</span>
@@ -301,7 +275,7 @@ function ContinueCampaign({ c, at, visited }: { c: Campaign; at: number; visited
 
 function ContinueTemplate({ t, at, visited }: { t: CharacterTemplate; at: number; visited: boolean }) {
   return (
-    <Link to={`/characters/${t.id}`} className="dash-hero dash-hero-sheet">
+    <Link to={`/characters/${t.id}`} className="dash-card dash-hero dash-hero-sheet">
       <Portrait t={t} />
       <div className="dash-hero-body">
         <div className="dash-meta">
@@ -326,10 +300,10 @@ function ContinueTemplate({ t, at, visited }: { t: CharacterTemplate; at: number
 function Empty({ icon, title, lead, children }: { icon: React.ReactNode; title: string; lead: string; children: React.ReactNode }) {
   return (
     <div className="dash-empty">
-      <span className="dash-rail-icon">{icon}</span>
+      <span className="dash-empty-icon">{icon}</span>
       <div>
-        <div className="dash-rail-title">{title}</div>
-        <p className="dash-rail-lead">{lead}</p>
+        <div className="dash-empty-title">{title}</div>
+        <p className="dash-empty-lead">{lead}</p>
         <div className="dash-empty-actions">{children}</div>
       </div>
     </div>

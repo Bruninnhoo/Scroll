@@ -34,7 +34,7 @@ export function CampaignCard({ c, to, menu }: { c: CampaignCardData; to?: string
     <article className="camp-card">
       <CampaignCover url={c.coverImageUrl} name={c.name} />
       <div className="camp-card-top">
-        <StatusChip status={c.status} />
+        <span className={`camp-chip${c.isOwner ? ' camp-chip-owner' : ''}`}>{c.isOwner ? 'Mestre' : 'Jogador'}</span>
         {menu}
       </div>
       <div className="camp-card-body">
@@ -49,7 +49,7 @@ export function CampaignCard({ c, to, menu }: { c: CampaignCardData; to?: string
           {c.tags.length > 3 && <span className="camp-tag camp-tag-more">+{c.tags.length - 3}</span>}
         </div>
         <div className="camp-card-foot">
-          <span className={`camp-chip${c.isOwner ? ' camp-chip-owner' : ''}`}>{c.isOwner ? 'Mestre' : 'Jogador'}</span>
+          <StatusChip status={c.status} />
           <span className="camp-card-members">
             {members} {members === 1 ? 'jogador' : 'jogadores'}
             {c.maxPlayers != null && ` de ${c.maxPlayers}`}

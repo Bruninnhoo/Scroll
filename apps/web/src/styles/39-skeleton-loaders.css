@@ -20,18 +20,9 @@
   animation: skeletonPulse 1.8s ease infinite;
 }
 
-.camp-card-skeleton {
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-}
-
+/* Card-pôster: a capa é absoluta (ver 24-campaigns.css); só o fundo pulsa */
 .camp-card-skeleton .skeleton-banner {
-  width: 100%;
-  aspect-ratio: 16/9;
   border-radius: 0;
-  border-bottom: 1px solid var(--border-faint);
 }
 
 .char-card-skeleton {
