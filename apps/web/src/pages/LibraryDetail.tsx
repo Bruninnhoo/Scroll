@@ -5,9 +5,10 @@ import { errorMessage } from '../api/client'
 import { librariesApi, marketplaceApi } from '../api/endpoints'
 import type { LibraryDetail as LibraryDetailT } from '../api/types'
 import { ConfirmModal } from '../components/ConfirmModal'
-import { IconLibrary } from '../components/Icons'
+import { IconArrowRight, IconDownload, IconHeart, IconLibrary, IconPlus, IconStar } from '../components/Icons'
 import { CONTENT_GROUPS, ImportLibraryModal } from '../components/ImportLibraryModal'
 import { ContentGrid, SINGULAR } from '../components/library/ContentGrid'
+import { initials, VISIBILITY_LABEL } from '../components/library/LibraryCard'
 import { ReviewsSection } from '../components/library/ReviewsSection'
 import { useRpgSystems } from '../hooks/useRpgSystems'
 import { useToast } from '../toast'
@@ -65,9 +66,7 @@ export function LibraryDetail() {
     return (
       <div className="lib-page">
         <div className="container">
-          <div className="chars-loading" style={{ marginTop: '6rem' }}>
-            Carregando biblioteca...
-          </div>
+          <div className="chars-loading">Carregando biblioteca...</div>
         </div>
       </div>
     )
@@ -78,7 +77,7 @@ export function LibraryDetail() {
     return (
       <div className="lib-page">
         <div className="container">
-          <div className="chars-empty" style={{ marginTop: '6rem' }}>
+          <div className="chars-empty">
             <div className="chars-empty-rune">
               <IconLibrary />
             </div>
@@ -94,134 +93,135 @@ export function LibraryDetail() {
 
   const isOwner = library.isMine
   const systemName = library.systemId ? systems?.find((s) => s.id === library.systemId)?.name : null
+  const visibility = VISIBILITY_LABEL[library.visibility]
   const group = CONTENT_GROUPS.find((g) => g.key === tab)
+  const totalItems = CONTENT_GROUPS.reduce((n, g) => n + library.contents[g.key].length, 0)
 
   return (
     <div className="lib-page">
       <div className="container">
-        <div className="lib-breadcrumb">
-          <Link to="/library">Biblioteca</Link>
-          <span>›</span>
-          <span>{library.name}</span>
+        <div className="lib-detail-bar">
+          <Link to="/library" className="btn btn-ghost btn-sm">
+            <span className="icon-flip">
+              <IconArrowRight />
+            </span>
+            Biblioteca
+          </Link>
+          <div className="lib-detail-actions">
+            {isOwner && (
+              <>
+                <Link to={`/library/${library.id}/edit`} className="btn btn-secondary">
+                  Editar
+                </Link>
+                <button type="button" className="btn btn-danger" onClick={() => setConfirmDelete(true)}>
+                  Deletar
+                </button>
+              </>
+            )}
+            <button type="button" className="btn btn-primary" onClick={() => setImporting(true)}>
+              <IconDownload /> Importar para campanha
+            </button>
+          </div>
         </div>
 
-        <div className="lib-detail-banner">
-          {library.thumbnailUrl ? (
-            <img src={library.thumbnailUrl} alt={library.name} className="lib-detail-banner-img" />
-          ) : (
-            <div className="lib-detail-banner-placeholder">
-              <IconLibrary />
-            </div>
-          )}
-          <div className="lib-detail-banner-overlay" />
-        </div>
-
-        <div className="lib-detail-header">
-          <div className="lib-detail-icon">
-            {library.iconUrl ? (
-              <img src={library.iconUrl} alt={library.name} className="lib-detail-icon-img" />
+        <section className="lib-hero" aria-labelledby="lib-title">
+          <div className="lib-hero-banner">
+            {library.thumbnailUrl ? (
+              <img src={library.thumbnailUrl} alt="" />
             ) : (
-              <div className="lib-detail-icon-placeholder">
-                <IconLibrary />
-              </div>
+              <span className="lib-card-initials" aria-hidden>
+                {initials(library.name)}
+              </span>
             )}
           </div>
-
-          <div className="lib-detail-meta">
-            <h1 className="lib-detail-title">{library.name}</h1>
-
-            {(systemName || library.tags.length > 0) && (
-              <div className="lib-card-tags" style={{ marginTop: '1.25rem' }}>
-                {systemName && <span className="lib-tag lib-tag--system">{systemName}</span>}
-                {library.tags.map((tag) => (
-                  <span key={tag} className="lib-tag">
-                    {tag}
-                  </span>
-                ))}
+          <div className="lib-hero-body">
+            <div className="lib-hero-head">
+              <div className="lib-hero-icon">
+                {library.iconUrl ? <img src={library.iconUrl} alt="" /> : <IconLibrary />}
               </div>
-            )}
+              <div className="lib-hero-title">
+                <h1 id="lib-title">{library.name}</h1>
+                <div className="lib-hero-chips">
+                  {visibility && <span className="lib-tag">{visibility}</span>}
+                  {systemName && <span className="lib-tag lib-tag--system">{systemName}</span>}
+                  {library.tags.map((tag) => (
+                    <span key={tag} className="lib-tag">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
 
-            <div className="lib-detail-social">
+            <div className="lib-hero-meta">
+              {library.creatorUsername && (
+                <span className="lib-hero-meta-item">
+                  por <span className="lib-hero-author">{library.creatorUsername}</span>
+                </span>
+              )}
               <button
-                className={`lib-like-btn ${library.liked ? 'active' : ''}`}
+                type="button"
+                className="lib-like lib-like--count"
                 onClick={() => like.mutate(library.liked)}
                 disabled={like.isPending}
                 aria-pressed={library.liked}
+                aria-label={library.liked ? 'Descurtir' : 'Curtir'}
               >
-                {library.liked ? '♥' : '♡'} {library.likesCount}
+                <IconHeart /> {library.likesCount}
               </button>
-              {library.reviewsCount > 0 && (
-                <span className="lib-detail-rating">
-                  ★ {library.reviewsAvg.toFixed(1)}
-                  <span className="lib-card-stat-sub">({library.reviewsCount})</span>
-                </span>
-              )}
-              {library.importsCount > 0 && (
-                <span className="lib-detail-rating">
-                  ⬇ {library.importsCount} {library.importsCount === 1 ? 'importação' : 'importações'}
-                </span>
-              )}
+              <span className="lib-hero-meta-item" title={library.reviewsCount ? `${library.reviewsCount} avaliações` : 'Sem avaliações'}>
+                <IconStar />
+                {library.reviewsCount ? (
+                  <>
+                    <strong>{library.reviewsAvg.toFixed(1)}</strong> ({library.reviewsCount})
+                  </>
+                ) : (
+                  'Sem avaliações'
+                )}
+              </span>
+              <span className="lib-hero-meta-item">
+                <IconDownload />
+                <strong>{library.importsCount}</strong> {library.importsCount === 1 ? 'importação' : 'importações'}
+              </span>
+              <span className="lib-hero-meta-item">
+                <IconLibrary />
+                <strong>{totalItems}</strong> {totalItems === 1 ? 'item no acervo' : 'itens no acervo'}
+              </span>
             </div>
 
-            <div className="lib-detail-actions">
-              <button className="btn btn-primary" onClick={() => setImporting(true)}>
-                ⬇ Importar Biblioteca
+            {library.description && <p className="lib-hero-desc">{library.description}</p>}
+          </div>
+        </section>
+
+        <div className="lib-content-head">
+          <div className="tabs" role="tablist" aria-label="Tipo de conteúdo">
+            {CONTENT_GROUPS.map((g) => (
+              <button
+                key={g.key}
+                role="tab"
+                aria-selected={tab === g.key}
+                data-tab={g.key}
+                className="tab"
+                onClick={() => setTab(g.key)}
+              >
+                {g.icon}
+                {g.label}
+                <span className="lib-tab-count">{library.contents[g.key].length}</span>
               </button>
-              {isOwner && (
-                <>
-                  <Link to={`/library/${library.id}/edit`} className="btn btn-secondary">
-                    Editar Biblioteca
-                  </Link>
-                  <button
-                    className="btn btn-ghost"
-                    onClick={() => setConfirmDelete(true)}
-                    style={{ color: 'var(--crimson-bright)' }}
-                  >
-                    Deletar
-                  </button>
-                </>
-              )}
-            </div>
+            ))}
           </div>
-        </div>
-
-        {library.description && (
-          <div className="lib-content-section">
-            <p className="lib-description">{library.description}</p>
-          </div>
-        )}
-
-        <div className="lib-tabs" role="tablist">
-          {CONTENT_GROUPS.map((g) => (
-            <button
-              key={g.key}
-              role="tab"
-              aria-selected={tab === g.key}
-              data-tab={g.key}
-              className={`lib-tab-btn ${tab === g.key ? 'active' : ''}`}
-              onClick={() => setTab(g.key)}
-            >
-              <span className="lib-tab-icon">{g.icon}</span>
-              <span className="lib-tab-label">{g.label}</span>
-              <span className="lib-tab-count">{library.contents[g.key].length}</span>
-            </button>
-          ))}
-        </div>
-
-        {isOwner && (
-          <div className="lib-tab-actions">
-            <Link to={`/library/${library.id}/${tab}/new`} className="btn btn-primary btn-sm">
-              + Adicionar {SINGULAR[tab]}
+          {isOwner && (
+            <Link to={`/library/${library.id}/${tab}/new`} className="btn btn-secondary btn-sm">
+              <IconPlus /> {SINGULAR[tab]}
             </Link>
-          </div>
-        )}
+          )}
+        </div>
 
         {group && (
           <ContentGrid key={tab} libraryId={library.id} group={group} items={library.contents[tab]} isOwner={isOwner} />
         )}
 
-        <div className="rune-divider" />
-        <ReviewsSection libraryId={library.id} />
+        <ReviewsSection libraryId={library.id} avg={library.reviewsAvg} count={library.reviewsCount} />
       </div>
 
       {importing && <ImportLibraryModal library={library} onClose={() => setImporting(false)} />}
@@ -229,7 +229,7 @@ export function LibraryDetail() {
       {confirmDelete && (
         <ConfirmModal
           title="Deletar biblioteca?"
-          message="Todo o conteúdo desta biblioteca — criaturas, itens, feitiços e mapas — será removido permanentemente. Esta ação não pode ser desfeita."
+          message="Todo o conteúdo desta biblioteca — criaturas, itens, magias e mapas — será removido permanentemente. Esta ação não pode ser desfeita."
           confirmLabel={remove.isPending ? 'Deletando...' : 'Confirmar exclusão'}
           danger
           busy={remove.isPending}

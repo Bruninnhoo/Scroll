@@ -1,0 +1,712 @@
+/* ===== BIBLIOTECA: detalhe (capa, acervo em abas, avaliações) ===== */
+
+/* Barra: voltar à esquerda, ações à direita */
+.lib-detail-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.lib-detail-actions {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+/* Capa da biblioteca: prancha 24px com banner, ícone na borda, título e metadados */
+.lib-hero {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  margin-bottom: 2rem;
+}
+
+.lib-hero-banner {
+  position: relative;
+  height: clamp(11rem, 22vw, 18rem);
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--primary-deep), var(--bg-elevated) 80%);
+}
+
+.lib-hero-banner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('/assets/patterns/dice-tile.svg') center / 220px;
+  opacity: 0.5;
+}
+
+.lib-hero-banner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, var(--bg-surface) 0%, rgba(23, 19, 38, 0.6) 30%, transparent 65%);
+  pointer-events: none;
+}
+
+.lib-hero-banner img {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lib-hero-banner .lib-card-initials {
+  font-size: clamp(3rem, 8vw, 5.5rem);
+}
+
+.lib-hero-body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 0 2rem 1.75rem;
+  margin-top: -3rem;
+}
+
+.lib-hero-head {
+  display: flex;
+  align-items: flex-end;
+  gap: 1.5rem;
+}
+
+.lib-hero-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 6.5rem;
+  height: 6.5rem;
+  flex: none;
+  border-radius: 50%;
+  border: 4px solid var(--bg-surface);
+  background: var(--primary-soft);
+  color: var(--primary-bright);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+.lib-hero-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lib-hero-icon svg {
+  width: 2.2rem;
+  height: 2.2rem;
+}
+
+.lib-hero-title {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  min-width: 0;
+  padding-bottom: 0.35rem;
+}
+
+.lib-hero-title h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.75rem, 3.2vw, 2.4rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--text-bright);
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.lib-hero-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+/* Metadados: autor, curtidas, nota, importações */
+.lib-hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.25rem;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.lib-hero-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.lib-hero-meta-item svg {
+  width: 1rem;
+  height: 1rem;
+  color: var(--text-muted);
+}
+
+.lib-hero-meta-item strong {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.lib-hero-author {
+  color: var(--primary-bright);
+  font-weight: 600;
+}
+
+.lib-hero-desc {
+  max-width: 70ch;
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  white-space: pre-wrap;
+}
+
+/* Acervo: abas em pílula + ação do dono na mesma linha */
+.lib-content-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.lib-content-head .tabs {
+  margin: 0;
+}
+
+.lib-tab-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  padding: 0 0.35rem;
+  border-radius: var(--radius-pill);
+  background: var(--primary-soft);
+  color: var(--primary-bright);
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.tab[aria-selected='true'] .lib-tab-count {
+  background: rgba(26, 20, 0, 0.18);
+  color: var(--accent-ink);
+}
+
+/* Linhas de conteúdo (criaturas, itens, magias) */
+.lib-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 3rem;
+}
+
+.lib-row {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.65rem 0.85rem 0.65rem 0.75rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: border-color var(--t-fast), background var(--t-fast);
+}
+
+.lib-row:hover,
+.lib-row:focus-visible {
+  border-color: var(--border-strong);
+  background: var(--bg-elevated);
+}
+
+.lib-row-portrait {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: none;
+  border-radius: 50%;
+  border: 2px solid var(--border-default);
+  background: var(--primary-soft);
+  color: var(--primary-bright);
+  overflow: hidden;
+}
+
+.lib-row-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lib-row-portrait svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.lib-row-portrait--square {
+  border-radius: var(--radius-sm);
+  background: var(--bg-input);
+  color: var(--text-muted);
+}
+
+.lib-row-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.lib-row-name {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--text-bright);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lib-row-actions {
+  display: flex;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+/* Mapas: grade de cartões com miniatura */
+.lib-maps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 1rem;
+  margin-bottom: 3rem;
+}
+
+.lib-map-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color var(--t-fast), transform var(--t-base), box-shadow var(--t-base);
+}
+
+.lib-map-card:hover,
+.lib-map-card:focus-within {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.lib-map-card-thumb {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: url('/assets/patterns/hex-grid.svg') var(--bg-input);
+}
+
+.lib-map-card-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--t-slow);
+}
+
+.lib-map-card:hover .lib-map-card-thumb img {
+  transform: scale(1.04);
+}
+
+.lib-map-card-thumb > svg {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 2rem;
+  height: 2rem;
+  color: var(--text-muted);
+}
+
+.lib-map-card-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  background: rgba(11, 9, 20, 0.55);
+  color: var(--text-bright);
+  font-size: 0.86rem;
+  font-weight: 600;
+  opacity: 0;
+  transition: opacity var(--t-fast);
+}
+
+.lib-map-card-overlay svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.lib-map-card:hover .lib-map-card-overlay {
+  opacity: 1;
+}
+
+.lib-map-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 0.85rem 1rem 1rem;
+}
+
+.lib-map-card-name {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--text-bright);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lib-map-card-desc {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.lib-map-card-actions {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  margin-top: 0.3rem;
+}
+
+/* Vazio de uma aba: inline, tracejado (como nas seções do início) */
+.lib-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 2.5rem 1.5rem;
+  margin-bottom: 3rem;
+  text-align: center;
+  border: 1px dashed var(--border-default);
+  border-radius: var(--radius-lg);
+}
+
+.lib-empty-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  margin-bottom: 0.5rem;
+  border-radius: 50%;
+  background: var(--primary-soft);
+  color: var(--primary-bright);
+}
+
+.lib-empty-icon svg {
+  width: 1.3rem;
+  height: 1.3rem;
+}
+
+.lib-empty-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: -0.015em;
+  color: var(--text-bright);
+}
+
+.lib-empty-desc {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+}
+
+/* Avaliações */
+.lib-reviews {
+  padding-top: 2rem;
+  border-top: 1px solid var(--border-faint);
+}
+
+.lib-reviews-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.25rem;
+}
+
+.lib-reviews-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.4rem;
+  letter-spacing: -0.02em;
+  color: var(--text-bright);
+}
+
+.lib-reviews-summary {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+}
+
+.lib-reviews-avg {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.9rem;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--text-bright);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Estrelas: ícones de traço; cheias em amarelo */
+.lib-stars {
+  display: inline-flex;
+  gap: 0.1rem;
+}
+
+.lib-star {
+  display: inline-flex;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--text-muted);
+  opacity: 0.55;
+  cursor: default;
+  transition: color var(--t-fast), opacity var(--t-fast), transform var(--t-fast);
+}
+
+.lib-star svg {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.lib-star.filled {
+  color: var(--accent);
+  opacity: 1;
+}
+
+.lib-star.filled svg {
+  fill: currentColor;
+}
+
+.lib-star.interactive {
+  cursor: pointer;
+}
+
+.lib-star.interactive svg {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+.lib-star.interactive:hover {
+  color: var(--accent-bright);
+  opacity: 1;
+  transform: scale(1.12);
+}
+
+/* Formulário de avaliação: faixa com hairline, não card */
+.lib-review-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--border-faint);
+  border-bottom: 1px solid var(--border-faint);
+  margin-bottom: 0.5rem;
+}
+
+.lib-review-form-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.lib-review-form-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.lib-review-form-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.lib-review-textarea {
+  resize: vertical;
+  min-height: 5rem;
+}
+
+.lib-review-empty {
+  padding: 1rem 0;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+.lib-review-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.lib-review-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--border-faint);
+}
+
+.lib-review-author {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.lib-review-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  flex: none;
+  border-radius: 50%;
+  background: var(--primary-soft);
+  color: var(--primary-bright);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.95rem;
+  overflow: hidden;
+}
+
+.lib-review-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lib-review-author-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.lib-review-username {
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--text-bright);
+}
+
+.lib-review-date {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.lib-review-right {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-left: auto;
+}
+
+.lib-review-comment {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  white-space: pre-wrap;
+}
+
+.lib-review-edit {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.lib-review-edit-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+/* Responsivo */
+@media (max-width: 760px) {
+  .lib-hero-body {
+    padding: 0 1.25rem 1.5rem;
+    margin-top: -2.25rem;
+  }
+
+  .lib-hero-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .lib-hero-icon {
+    width: 5rem;
+    height: 5rem;
+  }
+
+  .lib-detail-bar {
+    align-items: stretch;
+  }
+
+  .lib-detail-actions {
+    width: 100%;
+  }
+
+  .lib-detail-actions .btn {
+    flex: 1;
+  }
+
+  .lib-content-head .tabs {
+    width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .lib-row {
+    flex-wrap: wrap;
+  }
+
+  .lib-row-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lib-map-card,
+  .lib-map-card:hover,
+  .lib-map-card-thumb img,
+  .lib-star {
+    transition: none;
+    transform: none;
+  }
+}

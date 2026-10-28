@@ -234,7 +234,13 @@
 }
 
 .import-lib-group-icon {
-  color: var(--gold-dim);
+  display: inline-flex;
+  color: var(--text-muted);
+}
+
+.import-lib-group-icon svg {
+  width: 0.9rem;
+  height: 0.9rem;
 }
 
 .import-lib-items-list {

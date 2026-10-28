@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { IconBolt } from '../components/Icons'
 import { LoadingScreen } from '../components/Layout'
 import { TagInput } from '../components/TagInput'
 import {
@@ -14,7 +15,7 @@ import {
   type BodyProps,
 } from '../components/library-forms/AdaptationCard'
 import { ContentFormShell, useContentForm, type ContentFormCtx } from '../components/library-forms/ContentForm'
-import { ImageField, resolveImageKey } from '../components/library-forms/ImageField'
+import { DropEmpty, ImageField, resolveImageKey } from '../components/library-forms/ImageField'
 import { SchemaFields } from '../components/library-forms/SchemaFields'
 import { useToast } from '../toast'
 
@@ -104,58 +105,53 @@ function SpellForm({ ctx }: { ctx: ContentFormCtx<'spell'> }) {
     <ContentFormShell
       ctx={ctx}
       onSubmit={submit}
-      tabs={adaptationTabs('Casca', 'Mecânica', form.systemAdaptations, librarySystemId)}
+      tabs={adaptationTabs('Identidade', 'Mecânica', form.systemAdaptations, librarySystemId)}
       tab={tab}
       onTab={setTab}
     >
       {tab === 'casca' && (
-        <div className="lib-item-profile">
-          <div className="lib-item-profile-top">
+        <div className="lib-item-layout">
+          <div className="lib-item-top">
             <div className="lib-item-thumb-col">
               <ImageField
                 value={image}
                 onChange={setImage}
-                className="lib-art-upload lib-item-icon-upload"
-                imgClassName="lib-item-icon-img"
+                className="lib-drop--square lib-drop--contain"
                 overlayText="Alterar imagem"
-                empty={
-                  <div className="lib-item-upload-empty">
-                    <span className="lib-item-upload-arrow">↑</span>
-                    <span className="lib-item-upload-cta">Upload da imagem</span>
-                  </div>
-                }
+                label="Adicionar imagem da magia"
+                empty={<DropEmpty icon={<IconBolt />} label="Imagem" sub="PNG com fundo transparente" />}
               />
-              <span className="lib-item-upload-hint">PNG recomendado</span>
+              <span className="lib-item-hint">Aparece na ficha e nas listas</span>
             </div>
 
-            <div className="lib-item-info-col">
+            <div className="lib-item-fields">
               <div className="form-group">
-                <label className="lib-item-label" htmlFor="spell-name">Nome *</label>
+                <label className="form-label" htmlFor="spell-name">Nome<span className="lib-required">*</span></label>
                 <input
                   id="spell-name"
-                  className="form-input lib-item-input lib-item-name-input"
+                  className="form-input lib-name-input"
                   value={form.name}
                   onChange={(e) => set('name', e.target.value)}
-                  placeholder="Nome da magia"
+                  placeholder="Bola de fogo"
                   required
                 />
               </div>
               <div className="form-group">
-                <label className="lib-item-label">Tags</label>
-                <TagInput value={form.tags} onChange={(v) => set('tags', v)} placeholder="fogo, área... (Enter)" />
+                <label className="form-label" htmlFor="spell-tags">Tags</label>
+                <TagInput id="spell-tags" value={form.tags} onChange={(v) => set('tags', v)} placeholder="fogo, área… Enter para adicionar" />
               </div>
             </div>
           </div>
 
-          <div className="form-group lib-item-desc-group">
-            <label className="lib-item-label" htmlFor="spell-desc">Descrição</label>
+          <div className="form-group">
+            <label className="form-label" htmlFor="spell-desc">Descrição</label>
             <textarea
               id="spell-desc"
-              className="form-input lib-item-input"
+              className="form-input form-textarea"
               rows={8}
               value={form.description}
               onChange={(e) => set('description', e.target.value)}
-              placeholder="Texto completo da magia como aparece no livro..."
+              placeholder="Texto completo da magia como aparece no livro"
             />
           </div>
         </div>

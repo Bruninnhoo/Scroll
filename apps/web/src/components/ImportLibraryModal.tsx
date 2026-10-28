@@ -1,17 +1,18 @@
 import type { ContentType } from '@scrollforge/shared'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { errorMessage } from '../api/client'
 import { campaignsApi, librariesApi } from '../api/endpoints'
 import type { Library, LibraryContent } from '../api/types'
 import { useToast } from '../toast'
+import { IconBag, IconBolt, IconMap, IconUsers } from './Icons'
 import { Modal } from './Modal'
 
-export const CONTENT_GROUPS: { key: 'creatures' | 'items' | 'spells' | 'maps'; type: ContentType; label: string; icon: string }[] = [
-  { key: 'creatures', type: 'creature', label: 'Criaturas', icon: '☠' },
-  { key: 'items', type: 'item', label: 'Itens', icon: '⚔' },
-  { key: 'spells', type: 'spell', label: 'Feitiços', icon: '✦' },
-  { key: 'maps', type: 'map', label: 'Mapas', icon: '◈' },
+export const CONTENT_GROUPS: { key: 'creatures' | 'items' | 'spells' | 'maps'; type: ContentType; label: string; icon: ReactNode }[] = [
+  { key: 'creatures', type: 'creature', label: 'Criaturas', icon: <IconUsers /> },
+  { key: 'items', type: 'item', label: 'Itens', icon: <IconBag /> },
+  { key: 'spells', type: 'spell', label: 'Feitiços', icon: <IconBolt /> },
+  { key: 'maps', type: 'map', label: 'Mapas', icon: <IconMap /> },
 ]
 
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`
@@ -283,7 +284,7 @@ function ItemsGroup({
   onToggle,
 }: {
   label: string
-  icon: string
+  icon: ReactNode
   items: LibraryContent[]
   selected: Set<string>
   onToggle: (ids: string[], on: boolean) => void

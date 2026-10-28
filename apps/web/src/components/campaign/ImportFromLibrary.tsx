@@ -37,12 +37,10 @@ function groupByLibrary(imports: CampaignImport[]): ImportedGroup[] {
 }
 
 function ImportedLibraryRow({ group, readOnly, removing, onRemove }: { group: ImportedGroup; readOnly: boolean; removing: boolean; onRemove: () => void }) {
-  const countLine = CONTENT_GROUPS.map(({ type, icon }) => {
+  const counts = CONTENT_GROUPS.flatMap(({ type, icon }) => {
     const n = group.items.filter((i) => i.contentType === type).length
-    return n ? `${n} ${icon}` : null
+    return n ? [<span key={type} className="ifl-card-count">{icon}{n}</span>] : []
   })
-    .filter(Boolean)
-    .join('  ')
 
   return (
     <div className="ifl-card ifl-imported-card">
@@ -55,7 +53,7 @@ function ImportedLibraryRow({ group, readOnly, removing, onRemove }: { group: Im
           <span className={`ifl-mode-badge ${group.isFull ? 'ifl-mode-badge--full' : 'ifl-mode-badge--partial'}`}>
             {group.isFull ? 'Completo' : 'Parcial'}
           </span>
-          {countLine && <span className="ifl-card-counts">{countLine}</span>}
+          {counts.length > 0 && <span className="ifl-card-counts">{counts}</span>}
         </div>
       </div>
       {!readOnly && (

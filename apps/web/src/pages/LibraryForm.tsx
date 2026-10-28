@@ -6,6 +6,8 @@ import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
 import { errorMessage, fieldErrors } from '../api/client'
 import { librariesApi, uploadImage } from '../api/endpoints'
 import type { LibraryDetail } from '../api/types'
+import { IconCamera, IconClose, IconImage, IconPlus } from '../components/Icons'
+import { FormBar } from '../components/library-forms/ContentForm'
 import { Modal } from '../components/Modal'
 import { TagInput } from '../components/TagInput'
 import { useRpgSystems } from '../hooks/useRpgSystems'
@@ -15,8 +17,8 @@ const MAX_BYTES = 10 * 1024 * 1024
 
 /** Saída de cada recorte: banner 1200×375 (16:5) e ícone 256×256. */
 const CROPS = {
-  banner: { w: 1200, h: 375, quality: 0.85, name: 'thumbnail.jpg', title: 'Enquadrar Thumbnail', res: '1200 × 375 px · proporção 16:5' },
-  icon: { w: 256, h: 256, quality: 0.9, name: 'icon.jpg', title: 'Enquadrar Ícone', res: '256 × 256 px · proporção 1:1' },
+  banner: { w: 1200, h: 375, quality: 0.85, name: 'thumbnail.jpg', title: 'Enquadrar banner', res: '1200 × 375 px · proporção 16:5' },
+  icon: { w: 256, h: 256, quality: 0.9, name: 'icon.jpg', title: 'Enquadrar ícone', res: '256 × 256 px · proporção 1:1' },
 } as const
 type CropKind = keyof typeof CROPS
 
@@ -160,179 +162,175 @@ function Form({ library }: { library?: LibraryDetail }) {
 
       <div className="lib-page">
         <div className="container">
-          <div className="lib-breadcrumb">
-            <Link to="/library">Biblioteca</Link>
-            {library && (
-              <>
-                <span>›</span>
-                <Link to={backTo}>{library.name}</Link>
-              </>
-            )}
-            <span>›</span>
-            <span>{library ? 'Editar' : 'Nova Biblioteca'}</span>
-          </div>
+          <FormBar
+            back={backTo}
+            backLabel={library ? library.name : 'Biblioteca'}
+            title={library ? 'Editar biblioteca' : 'Nova biblioteca'}
+            formId="lib-form"
+            submitLabel={library ? 'Salvar alterações' : 'Criar biblioteca'}
+            pending={save.isPending}
+          />
 
-          <div className="lib-form-header">
-            <h1 className="chars-title">{library ? 'Editar Biblioteca' : 'Nova Biblioteca'}</h1>
-          </div>
-
-          <form onSubmit={submit} className="lib-form" noValidate>
+          <form id="lib-form" onSubmit={submit} className="lib-form" noValidate>
             <div className="lib-form-body">
-              <div className="lib-form-section">
-                {/* Banner + ícone sobrepostos — reflete o visual do card final */}
-                <div className="lib-thumb-upload-wrap">
-                  <input type="file" accept="image/*" ref={bannerInput} hidden onChange={pickFile('banner')} />
-                  <div
-                    className="lib-thumb-upload"
-                    role="button"
-                    tabIndex={0}
-                    onClick={() => bannerInput.current?.click()}
-                    onKeyDown={(e) => e.key === 'Enter' && bannerInput.current?.click()}
-                  >
-                    {images.banner.preview ? (
-                      <>
-                        <img src={images.banner.preview} alt="Preview" className="lib-thumb-preview-img" />
-                        <div className="lib-thumb-overlay">
-                          <span className="lib-thumb-overlay-text">Clique para alterar banner</span>
-                        </div>
-                        <button
-                          type="button"
-                          className="lib-thumb-remove"
-                          aria-label="Remover banner"
-                          onClick={(e) => {
-                            e.stopPropagation()
-                            clearImage('banner')
-                          }}
-                        >
-                          ×
-                        </button>
-                      </>
-                    ) : (
-                      <div className="lib-thumb-empty">
-                        <span className="lib-thumb-empty-icon">🖼️</span>
-                        <span className="lib-thumb-empty-label">Clique para adicionar banner</span>
-                        <span className="lib-thumb-empty-sub">JPG, PNG ou WebP · máx. 10 MB · 1200 × 375 px</span>
+              {/* Banner + ícone sobrepostos — reflete o visual da capa final */}
+              <div className="lib-banner-wrap">
+                <input type="file" accept="image/*" ref={bannerInput} hidden onChange={pickFile('banner')} />
+                <div
+                  className={`lib-drop lib-drop--banner${images.banner.preview ? ' lib-drop--filled' : ''}`}
+                  role="button"
+                  tabIndex={0}
+                  aria-label={images.banner.preview ? 'Alterar banner' : 'Adicionar banner'}
+                  onClick={() => bannerInput.current?.click()}
+                  onKeyDown={(e) => e.key === 'Enter' && bannerInput.current?.click()}
+                >
+                  {images.banner.preview ? (
+                    <>
+                      <img src={images.banner.preview} alt="" />
+                      <div className="lib-drop-overlay">
+                        <IconCamera /> Alterar banner
                       </div>
-                    )}
-                  </div>
-
-                  <input type="file" accept="image/*" ref={iconInput} hidden onChange={pickFile('icon')} />
-                  <div
-                    className="lib-icon-upload lib-icon-upload--overlay"
-                    role="button"
-                    tabIndex={0}
-                    onClick={() => iconInput.current?.click()}
-                    onKeyDown={(e) => e.key === 'Enter' && iconInput.current?.click()}
-                    title="Ícone da biblioteca · 256 × 256 px"
-                  >
-                    {images.icon.preview ? (
-                      <>
-                        <img src={images.icon.preview} alt="Ícone" className="lib-icon-preview-img" />
-                        <div className="lib-thumb-overlay">
-                          <span className="lib-icon-overlay-text">Alterar</span>
-                        </div>
-                        <button
-                          type="button"
-                          className="lib-thumb-remove lib-thumb-remove--sm"
-                          aria-label="Remover ícone"
-                          onClick={(e) => {
-                            e.stopPropagation()
-                            clearImage('icon')
-                          }}
-                        >
-                          ×
-                        </button>
-                      </>
-                    ) : (
-                      <div className="lib-thumb-empty lib-thumb-empty--icon">
-                        <span className="lib-thumb-empty-icon--sm">✦</span>
-                        <span className="lib-icon-empty-label">Ícone</span>
-                      </div>
-                    )}
-                  </div>
+                      <button
+                        type="button"
+                        className="lib-drop-remove"
+                        aria-label="Remover banner"
+                        onClick={(e) => {
+                          e.stopPropagation()
+                          clearImage('banner')
+                        }}
+                      >
+                        <IconClose />
+                      </button>
+                    </>
+                  ) : (
+                    <div className="lib-drop-empty">
+                      <span className="lib-drop-icon">
+                        <IconImage />
+                      </span>
+                      <span className="lib-drop-label">Adicionar banner</span>
+                      <span className="lib-drop-sub">JPG, PNG ou WebP · 1200 × 375 px · máx. 10 MB</span>
+                    </div>
+                  )}
                 </div>
 
-                <div className="lib-form-grid-2">
-                  <div className="form-group lib-form-span-2">
-                    <label className="form-label" htmlFor="lib-name">
-                      Nome *
-                    </label>
-                    <input
-                      id="lib-name"
-                      className={`form-input ${errors.name ? 'input-error' : ''}`}
-                      value={name}
-                      onChange={(e) => setName(e.target.value)}
-                      placeholder="Nome da biblioteca"
-                      required
-                    />
-                    {errors.name && <span className="form-error">{errors.name}</span>}
-                  </div>
-
-                  <div className="form-group lib-form-span-2">
-                    <label className="form-label" htmlFor="lib-description">
-                      Descrição
-                    </label>
-                    <textarea
-                      id="lib-description"
-                      className="form-input"
-                      rows={4}
-                      value={description}
-                      onChange={(e) => setDescription(e.target.value)}
-                      placeholder="Descreva o conteúdo e propósito desta biblioteca..."
-                    />
-                  </div>
-
-                  <div className="form-group">
-                    <label className="form-label" htmlFor="lib-system">
-                      Sistema RPG
-                    </label>
-                    <select
-                      id="lib-system"
-                      className="form-input form-select"
-                      value={systemId}
-                      onChange={(e) => setSystemId(e.target.value)}
-                    >
-                      <option value="">Genérico</option>
-                      {systems?.map((s) => (
-                        <option key={s.id} value={s.id}>
-                          {s.name}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-
-                  <div className="form-group">
-                    <label className="form-label" htmlFor="lib-visibility">
-                      Visibilidade
-                    </label>
-                    <select
-                      id="lib-visibility"
-                      className="form-input form-select"
-                      value={visibility}
-                      onChange={(e) => setVisibility(e.target.value as Visibility)}
-                    >
-                      <option value="public">Público</option>
-                      <option value="private">Privado</option>
-                      <option value="unlisted">Não listado</option>
-                    </select>
-                  </div>
-
-                  <div className="form-group">
-                    <span className="form-label">Tags</span>
-                    <TagInput value={tags} onChange={setTags} placeholder="fantasia, dnd5e... (Enter para adicionar)" />
-                    {errors.tags && <span className="form-error">{errors.tags}</span>}
-                  </div>
+                <input type="file" accept="image/*" ref={iconInput} hidden onChange={pickFile('icon')} />
+                <div
+                  className={`lib-drop lib-drop--icon${images.icon.preview ? ' lib-drop--filled' : ''}`}
+                  role="button"
+                  tabIndex={0}
+                  aria-label={images.icon.preview ? 'Alterar ícone' : 'Adicionar ícone'}
+                  onClick={() => iconInput.current?.click()}
+                  onKeyDown={(e) => e.key === 'Enter' && iconInput.current?.click()}
+                  title="Ícone da biblioteca · 256 × 256 px"
+                >
+                  {images.icon.preview ? (
+                    <>
+                      <img src={images.icon.preview} alt="" />
+                      <div className="lib-drop-overlay">
+                        <IconCamera />
+                      </div>
+                      <button
+                        type="button"
+                        className="lib-drop-remove"
+                        aria-label="Remover ícone"
+                        onClick={(e) => {
+                          e.stopPropagation()
+                          clearImage('icon')
+                        }}
+                      >
+                        <IconClose />
+                      </button>
+                    </>
+                  ) : (
+                    <div className="lib-drop-empty">
+                      <span className="lib-drop-icon">
+                        <IconPlus />
+                      </span>
+                      <span className="lib-drop-label">Ícone</span>
+                    </div>
+                  )}
                 </div>
               </div>
-            </div>
 
-            <div className="lib-form-footer">
-              <Link to={backTo} className="btn btn-ghost">
-                Cancelar
-              </Link>
-              <button type="submit" className="btn btn-primary" disabled={save.isPending}>
-                {save.isPending ? 'Salvando...' : library ? 'Salvar Alterações' : 'Criar Biblioteca'}
-              </button>
+              <div className="lib-form-grid-2">
+                <div className="form-group lib-form-span-2">
+                  <label className="form-label" htmlFor="lib-name">
+                    Nome<span className="lib-required">*</span>
+                  </label>
+                  <input
+                    id="lib-name"
+                    className={`form-input lib-name-input ${errors.name ? 'input-error' : ''}`}
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder="Bestiário de Barovia"
+                    required
+                  />
+                  {errors.name && <span className="form-error">{errors.name}</span>}
+                </div>
+
+                <div className="form-group lib-form-span-2">
+                  <label className="form-label" htmlFor="lib-description">
+                    Descrição
+                  </label>
+                  <textarea
+                    id="lib-description"
+                    className="form-input form-textarea"
+                    rows={4}
+                    value={description}
+                    onChange={(e) => setDescription(e.target.value)}
+                    placeholder="O que esta biblioteca reúne e para que tipo de mesa"
+                  />
+                </div>
+
+                <div className="form-group">
+                  <label className="form-label" htmlFor="lib-system">
+                    Sistema de RPG
+                  </label>
+                  <select
+                    id="lib-system"
+                    className="form-input form-select"
+                    value={systemId}
+                    onChange={(e) => setSystemId(e.target.value)}
+                  >
+                    <option value="">Genérico</option>
+                    {systems?.map((s) => (
+                      <option key={s.id} value={s.id}>
+                        {s.name}
+                      </option>
+                    ))}
+                  </select>
+                  <span className="form-hint">Define os campos de stats de criaturas, itens e magias.</span>
+                </div>
+
+                <div className="form-group">
+                  <label className="form-label" htmlFor="lib-visibility">
+                    Visibilidade
+                  </label>
+                  <select
+                    id="lib-visibility"
+                    className="form-input form-select"
+                    value={visibility}
+                    onChange={(e) => setVisibility(e.target.value as Visibility)}
+                  >
+                    <option value="public">Pública</option>
+                    <option value="private">Privada</option>
+                    <option value="unlisted">Não listada</option>
+                  </select>
+                  <span className="form-hint">
+                    {visibility === 'public'
+                      ? 'Aparece em Descobrir e pode ser importada por qualquer Mestre.'
+                      : visibility === 'private'
+                        ? 'Só você vê e importa.'
+                        : 'Fora de Descobrir, mas quem tem o link acessa.'}
+                  </span>
+                </div>
+
+                <div className="form-group lib-form-span-2">
+                  <label className="form-label" htmlFor="lib-tags">Tags</label>
+                  <TagInput id="lib-tags" value={tags} onChange={setTags} placeholder="fantasia, dnd5e… Enter para adicionar" />
+                  {errors.tags && <span className="form-error">{errors.tags}</span>}
+                </div>
+              </div>
             </div>
           </form>
         </div>

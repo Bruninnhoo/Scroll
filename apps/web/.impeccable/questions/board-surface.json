@@ -1,0 +1,62 @@
+{
+  "title": "Escolha a composição do tabuleiro",
+  "question": "O mundo visual já está decidido (grafite + roxo + amarelo de forja). O dado sorteou a composição líder; fique com ela, troque por uma das outras duas ou sorteie de novo.",
+  "options": [
+    {
+      "id": "hud-camadas",
+      "label": "HUD em camadas",
+      "kicker": "THE ROLL",
+      "lineage": "cockpit de jogo: mapa total, instrumentos flutuando",
+      "thesis": "O mapa é a página inteira; tudo o mais flutua sobre ele em pílulas e placas de vidro, aparecendo só quando é chamado.",
+      "palette": ["#100d1b", "#171326", "#facc15", "#8b5cf6", "#e6e1f2"],
+      "materials": ["vidro grafite com blur", "hairline lavanda", "pílulas amarelas"],
+      "viewport": "Mapa de borda a borda. No topo esquerdo, uma pílula de vidro com voltar, nome da campanha e da sessão; no topo direito, pilha de avatares dos participantes, ponto de conexão e o botão Iniciar sessão. Na borda direita, um trilho vertical de ícones (Cenas, Mapas, Grimório, Fichas, Chat) que abre uma gaveta de vidro de 20rem sobre o mapa, uma de cada vez. Na base, ao centro, a bandeja de dados em pílula d4–d100; o chat recente aparece como bolhas transitórias no canto inferior esquerdo e o resultado da rolagem explode no centro.",
+      "risk": "Flutuantes demais cobrem o mapa em telas pequenas; exige disciplina de uma gaveta por vez e bolhas que somem.",
+      "wireframe": {"cols": 12, "rows": 10, "regions": [
+        {"label": "mapa", "x": 0, "y": 0, "w": 12, "h": 10},
+        {"label": "sessão", "x": 0, "y": 0, "w": 4, "h": 1, "accent": true},
+        {"label": "participantes · iniciar", "x": 8, "y": 0, "w": 3, "h": 1},
+        {"label": "trilho", "x": 11, "y": 1, "w": 1, "h": 8, "accent": true},
+        {"label": "gaveta (cenas / mapas / grimório / fichas / chat)", "x": 8, "y": 1, "w": 3, "h": 8},
+        {"label": "bolhas de chat", "x": 0, "y": 6, "w": 3, "h": 3},
+        {"label": "dados", "x": 4, "y": 9, "w": 4, "h": 1, "accent": true}
+      ]}
+    },
+    {
+      "id": "trilho-comando",
+      "label": "Trilho de comando",
+      "lineage": "editor de imagem: barra de ferramentas + um painel lateral",
+      "thesis": "Um trilho fixo de ícones à esquerda comanda um único painel que abre ao lado; o mapa ocupa todo o resto e nunca é coberto.",
+      "palette": ["#0b0914", "#171326", "#facc15", "#8b5cf6", "#aaa3c2"],
+      "materials": ["coluna sólida bg-surface", "hairline lavanda", "ícones de traço"],
+      "viewport": "Barra superior fina de 3rem com voltar, campanha › sessão, estado da conexão e Iniciar sessão. Abaixo, um trilho de 3.5rem com cinco ícones empilhados (Mesa, Cenas, Mapas, Grimório, Fichas); o ativo fica amarelo. Ao lado, um painel sólido de 19rem com o conteúdo do ícone ativo; Mesa junta participantes, chat e a bandeja de dados. O mapa preenche o restante até a borda direita; o painel pode ser recolhido clicando de novo no ícone ativo.",
+      "risk": "É a composição mais familiar; se os painéis não forem desenhados com cuidado vira o layout atual com cores novas.",
+      "wireframe": {"cols": 12, "rows": 10, "regions": [
+        {"label": "barra: voltar · campanha › sessão · conexão · iniciar", "x": 0, "y": 0, "w": 12, "h": 1},
+        {"label": "trilho", "x": 0, "y": 1, "w": 1, "h": 9, "accent": true},
+        {"label": "painel ativo (Mesa: participantes + chat + dados)", "x": 1, "y": 1, "w": 3, "h": 9},
+        {"label": "mapa", "x": 4, "y": 1, "w": 8, "h": 9}
+      ]}
+    },
+    {
+      "id": "painel-comutavel",
+      "label": "Painel comutável",
+      "lineage": "console de transmissão: um painel, duas faces",
+      "thesis": "Um só painel à direita com Pill Tabs Mesa | Bancada; o mapa fica à esquerda com a bandeja de dados flutuando na sua base.",
+      "palette": ["#100d1b", "#1e1930", "#facc15", "#8b5cf6", "#f7f4ff"],
+      "materials": ["prancha 18px bg-surface", "Pill Tabs", "hairline lavanda"],
+      "viewport": "Barra superior de 3.25rem com voltar e campanha › sessão à esquerda, Iniciar sessão e conexão à direita. O mapa ocupa a largura toda menos um painel direito de 22rem. O painel tem no cabeçalho as Pill Tabs Mesa | Bancada: Mesa mostra participantes em linha de avatares e o chat em altura total; Bancada mostra Cenas, Mapas, Grimório e Fichas como faixas separadas por hairline, cada uma dobrável. A bandeja de dados flutua centralizada na base do mapa; o painel pode ser escondido por um botão na barra.",
+      "risk": "Alternar entre Mesa e Bancada esconde o chat enquanto o Mestre prepara a cena; precisa de um indicador de mensagem nova na aba.",
+      "wireframe": {"cols": 12, "rows": 10, "regions": [
+        {"label": "barra: voltar · campanha › sessão · iniciar · conexão", "x": 0, "y": 0, "w": 12, "h": 1},
+        {"label": "mapa", "x": 0, "y": 1, "w": 9, "h": 9},
+        {"label": "Mesa | Bancada", "x": 9, "y": 1, "w": 3, "h": 1, "accent": true},
+        {"label": "painel (chat ou cenas/mapas/grimório/fichas)", "x": 9, "y": 2, "w": 3, "h": 8},
+        {"label": "dados", "x": 3, "y": 9, "w": 3, "h": 1, "accent": true}
+      ]}
+    }
+  ],
+  "reroll": true,
+  "steer": true,
+  "buildPath": {"value": "code", "toggle": false}
+}

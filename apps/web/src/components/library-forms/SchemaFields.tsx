@@ -16,7 +16,7 @@ const asList = (v: unknown) => (Array.isArray(v) ? v.filter((x): x is string => 
 function Field({ field, value, onChange, error }: { field: SchemaField; value: unknown; onChange: (v: unknown) => void; error?: string }) {
   const { label, inputType, required, options = [], min, max, hint } = field
   const id = useId()
-  const mark = required && <span style={{ color: 'var(--color-danger)', marginLeft: '0.2rem' }}>*</span>
+  const mark = required && <span className="lib-required">*</span>
   const foot = (
     <>
       {hint && <span className="form-hint">{hint}</span>}
@@ -63,7 +63,7 @@ function Field({ field, value, onChange, error }: { field: SchemaField; value: u
       </div>
     )
   } else if (inputType === 'array') {
-    input = <TagInput value={asList(value)} onChange={onChange} placeholder="Digite e pressione Enter" />
+    input = <TagInput id={id} value={asList(value)} onChange={onChange} placeholder="Digite e pressione Enter" />
   } else if (inputType === 'text') {
     input = (
       <textarea id={id} className="form-input" rows={3} required={required} value={asText(value)} placeholder={label} onChange={(e) => onChange(e.target.value)} />

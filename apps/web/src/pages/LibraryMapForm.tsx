@@ -1,10 +1,11 @@
 import type { GridType } from '@scrollforge/shared'
 import { useEffect, useRef, useState } from 'react'
+import { IconClose, IconGrid, IconMap, IconSync } from '../components/Icons'
 import { LoadingScreen } from '../components/Layout'
 import { Modal } from '../components/Modal'
 import { TagInput } from '../components/TagInput'
 import { ContentFormShell, useContentForm, type ContentFormCtx } from '../components/library-forms/ContentForm'
-import { ACCEPT, resolveImageKey, type PendingImage } from '../components/library-forms/ImageField'
+import { ACCEPT, DropEmpty, resolveImageKey, type PendingImage } from '../components/library-forms/ImageField'
 import { useToast } from '../toast'
 
 const GRID_TYPES: { value: GridType; label: string }[] = [
@@ -88,7 +89,7 @@ function MapForm({ ctx }: { ctx: ContentFormCtx<'map'> }) {
     const ratio = Math.min(el.width / img.naturalWidth, el.height / img.naturalHeight)
     const w = img.naturalWidth * ratio
     const h = img.naturalHeight * ratio
-    c.strokeStyle = 'rgba(255, 215, 0, 0.5)'
+    c.strokeStyle = 'rgba(250, 204, 21, 0.55)'
     c.lineWidth = 1
     drawGrid(c, gridType, cell * ratio, el.left - box.left + (el.width - w) / 2, el.top - box.top + (el.height - h) / 2, w, h)
   }
@@ -126,9 +127,10 @@ function MapForm({ ctx }: { ctx: ContentFormCtx<'map'> }) {
           }}
         />
         <div
-          className={`lib-map-upload${image.url ? ' lib-map-upload--filled' : ''}`}
+          className={`lib-drop lib-drop--map${image.url ? ' lib-drop--filled' : ''}`}
           role="button"
           tabIndex={0}
+          aria-label={image.url ? 'Configurar grade do mapa' : 'Adicionar imagem do mapa'}
           onClick={() => (image.url ? setZoomOpen(true) : fileRef.current?.click())}
           onKeyDown={(e) => e.key === 'Enter' && (image.url ? setZoomOpen(true) : fileRef.current?.click())}
           onDragOver={(e) => e.preventDefault()}
@@ -139,65 +141,55 @@ function MapForm({ ctx }: { ctx: ContentFormCtx<'map'> }) {
         >
           {image.url ? (
             <>
-              <img ref={imgRef} src={image.url} alt="Preview do mapa" className="lib-map-upload-img" onLoad={drawPreview} />
+              <img ref={imgRef} src={image.url} alt="Preview do mapa" onLoad={drawPreview} />
               <div className="lib-map-upload-canvas-wrap">
                 <canvas ref={canvasRef} className="lib-map-upload-canvas" />
               </div>
-              <div className="lib-map-upload-overlay">
-                <span className="lib-map-upload-overlay-text">Configurar Grade</span>
+              <div className="lib-drop-overlay">
+                <IconGrid /> Configurar grade
               </div>
               <button
                 type="button"
-                className="lib-map-change-btn"
-                title="Trocar imagem"
-                aria-label="Trocar imagem"
+                className="btn btn-secondary btn-sm lib-drop-change"
                 onClick={(e) => {
                   e.stopPropagation()
                   fileRef.current?.click()
                 }}
               >
-                ↺
+                <IconSync /> Trocar imagem
               </button>
               <button
                 type="button"
-                className="lib-thumb-remove"
+                className="lib-drop-remove"
                 aria-label="Remover imagem"
                 onClick={(e) => {
                   e.stopPropagation()
                   setImage({ file: null, url: null })
                 }}
               >
-                ×
+                <IconClose />
               </button>
               {image.file && (
-                <div className="lib-map-upload-file-info">
+                <div className="lib-drop-file">
                   {image.file.name} · {(image.file.size / 1024 / 1024).toFixed(1)} MB
                 </div>
               )}
             </>
           ) : (
-            <div className="lib-map-upload-empty">
-              <svg className="lib-map-upload-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-                <rect x="4" y="8" width="40" height="32" rx="3" stroke="currentColor" strokeWidth="2" />
-                <path d="M4 32l10-10 8 8 8-10 14 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                <circle cx="34" cy="18" r="3" stroke="currentColor" strokeWidth="2" />
-              </svg>
-              <span className="lib-map-upload-empty-label">Clique ou arraste para adicionar o mapa</span>
-              <span className="lib-map-upload-empty-sub">PNG, JPG ou WebP · máx. {MAX_MB} MB</span>
-            </div>
+            <DropEmpty icon={<IconMap />} label="Clique ou arraste a imagem do mapa" sub={`PNG, JPG ou WebP · máx. ${MAX_MB} MB`} />
           )}
         </div>
 
         <div className="lib-form-grid-2">
           <div className="form-group lib-form-span-2">
-            <label className="form-label" htmlFor="map-name">Nome *</label>
-            <input id="map-name" className="form-input" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="Nome do mapa" required />
+            <label className="form-label" htmlFor="map-name">Nome<span className="lib-required">*</span></label>
+            <input id="map-name" className="form-input lib-name-input" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="Ruínas do templo" required />
           </div>
           <div className="form-group lib-form-span-2">
             <label className="form-label" htmlFor="map-desc">Descrição</label>
             <textarea
               id="map-desc"
-              className="form-input"
+              className="form-input form-textarea"
               rows={3}
               value={form.description}
               onChange={(e) => setForm({ ...form, description: e.target.value })}
@@ -205,8 +197,8 @@ function MapForm({ ctx }: { ctx: ContentFormCtx<'map'> }) {
             />
           </div>
           <div className="form-group lib-form-span-2">
-            <label className="form-label">Tags</label>
-            <TagInput value={form.tags} onChange={(tags) => setForm({ ...form, tags })} placeholder="floresta, dungeon, cidade... (Enter para adicionar)" />
+            <label className="form-label" htmlFor="map-tags">Tags</label>
+            <TagInput id="map-tags" value={form.tags} onChange={(tags) => setForm({ ...form, tags })} placeholder="floresta, masmorra, cidade… Enter para adicionar" />
           </div>
         </div>
       </div>
@@ -248,7 +240,7 @@ function GridModal({ src, gridType, cell, onGridType, onCell, onClose }: {
     canvas.width = img.naturalWidth
     canvas.height = img.naturalHeight
     const c = canvas.getContext('2d')!
-    c.strokeStyle = 'rgba(255, 215, 0, 0.6)'
+    c.strokeStyle = 'rgba(250, 204, 21, 0.6)'
     c.lineWidth = 2
     drawGrid(c, gridType, cell, 0, 0, canvas.width, canvas.height)
   }
@@ -301,7 +293,7 @@ function GridModal({ src, gridType, cell, onGridType, onCell, onClose }: {
             <button type="button" className="lib-map-zoom-ctrl-btn lib-map-zoom-ctrl-fit" onClick={fit}>Ajustar</button>
           </div>
           <button type="button" className="btn btn-primary btn-sm lib-map-zoom-confirm" onClick={onClose}>Definir</button>
-          <button type="button" className="lib-map-zoom-close" aria-label="Fechar" onClick={onClose}>×</button>
+          <button type="button" className="lib-map-zoom-close" aria-label="Fechar" onClick={onClose}><IconClose /></button>
         </div>
 
         <div ref={areaRef} className="lib-map-zoom-area" onMouseDown={drag} style={{ cursor: dragging ? 'grabbing' : 'grab' }}>

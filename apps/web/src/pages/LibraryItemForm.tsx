@@ -1,5 +1,6 @@
 import type { ItemCategory } from '@scrollforge/shared'
 import { useState } from 'react'
+import { IconBag } from '../components/Icons'
 import { LoadingScreen } from '../components/Layout'
 import { TagInput } from '../components/TagInput'
 import {
@@ -15,7 +16,7 @@ import {
   type BodyProps,
 } from '../components/library-forms/AdaptationCard'
 import { ContentFormShell, useContentForm, type ContentFormCtx } from '../components/library-forms/ContentForm'
-import { ImageField, resolveImageKey } from '../components/library-forms/ImageField'
+import { DropEmpty, ImageField, resolveImageKey } from '../components/library-forms/ImageField'
 import { SchemaFields } from '../components/library-forms/SchemaFields'
 import { useToast } from '../toast'
 
@@ -24,7 +25,7 @@ const CATEGORIES: { value: ItemCategory; label: string }[] = [
   { value: 'armor', label: 'Armadura' },
   { value: 'potion', label: 'Poção' },
   { value: 'scroll', label: 'Pergaminho' },
-  { value: 'wondrous', label: 'Item Maravilhoso' },
+  { value: 'wondrous', label: 'Item maravilhoso' },
   { value: 'consumable', label: 'Consumível' },
   { value: 'misc', label: 'Outro' },
 ]
@@ -101,80 +102,75 @@ function ItemForm({ ctx }: { ctx: ContentFormCtx<'item'> }) {
       onTab={setTab}
     >
       {tab === 'casca' && (
-        <div className="lib-item-profile">
-          <div className="lib-item-profile-top">
+        <div className="lib-item-layout">
+          <div className="lib-item-top">
             <div className="lib-item-thumb-col">
               <ImageField
                 value={image}
                 onChange={setImage}
-                className="lib-art-upload lib-item-icon-upload"
-                imgClassName="lib-item-icon-img"
-                overlayText="Alterar ícone"
-                empty={
-                  <div className="lib-item-upload-empty">
-                    <span className="lib-item-upload-arrow">↑</span>
-                    <span className="lib-item-upload-cta">Upload da imagem</span>
-                  </div>
-                }
+                className="lib-drop--square lib-drop--contain"
+                overlayText="Alterar imagem"
+                label="Adicionar imagem do item"
+                empty={<DropEmpty icon={<IconBag />} label="Imagem" sub="PNG com fundo transparente" />}
               />
-              <span className="lib-item-upload-hint">PNG recomendado</span>
+              <span className="lib-item-hint">Aparece no inventário e na ficha</span>
             </div>
 
-            <div className="lib-item-info-col">
+            <div className="lib-item-fields">
               <div className="form-group">
-                <label className="lib-item-label" htmlFor="item-name">Nome *</label>
+                <label className="form-label" htmlFor="item-name">Nome<span className="lib-required">*</span></label>
                 <input
                   id="item-name"
-                  className="form-input lib-item-input lib-item-name-input"
+                  className="form-input lib-name-input"
                   value={form.name}
                   onChange={(e) => set('name', e.target.value)}
-                  placeholder="Nome do item"
+                  placeholder="Espada longa"
                   required
                 />
               </div>
-              <div className="lib-item-row-2">
+              <div className="lib-form-grid-2">
                 <div className="form-group">
-                  <label className="lib-item-label" htmlFor="item-category">Categoria</label>
+                  <label className="form-label" htmlFor="item-category">Categoria</label>
                   <select
                     id="item-category"
-                    className="form-input form-select lib-item-input"
+                    className="form-input form-select"
                     value={form.category ?? ''}
                     onChange={(e) => set('category', (e.target.value || null) as ItemCategory | null)}
                   >
-                    <option value="">Selecione...</option>
+                    <option value="">Selecione</option>
                     {CATEGORIES.map((c) => <option key={c.value} value={c.value}>{c.label}</option>)}
                   </select>
                 </div>
                 <div className="form-group">
-                  <label className="lib-item-label">Tags</label>
-                  <TagInput value={form.tags} onChange={(v) => set('tags', v)} placeholder="espada, fogo... (Enter)" />
+                  <label className="form-label" htmlFor="item-tags">Tags</label>
+                  <TagInput id="item-tags" value={form.tags} onChange={(v) => set('tags', v)} placeholder="espada, fogo… Enter para adicionar" />
                 </div>
               </div>
             </div>
           </div>
 
-          <div className="form-group lib-item-desc-group">
-            <label className="lib-item-label" htmlFor="item-desc">Descrição</label>
+          <div className="form-group">
+            <label className="form-label" htmlFor="item-desc">Descrição</label>
             <textarea
               id="item-desc"
-              className="form-input lib-item-input"
+              className="form-input form-textarea"
               rows={5}
               value={form.description}
               onChange={(e) => set('description', e.target.value)}
-              placeholder="Lore, aparência e propriedades narrativas do item..."
+              placeholder="Lore, aparência e propriedades narrativas do item"
             />
           </div>
 
-          <div className="lib-config-block">
-            <label className="lib-config-toggle">
+          <div className="lib-switch-row">
+            <label className="lib-switch">
               <input type="checkbox" checked={form.starterItem} onChange={(e) => set('starterItem', e.target.checked)} aria-label="Item inicial" />
-              <span className="lib-config-toggle-track">
-                <span className="lib-config-toggle-thumb" />
+              <span className="lib-switch-track">
+                <span className="lib-switch-thumb" />
               </span>
             </label>
-            <div className="lib-config-texts">
-              <span className="lib-config-title">Item Inicial</span>
-              <span className="lib-config-hint">Disponível para os jogadores adicionarem ao inventário antes de iniciar a jogatina.</span>
+            <div className="lib-switch-texts">
+              <span className="lib-switch-title">Item inicial</span>
+              <span className="lib-switch-hint">Os jogadores podem adicioná-lo ao inventário antes da primeira sessão.</span>
             </div>
           </div>
         </div>

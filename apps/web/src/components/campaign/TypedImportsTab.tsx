@@ -81,7 +81,7 @@ export function TypedImportsTab({
   const toast = useToast()
   const queryClient = useQueryClient()
   const [showImport, setShowImport] = useState(false)
-  const icon = CONTENT_GROUPS.find((g) => g.type === contentType)?.icon ?? '•'
+  const icon = CONTENT_GROUPS.find((g) => g.type === contentType)?.icon ?? null
   const entries = imports.filter((i) => i.contentType === contentType)
 
   const remove = useMutation({

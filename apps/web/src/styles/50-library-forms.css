@@ -1,0 +1,989 @@
+/* ===== BIBLIOTECA: formulários (biblioteca, criatura, item, magia, mapa) ===== */
+
+/* Barra fixa sob a navbar: voltar + título à esquerda, Cancelar/Salvar à direita */
+.lib-form-bar {
+  position: sticky;
+  top: 4rem;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin: -0.75rem 0 1.25rem;
+  padding: 0.75rem 0;
+  background: rgba(16, 13, 27, 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border-faint);
+}
+
+.lib-form-bar-left {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  min-width: 0;
+}
+
+.lib-form-bar-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--text-bright);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lib-form-bar-crumb {
+  display: none;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lib-form-bar-actions {
+  display: flex;
+  gap: 0.6rem;
+  flex-shrink: 0;
+}
+
+/* Prancha do formulário */
+.lib-form {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  margin-bottom: 3rem;
+}
+
+.lib-form-tabs {
+  display: flex;
+  align-items: center;
+  padding: 1rem 1.75rem;
+  border-bottom: 1px solid var(--border-faint);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.lib-form-tabs .tabs {
+  margin: 0;
+}
+
+.lib-form-body {
+  padding: 1.75rem;
+}
+
+.lib-form-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.lib-form-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem 1.25rem;
+}
+
+.lib-form-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem 1.25rem;
+}
+
+.lib-form-span-2 {
+  grid-column: 1 / -1;
+}
+
+/* Subseções (grupos do schema de magia): hairline e título Title */
+.lib-form-subsection {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-faint);
+}
+
+.lib-form-subsection:first-child {
+  padding-top: 0;
+  border-top: none;
+}
+
+.lib-form-subsection-title,
+.lib-adapt-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: -0.015em;
+  color: var(--text-bright);
+}
+
+.lib-label-sub {
+  margin-left: 0.35rem;
+  font-weight: 400;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.lib-required {
+  margin-left: 0.2rem;
+  color: var(--danger);
+}
+
+/* Campo de nome em destaque (Bricolage, como a lateral da ficha) */
+.form-input.lib-name-input {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.25rem;
+  letter-spacing: -0.01em;
+  padding: 0.7rem 1rem;
+}
+
+/* Zonas de upload: tracejado hairline, véu ao passar o mouse */
+.lib-drop {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--bg-input);
+  border: 1px dashed var(--border-default);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: border-color var(--t-fast), background var(--t-fast);
+}
+
+.lib-drop:hover,
+.lib-drop:focus-visible {
+  border-color: var(--border-strong);
+  background: var(--bg-elevated);
+}
+
+.lib-drop:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.lib-drop--filled {
+  border-style: solid;
+  border-color: var(--border-subtle);
+}
+
+.lib-drop img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.lib-drop--contain img {
+  object-fit: contain;
+  padding: 0.5rem;
+}
+
+.lib-drop-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  padding: 1rem;
+  text-align: center;
+  pointer-events: none;
+}
+
+.lib-drop-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-bottom: 0.4rem;
+  border-radius: 50%;
+  background: var(--primary-soft);
+  color: var(--primary-bright);
+}
+
+.lib-drop-icon svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.lib-drop-label {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--text-primary);
+}
+
+.lib-drop-sub {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.lib-drop-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  background: rgba(11, 9, 20, 0.6);
+  color: var(--text-bright);
+  font-size: 0.86rem;
+  font-weight: 600;
+  opacity: 0;
+  transition: opacity var(--t-fast);
+}
+
+.lib-drop-overlay svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.lib-drop:hover .lib-drop-overlay,
+.lib-drop:focus-visible .lib-drop-overlay {
+  opacity: 1;
+}
+
+.lib-drop-remove {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: 50%;
+  background: rgba(11, 9, 20, 0.75);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: color var(--t-fast), border-color var(--t-fast);
+}
+
+.lib-drop-remove svg {
+  width: 0.8rem;
+  height: 0.8rem;
+}
+
+.lib-drop-remove:hover {
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+.lib-drop-file {
+  position: absolute;
+  bottom: 0.6rem;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-pill);
+  background: rgba(11, 9, 20, 0.72);
+  color: var(--text-secondary);
+  font-size: 0.72rem;
+  white-space: nowrap;
+  pointer-events: none;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Biblioteca: banner 16:5 com ícone circular na borda inferior */
+.lib-banner-wrap {
+  position: relative;
+  margin-bottom: 2.75rem;
+}
+
+.lib-drop--banner {
+  aspect-ratio: 16 / 5;
+  max-height: 18rem;
+  width: 100%;
+}
+
+.lib-drop--icon {
+  position: absolute;
+  left: 1.25rem;
+  bottom: -2rem;
+  z-index: 3;
+  width: 6rem;
+  height: 6rem;
+  border-radius: 50%;
+  border: 4px solid var(--bg-surface);
+  border-style: solid;
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-md);
+}
+
+.lib-drop--icon:not(.lib-drop--filled) {
+  border: 4px solid var(--bg-surface);
+  outline: 1px dashed var(--border-default);
+  outline-offset: -5px;
+}
+
+.lib-drop--icon .lib-drop-empty {
+  gap: 0.1rem;
+  padding: 0;
+}
+
+.lib-drop--icon .lib-drop-icon {
+  width: 2rem;
+  height: 2rem;
+  margin-bottom: 0.1rem;
+}
+
+.lib-drop--icon .lib-drop-icon svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.lib-drop--icon .lib-drop-label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.lib-drop--icon .lib-drop-remove {
+  top: 0.1rem;
+  right: 0.1rem;
+  width: 1.35rem;
+  height: 1.35rem;
+}
+
+/* Criatura: arte à esquerda (sticky), textos à direita */
+.lib-creature-layout {
+  display: grid;
+  grid-template-columns: 17rem 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.lib-creature-side {
+  position: sticky;
+  top: 8.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.lib-creature-main {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.lib-art-wrap {
+  position: relative;
+}
+
+.lib-drop--art {
+  aspect-ratio: 1 / 1;
+  width: 100%;
+}
+
+/* O editor de token mora no canto inferior esquerdo da arte: o texto do vazio sobe para não ficar coberto */
+.lib-drop--art .lib-drop-empty {
+  padding-bottom: 6.5rem;
+}
+
+.lib-token-overlay {
+  position: absolute;
+  bottom: 0.75rem;
+  left: 0.75rem;
+  z-index: 10;
+}
+
+.lib-art-wrap .token-editor {
+  transition: opacity var(--t-slow);
+}
+
+.lib-art-wrap:hover .token-editor:not(:hover) .token-editor-thumb:not(.token-editor-thumb--open) {
+  opacity: 0.35;
+}
+
+.lib-art-wrap .token-editor-thumb--open,
+.lib-art-wrap:hover .token-editor:hover .token-editor-thumb {
+  opacity: 1 !important;
+}
+
+/* Seletor de tamanho no tabuleiro */
+.lib-size-selector {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.lib-size-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 3.4rem;
+  padding: 0.55rem 0.6rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--bg-input);
+  cursor: pointer;
+  transition: border-color var(--t-fast), background var(--t-fast);
+}
+
+.lib-size-btn:hover {
+  border-color: var(--border-strong);
+}
+
+.lib-size-btn[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent-faint);
+}
+
+.lib-size-grid {
+  display: grid;
+  gap: 2px;
+}
+
+.lib-size-btn:nth-child(1) .lib-size-grid {
+  grid-template-columns: repeat(1, 12px);
+}
+
+.lib-size-btn:nth-child(2) .lib-size-grid {
+  grid-template-columns: repeat(2, 8px);
+}
+
+.lib-size-btn:nth-child(3) .lib-size-grid {
+  grid-template-columns: repeat(3, 6px);
+}
+
+.lib-size-btn:nth-child(4) .lib-size-grid {
+  grid-template-columns: repeat(4, 5px);
+}
+
+.lib-size-cell {
+  aspect-ratio: 1;
+  border-radius: 1px;
+  background: var(--border-strong);
+  transition: background var(--t-fast);
+}
+
+.lib-size-btn[aria-pressed='true'] .lib-size-cell {
+  background: var(--accent);
+}
+
+.lib-size-label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.lib-size-btn[aria-pressed='true'] .lib-size-label {
+  color: var(--accent-bright);
+}
+
+/* Item / magia: imagem à esquerda, campos à direita */
+.lib-item-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.lib-item-top {
+  display: grid;
+  grid-template-columns: 10rem 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.lib-item-thumb-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.lib-drop--square {
+  aspect-ratio: 1 / 1;
+  width: 100%;
+}
+
+.lib-item-hint {
+  font-size: 0.72rem;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.lib-item-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+
+/* Interruptor (item inicial): faixa com hairline, nunca card dentro da prancha */
+.lib-switch-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem 0 0;
+  border-top: 1px solid var(--border-faint);
+}
+
+.lib-switch {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: 2.6rem;
+  height: 1.5rem;
+  cursor: pointer;
+}
+
+.lib-switch input {
+  position: absolute;
+  width: 0;
+  height: 0;
+  opacity: 0;
+}
+
+.lib-switch-track {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-pill);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-default);
+  transition: background var(--t-fast), border-color var(--t-fast);
+}
+
+.lib-switch-thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background: var(--text-secondary);
+  transition: transform var(--t-base), background var(--t-fast);
+}
+
+.lib-switch input:checked + .lib-switch-track {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.lib-switch input:checked + .lib-switch-track .lib-switch-thumb {
+  background: var(--accent-ink);
+  transform: translateX(1.1rem);
+}
+
+.lib-switch input:focus-visible + .lib-switch-track {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.lib-switch-texts {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.lib-switch-title {
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--text-primary);
+}
+
+.lib-switch-hint {
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+/* Adaptações por sistema: faixas com hairline, nunca card dentro da prancha */
+.lib-adapt {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-faint);
+}
+
+.lib-adapt:first-child {
+  padding-top: 0;
+  border-top: none;
+}
+
+.lib-adapt-head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.lib-adapt-head .form-input {
+  flex: 1;
+}
+
+.lib-adapt-system {
+  display: inline-flex;
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--radius-pill);
+  background: var(--primary-soft);
+  color: var(--primary-bright);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.lib-adapt-hint {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.lib-adapt-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  border: 1px dashed var(--border-default);
+  border-radius: var(--radius-lg);
+}
+
+.lib-adapt-empty p {
+  max-width: 44ch;
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.lib-adapt-add {
+  align-self: flex-start;
+}
+
+/* Sub-abas compactas (Stats, Ações…) */
+.lib-subtabs {
+  align-self: flex-start;
+  margin-bottom: 0;
+  padding: 0.25rem;
+}
+
+.lib-subtabs .tab {
+  padding: 0.4rem 0.85rem;
+  font-size: 0.82rem;
+}
+
+/* Linhas numeradas (ações, habilidades, loot): hairline + rótulo + remover */
+.lib-rowlist {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.lib-rowlist-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-faint);
+}
+
+.lib-rowlist-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.lib-rowlist-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.lib-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  padding: 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: 50%;
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color var(--t-fast), border-color var(--t-fast);
+}
+
+.lib-icon-btn svg {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.lib-icon-btn:hover {
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+/* Tags em campo */
+.lib-tag-input-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.9rem;
+  padding: 0.45rem 0.75rem;
+  background: var(--bg-input);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  cursor: text;
+  transition: border-color var(--t-fast), box-shadow var(--t-fast);
+}
+
+.lib-tag-input-wrap:hover {
+  border-color: var(--border-strong);
+}
+
+.lib-tag-input-wrap:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.lib-tag-inner-input {
+  flex: 1;
+  min-width: 7rem;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  color: var(--text-primary);
+}
+
+.lib-tag-inner-input::placeholder {
+  color: var(--text-muted);
+}
+
+/* Editor chave/valor (sistemas sem schema) */
+.lib-kv-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.lib-kv-editor-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.lib-kv-editor .form-input {
+  padding: 0.55rem 0.75rem;
+  font-size: 0.88rem;
+}
+
+.lib-kv-editor .btn {
+  align-self: flex-start;
+}
+
+/* Caixas de seleção (defesas, multi-select) */
+.lib-checkbox-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.lib-checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.75rem 0.35rem 0.6rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  background: var(--bg-input);
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: border-color var(--t-fast), color var(--t-fast), background var(--t-fast);
+}
+
+.lib-checkbox-label:hover {
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+.lib-checkbox-label:has(.lib-checkbox:checked) {
+  border-color: var(--accent);
+  background: var(--accent-faint);
+  color: var(--accent-bright);
+}
+
+.lib-checkbox {
+  width: 0.9rem;
+  height: 0.9rem;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.lib-checkbox:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Mapa: zona de upload larga com pré-visualização da grade */
+.lib-drop--map {
+  width: 100%;
+  min-height: 16rem;
+  margin-bottom: 1.5rem;
+}
+
+.lib-drop--map.lib-drop--filled {
+  min-height: 0;
+}
+
+.lib-drop--map img {
+  max-height: 32rem;
+  object-fit: contain;
+}
+
+.lib-drop-change {
+  position: absolute;
+  top: 0.5rem;
+  right: 2.6rem;
+  z-index: 2;
+}
+
+/* Barra de grade dentro do modal de zoom do mapa */
+.lib-map-grid-type-btn,
+.lib-map-grid-preset-btn {
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color var(--t-fast), color var(--t-fast), background var(--t-fast);
+}
+
+.lib-map-grid-type-btn:hover,
+.lib-map-grid-preset-btn:hover {
+  border-color: var(--border-strong);
+  color: var(--text-bright);
+}
+
+.lib-map-grid-type-btn--active,
+.lib-map-grid-preset-btn--active {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+.lib-map-grid-size-slider {
+  accent-color: var(--accent);
+}
+
+.lib-map-grid-size-value {
+  min-width: 3rem;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.lib-map-grid-presets {
+  display: flex;
+  gap: 0.35rem;
+}
+
+/* Responsivo */
+@media (max-width: 900px) {
+  .lib-creature-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .lib-creature-side {
+    position: static;
+  }
+
+  .lib-drop--art {
+    max-width: 17rem;
+  }
+
+  .lib-form-grid-3 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .lib-form-bar {
+    top: 3.5rem;
+  }
+
+  .lib-form-bar-left {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .lib-form-bar-title {
+    width: 100%;
+    white-space: normal;
+  }
+
+  .lib-form-bar-actions {
+    width: 100%;
+  }
+
+  .lib-form-bar-actions .btn {
+    flex: 1;
+  }
+
+  .lib-form-body {
+    padding: 1.25rem;
+  }
+
+  .lib-form-tabs {
+    padding: 0.75rem 1.25rem;
+  }
+
+  .lib-form-grid-2,
+  .lib-form-grid-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .lib-item-top {
+    grid-template-columns: 1fr;
+  }
+
+  .lib-drop--square {
+    max-width: 10rem;
+  }
+
+  .lib-drop--icon {
+    width: 5rem;
+    height: 5rem;
+    bottom: -1.5rem;
+  }
+
+  .lib-banner-wrap {
+    margin-bottom: 2.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lib-switch-thumb,
+  .lib-art-wrap .token-editor {
+    transition: none;
+  }
+}

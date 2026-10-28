@@ -6,6 +6,7 @@ import { campaignsApi, contentApi } from '../../api/endpoints'
 import type { Campaign, LibraryContent, LibraryMap } from '../../api/types'
 import { useToast } from '../../toast'
 import { ConfirmModal } from '../ConfirmModal'
+import { IconClose, IconEye, IconMap } from '../Icons'
 import { CONTENT_GROUPS } from '../ImportLibraryModal'
 import { Modal } from '../Modal'
 import { CreatureSheet } from './CreatureSheet'
@@ -18,9 +19,11 @@ type Group = (typeof CONTENT_GROUPS)[number]
 export const SINGULAR: Record<Group['key'], string> = {
   creatures: 'Criatura',
   items: 'Item',
-  spells: 'Feitiço',
+  spells: 'Magia',
   maps: 'Mapa',
 }
+
+const ARTICLE: Record<Group['key'], string> = { creatures: 'a', items: 'o', spells: 'a', maps: 'o' }
 
 /** Campanhas em que o usuário é Mestre (mesma query/cache do ImportLibraryModal). */
 export function useGmCampaigns() {
@@ -54,12 +57,14 @@ export function ContentGrid({
   const [open, setOpen] = useState<LibraryContent | null>(null)
   const [importing, setImporting] = useState<LibraryContent | null>(null)
   const [deleting, setDeleting] = useState<LibraryContent | null>(null)
+  const noun = SINGULAR[group.key]
+  const a = ARTICLE[group.key]
 
   const remove = useMutation({
     mutationFn: (c: LibraryContent) => contentApi.remove(c.contentType, libraryId, c.id),
     onSuccess: () => {
       setDeleting(null)
-      toast.success('Deletado!', `${SINGULAR[group.key]} removido da biblioteca.`)
+      toast.success(`Deletad${a}!`, `${noun} removid${a} da biblioteca.`)
       return queryClient.invalidateQueries({ queryKey: ['library', libraryId] })
     },
     onError: (err) => toast.error('Erro', errorMessage(err)),
@@ -67,14 +72,18 @@ export function ContentGrid({
 
   if (!items.length) {
     return (
-      <div className="chars-empty" style={{ padding: '2rem 0' }}>
-        <div className="chars-empty-rune">{group.icon}</div>
-        <p className="chars-empty-title">Nenhum(a) {SINGULAR[group.key]} nesta biblioteca</p>
-        {isOwner && (
-          <p className="chars-empty-desc">
-            <Link to={`/library/${libraryId}/${group.key}/new`}>Adicionar {SINGULAR[group.key]}</Link>
-          </p>
-        )}
+      <div className="lib-empty">
+        <div className="lib-empty-icon">{group.icon}</div>
+        <p className="lib-empty-title">Nenhum{a === 'a' ? 'a' : ''} {noun.toLowerCase()} nesta biblioteca</p>
+        <p className="lib-empty-desc">
+          {isOwner ? (
+            <>
+              <Link to={`/library/${libraryId}/${group.key}/new`}>Adicionar {noun.toLowerCase()}</Link> para começar o acervo.
+            </>
+          ) : (
+            `O criador ainda não publicou ${group.label.toLowerCase()} aqui.`
+          )}
+        </p>
       </div>
     )
   }
@@ -83,7 +92,7 @@ export function ContentGrid({
   const actions = (item: LibraryContent) => (
     <>
       {gmCampaigns.length > 0 && item.visibility === 'public' && (
-        <button className="btn btn-secondary btn-sm" onClick={() => setImporting(item)}>
+        <button type="button" className="btn btn-secondary btn-sm" onClick={() => setImporting(item)}>
           Importar
         </button>
       )}
@@ -92,11 +101,7 @@ export function ContentGrid({
           <Link to={`/library/${libraryId}/${group.key}/${item.id}/edit`} className="btn btn-ghost btn-sm">
             Editar
           </Link>
-          <button
-            className="btn btn-ghost btn-sm"
-            onClick={() => setDeleting(item)}
-            style={{ color: 'var(--crimson-bright)' }}
-          >
+          <button type="button" className="btn btn-danger btn-sm" onClick={() => setDeleting(item)}>
             Deletar
           </button>
         </>
@@ -109,22 +114,27 @@ export function ContentGrid({
       {group.key === 'maps' ? (
         <div className="lib-maps-grid">
           {(items as LibraryMap[]).map((map) => (
-            <div key={map.id} className="lib-map-card" onClick={() => map.imageUrl && setOpen(map)}>
+            <article
+              key={map.id}
+              className="lib-map-card"
+              role="button"
+              tabIndex={0}
+              onClick={() => map.imageUrl && setOpen(map)}
+              onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && e.target === e.currentTarget && map.imageUrl && setOpen(map)}
+            >
               <div className="lib-map-card-thumb">
-                {map.imageUrl ? (
-                  <img src={map.imageUrl} alt={map.name} className="lib-map-card-img" />
-                ) : (
-                  <span className="lib-map-card-placeholder">◈</span>
+                {map.imageUrl ? <img src={map.imageUrl} alt={map.name} /> : <IconMap />}
+                {map.imageUrl && (
+                  <div className="lib-map-card-overlay">
+                    <IconEye /> Ver mapa
+                  </div>
                 )}
-                <div className="lib-map-card-overlay">
-                  <span className="lib-map-card-overlay-text">Ver mapa</span>
-                </div>
               </div>
-              <div className="lib-map-card-footer">
+              <div className="lib-map-card-body">
                 <span className="lib-map-card-name">{map.name}</span>
                 {map.tags.length > 0 && (
                   <div className="lib-card-tags">
-                    {map.tags.slice(0, 2).map((t) => (
+                    {map.tags.slice(0, 3).map((t) => (
                       <span key={t} className="lib-tag">
                         {t}
                       </span>
@@ -136,43 +146,34 @@ export function ContentGrid({
                   {actions(map)}
                 </div>
               </div>
-            </div>
+            </article>
           ))}
         </div>
       ) : (
-        <div className="lib-content-list">
+        <div className="lib-rows">
           {items.map((item) => (
             <div
               key={item.id}
-              className="lib-content-row lib-content-row--clickable"
+              className="lib-row"
               role="button"
               tabIndex={0}
               onClick={() => setOpen(item)}
               onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && e.target === e.currentTarget && setOpen(item)}
             >
-              <div className="lib-content-row-thumb">
-                {item.contentType === 'creature' ? (
-                  <div
-                    className="lib-creature-thumb-token"
-                    style={{ borderColor: item.token.borderColor ?? 'var(--gold-dim)' }}
-                  >
-                    {item.token.thumbnailUrl ? (
-                      <img src={item.token.thumbnailUrl} alt={item.name} />
-                    ) : (
-                      <span className="lib-content-row-icon">☠</span>
-                    )}
-                  </div>
-                ) : item.thumbnailUrl ? (
-                  <img src={item.thumbnailUrl} alt={item.name} className="lib-content-row-img" />
-                ) : (
-                  <span className="lib-content-row-icon">{group.icon}</span>
-                )}
-              </div>
-              <div className="lib-content-row-info">
-                <span className="lib-content-row-name">{item.name}</span>
+              {item.contentType === 'creature' ? (
+                <div className="lib-row-portrait" style={item.token.borderColor ? { borderColor: item.token.borderColor } : undefined}>
+                  {item.token.thumbnailUrl ? <img src={item.token.thumbnailUrl} alt="" /> : group.icon}
+                </div>
+              ) : (
+                <div className={`lib-row-portrait${item.thumbnailUrl ? ' lib-row-portrait--square' : ''}`}>
+                  {item.thumbnailUrl ? <img src={item.thumbnailUrl} alt="" /> : group.icon}
+                </div>
+              )}
+              <div className="lib-row-info">
+                <span className="lib-row-name">{item.name}</span>
                 {item.tags.length > 0 && (
-                  <div className="lib-card-tags" style={{ marginTop: '0.25rem' }}>
-                    {item.tags.slice(0, 3).map((t) => (
+                  <div className="lib-card-tags">
+                    {item.tags.slice(0, 4).map((t) => (
                       <span key={t} className="lib-tag">
                         {t}
                       </span>
@@ -180,7 +181,7 @@ export function ContentGrid({
                   </div>
                 )}
               </div>
-              <div className="lib-content-row-actions" onClick={(e) => e.stopPropagation()}>
+              <div className="lib-row-actions" onClick={(e) => e.stopPropagation()}>
                 {actions(item)}
               </div>
             </div>
@@ -197,8 +198,8 @@ export function ContentGrid({
 
       {deleting && (
         <ConfirmModal
-          title={`Deletar ${SINGULAR[group.key]}`}
-          message={`Tem certeza de que deseja deletar "${deleting.name}"? Esta ação não pode ser desfeita.`}
+          title={`Deletar ${noun.toLowerCase()}?`}
+          message={`"${deleting.name}" será removid${a} da biblioteca. Esta ação não pode ser desfeita.`}
           confirmLabel="Deletar"
           danger
           busy={remove.isPending}
@@ -256,72 +257,77 @@ function ImportContentModal({
   })
 
   return (
-    <Modal onClose={onClose} className="lib-modal-backdrop">
+    <Modal onClose={onClose} className="lib-modal-backdrop" labelledBy="import-content-title">
       <div className="lib-modal lib-modal--lg">
         <div className="lib-modal-header">
-          <span className="lib-modal-title">Importar para Campanha</span>
-          <button className="lib-modal-close" onClick={onClose} aria-label="Fechar">
-            ✕
+          <span className="lib-modal-title" id="import-content-title">
+            Importar para campanha
+          </span>
+          <button type="button" className="lib-modal-close" onClick={onClose} aria-label="Fechar">
+            <IconClose />
           </button>
         </div>
         <div className="lib-modal-body">
-          <p className="lib-modal-item-name">"{item.name}"</p>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-            <div className="form-group">
-              <label className="form-label" htmlFor="import-campaign">
-                Campanha de destino
-              </label>
-              <select
-                id="import-campaign"
-                className="form-input form-select"
-                value={campaignId}
-                onChange={(e) => setCampaignId(e.target.value)}
-              >
-                {campaigns.map((c) => (
-                  <option key={c.id} value={c.id}>
-                    {c.name}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div className="form-group">
-              <label className="form-label" htmlFor="import-name">
-                Nome personalizado (opcional)
-              </label>
-              <input
-                id="import-name"
-                className="form-input"
-                value={customName}
-                onChange={(e) => setCustomName(e.target.value)}
-                placeholder={item.name}
-              />
-            </div>
-            <div className="form-group">
-              <label className="form-label" htmlFor="import-overrides">
-                Overrides (JSON opcional)
-              </label>
-              <textarea
-                id="import-overrides"
-                className={`form-input lib-json-editor ${jsonError ? 'input-error' : ''}`}
-                value={overridesText}
-                onChange={(e) => setOverridesText(e.target.value)}
-                placeholder={'{\n  "hp": 50\n}'}
-                rows={4}
-              />
-              {jsonError && <span className="form-error">{jsonError}</span>}
-            </div>
+          <p className="lib-modal-item-name">{item.name}</p>
+          <div className="form-group">
+            <label className="form-label" htmlFor="import-campaign">
+              Campanha de destino
+            </label>
+            <select
+              id="import-campaign"
+              className="form-input form-select"
+              value={campaignId}
+              onChange={(e) => setCampaignId(e.target.value)}
+            >
+              {campaigns.map((c) => (
+                <option key={c.id} value={c.id}>
+                  {c.name}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div className="form-group">
+            <label className="form-label" htmlFor="import-name">
+              Nome na campanha <span className="form-label-optional">opcional</span>
+            </label>
+            <input
+              id="import-name"
+              className="form-input"
+              value={customName}
+              onChange={(e) => setCustomName(e.target.value)}
+              placeholder={item.name}
+            />
+          </div>
+          <div className="form-group">
+            <label className="form-label" htmlFor="import-overrides">
+              Ajustes em JSON <span className="form-label-optional">opcional</span>
+            </label>
+            <textarea
+              id="import-overrides"
+              className={`form-input lib-json-editor ${jsonError ? 'input-error' : ''}`}
+              value={overridesText}
+              onChange={(e) => setOverridesText(e.target.value)}
+              placeholder={'{\n  "hp": 50\n}'}
+              rows={4}
+            />
+            {jsonError ? (
+              <span className="form-error">{jsonError}</span>
+            ) : (
+              <span className="form-hint">Sobrescreve campos de stats só nesta campanha.</span>
+            )}
           </div>
         </div>
         <div className="lib-modal-footer">
-          <button className="btn btn-ghost" onClick={onClose}>
+          <button type="button" className="btn btn-ghost" onClick={onClose}>
             Cancelar
           </button>
           <button
+            type="button"
             className="btn btn-primary"
             onClick={() => importItem.mutate()}
             disabled={importItem.isPending || !campaignId || !!jsonError}
           >
-            {importItem.isPending ? 'Importando...' : 'Confirmar Importação'}
+            {importItem.isPending ? 'Importando...' : 'Importar'}
           </button>
         </div>
       </div>

@@ -1,11 +1,12 @@
 import type { ChatMessage } from '@scrollforge/shared'
 import { useEffect, useRef, useState } from 'react'
+import { IconD20 } from '../Icons'
 
 const DICE = [4, 6, 8, 10, 12, 20, 100] as const
 
 /**
- * RF-T07: barra de dados. C16: o sorteio é do servidor — o overlay central mostra o resultado
- * quando a minha rolagem volta no `chat:receive` (só quem rolou vê o overlay).
+ * RF-T07: bandeja de dados. C16: o sorteio é do servidor; o resultado explode no centro
+ * quando a minha rolagem volta no `chat:receive` (só quem rolou vê).
  */
 export function DiceBar({
   connected,
@@ -43,34 +44,35 @@ export function DiceBar({
 
   return (
     <>
-      <div className="board-dice-bar">
-        <div className="board-dice-bar-label">
-          <span className="board-dice-bar-label-icon">⚄</span>
-          Rolar Dado
-        </div>
-        <div className="board-dice-bar-buttons">
+      <div className="board-tray board-glass" role="group" aria-label="Rolar dados">
+        <span className="board-tray-label">
+          <IconD20 />
+          <span>Rolar</span>
+        </span>
+        <div className="board-tray-dice">
           {DICE.map((sides) => (
             <button
               key={sides}
-              className={`board-dice-btn${rolling === sides ? ' board-dice-btn--rolling' : ''}${!connected ? ' board-dice-btn--disabled' : ''}`}
+              type="button"
+              className={`board-die${rolling === sides ? ' board-die--rolling' : ''}`}
               onClick={() => {
                 onRoll(`1d${sides}`)
                 setRolling(sides)
               }}
-              title={`Rolar 1d${sides}`}
+              title={connected ? `Rolar 1d${sides}` : 'Sem conexão com a mesa'}
               disabled={!connected}
             >
-              <span className="board-dice-btn-face">{sides}</span>
-              <span className="board-dice-btn-label">d{sides}</span>
+              <small>d</small>
+              {sides}
             </button>
           ))}
         </div>
       </div>
 
       {overlay && (
-        <div className="board-roll-overlay" key={overlay.id}>
-          <div className="board-roll-overlay-die">{overlay.notation}</div>
-          <div className="board-roll-overlay-result">{overlay.total}</div>
+        <div className="board-roll" key={overlay.id} role="status">
+          <span className="board-roll-notation board-glass">{overlay.notation}</span>
+          <span className="board-roll-total">{overlay.total}</span>
         </div>
       )}
     </>

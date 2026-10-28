@@ -1,6 +1,6 @@
 import type { BoardState, GridType, SceneTokenInput, Token } from '@scrollforge/shared'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import type { z } from 'zod'
 import { errorMessage } from '../../api/client'
 import { scenesApi } from '../../api/endpoints'
@@ -8,7 +8,10 @@ import type { CampaignCharacter, CampaignImport, LibraryCreature, LibraryMap, Sc
 import type { BoardActions } from '../../hooks/useBoardSocket'
 import { useToast } from '../../toast'
 import { ConfirmModal } from '../ConfirmModal'
+import { IconBook, IconClose, IconEdit, IconGrid, IconMap, IconPlus, IconTrash } from '../Icons'
+import { DrawerHead } from './DrawerHead'
 
+export type WorkbenchSection = 'scenes' | 'maps' | 'creatures' | 'characters'
 type MapConfig = { gridType: GridType; cellSizePx: number }
 
 /** Token do board → token de cena; `importId`/`combatState` só existem na cena e são preservados. */
@@ -52,8 +55,13 @@ function sceneToBoard(scene: Scene, current: BoardState, owners: Map<string, str
   }
 }
 
-/** "Bancada" do Mestre (RF-T04/T05/T06): cenas, mapas, grimório e fichas dos jogadores. */
+const GRID_LABEL: Record<GridType, string> = { square: 'Quadrada', hex: 'Hexagonal', none: 'Sem grade' }
+
+/** "Bancada" do Mestre (RF-T04/T05/T06), uma seção por gaveta: cenas, mapas, grimório e fichas. */
 export function Workbench({
+  section,
+  title,
+  icon,
   campaignId,
   sessionId,
   board,
@@ -62,7 +70,11 @@ export function Workbench({
   scenes,
   imports,
   characters,
+  onClose,
 }: {
+  section: WorkbenchSection
+  title: string
+  icon: ReactNode
   campaignId: string
   sessionId: string
   board: BoardState
@@ -71,13 +83,14 @@ export function Workbench({
   scenes: Scene[]
   imports: CampaignImport[]
   characters: CampaignCharacter[]
+  onClose: () => void
 }) {
   const toast = useToast()
   const queryClient = useQueryClient()
   const [newName, setNewName] = useState('')
   const [editing, setEditing] = useState<{ id: string; name: string } | null>(null)
   const [deleting, setDeleting] = useState<Scene | null>(null)
-  const [popoverId, setPopoverId] = useState<string | null>(null)
+  const [configId, setConfigId] = useState<string | null>(null)
   const [configs, setConfigs] = useState<Record<string, MapConfig>>({})
 
   const active = scenes.find((s) => s.isActive) ?? null
@@ -147,7 +160,7 @@ export function Workbench({
     const cfg = configOf(importId, map)
     const cellSizePx = Math.min(200, Math.max(20, Math.round(cfg.cellSizePx) || 70))
     void actions.patch({ mapImageKey: map.imageKey, grid: { ...board.grid, type: cfg.gridType, cellSizePx } })
-    setPopoverId(null)
+    setConfigId(null)
     if (!active) return
     scenesApi
       .update(campaignId, sessionId, active.id, { mapImageKey: map.imageKey, gridType: cfg.gridType, gridCellSizePx: cellSizePx })
@@ -180,230 +193,292 @@ export function Workbench({
       ownerId: cc.ownerId,
     })
 
+  const count = { scenes: scenes.length, maps: maps.length, creatures: creatures.length, characters: characters.length }[section]
+  const currentMap = maps.find(({ map }) => map.imageKey === board.mapImageKey)
+
   return (
     <>
-      <div className="board-config-group">
-        <label className="board-config-label">Cenas</label>
-        <div className="board-scenes-list">
-          {scenes.length === 0 && <p className="board-panel-empty">Nenhuma cena criada ainda.</p>}
-          {scenes.map((scene) => (
-            <div key={scene.id} className={`board-scene-row${scene.isActive ? ' board-scene-row--active' : ''}`}>
-              {editing?.id === scene.id ? (
-                <input
-                  className="board-scene-name-input"
-                  value={editing.name}
-                  autoFocus
-                  onChange={(e) => setEditing({ id: scene.id, name: e.target.value })}
-                  onBlur={() => commitRename(scene)}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter') commitRename(scene)
-                    if (e.key === 'Escape') setEditing(null)
-                  }}
-                />
-              ) : (
-                <button
-                  className="board-scene-name"
-                  title={scene.isActive ? 'Cena ativa' : 'Clique para ativar'}
-                  onClick={() => !scene.isActive && !activate.isPending && activate.mutate(scene)}
-                >
-                  {scene.isActive && <span className="board-scene-active-dot" />}
-                  {scene.name}
-                </button>
-              )}
-              <div className="board-scene-actions">
-                <button
-                  className="board-scene-action-btn"
-                  title="Renomear"
-                  onClick={() => setEditing({ id: scene.id, name: scene.name })}
-                >
-                  &#10002;
-                </button>
-                {/* RN-07: a cena ativa não pode ser excluída */}
-                {!scene.isActive && (
-                  <button
-                    className="board-scene-action-btn board-scene-action-btn--danger"
-                    title="Deletar cena"
-                    onClick={() => setDeleting(scene)}
-                  >
-                    &#10005;
-                  </button>
-                )}
-              </div>
-            </div>
-          ))}
-        </div>
-        <div className="board-scene-create">
-          <input
-            className="board-scene-name-input"
-            placeholder="Nome da nova cena..."
-            value={newName}
-            onChange={(e) => setNewName(e.target.value)}
-            onKeyDown={(e) => e.key === 'Enter' && newName.trim() && create.mutate()}
-          />
-          <button
-            className="btn btn-primary btn-sm"
-            onClick={() => create.mutate()}
-            disabled={create.isPending || !newName.trim()}
-          >
-            +
-          </button>
-        </div>
-      </div>
+      <DrawerHead icon={icon} title={title} count={count} onClose={onClose} />
 
-      <div className="board-config-group">
-        <div className="board-config-group-header">
-          <label className="board-config-label" style={{ marginBottom: 0 }}>
-            Mapas
-          </label>
-        </div>
-        {maps.length === 0 ? (
-          <p className="board-panel-empty">Nenhum mapa na biblioteca.</p>
-        ) : (
-          <div className="board-map-library-list">
-            {maps.map(({ imp, map }) => {
-              const cfg = configOf(imp.id, map)
-              const setCfg = (patch: Partial<MapConfig>) => setConfigs((prev) => ({ ...prev, [imp.id]: { ...cfg, ...patch } }))
-              return (
-                <div key={imp.id} className="board-map-library-item-wrap">
-                  <button
-                    className={`board-map-library-item${board.mapImageKey === map.imageKey ? ' board-map-library-item--active' : ''}`}
-                    onClick={() => selectMap(imp.id, map)}
-                    title={imp.name}
-                  >
-                    {imp.thumbnailUrl ? (
-                      <img src={imp.thumbnailUrl} alt={imp.name} className="board-map-library-thumb" />
-                    ) : (
-                      <span className="board-map-library-placeholder">&#9672;</span>
-                    )}
-                    <span className="board-map-library-name">{imp.name}</span>
-                  </button>
-                  <button
-                    className="board-map-config-btn"
-                    title="Configurar mapa"
-                    onClick={() => setPopoverId((prev) => (prev === imp.id ? null : imp.id))}
-                  >
-                    &#9881;
-                  </button>
-                  {popoverId === imp.id && (
-                    <div className="board-map-popover">
-                      <div className="board-map-popover-row">
-                        <span>Grade</span>
-                        <select value={cfg.gridType} onChange={(e) => setCfg({ gridType: e.target.value as GridType })}>
-                          <option value="square">Quadrada</option>
-                          <option value="hex">Hexagonal</option>
-                          <option value="none">Sem grade</option>
-                        </select>
-                      </div>
-                      <div className="board-map-popover-row">
-                        <span>Célula (px)</span>
-                        <input
-                          type="number"
-                          min={20}
-                          max={200}
-                          value={cfg.cellSizePx}
-                          onChange={(e) => setCfg({ cellSizePx: Number(e.target.value) })}
-                        />
-                      </div>
+      {section === 'scenes' && (
+        <>
+          <div className="board-drawer-body">
+            {scenes.length === 0 ? (
+              <p className="board-drawer-empty">
+                <strong>Nenhuma cena ainda</strong>
+                Cada cena guarda seu mapa, grade e tokens. Crie a primeira abaixo.
+              </p>
+            ) : (
+              scenes.map((scene) => (
+                <div key={scene.id} className={`board-row${scene.isActive ? ' board-row--active' : ''}`}>
+                  {editing?.id === scene.id ? (
+                    <input
+                      className="board-field"
+                      value={editing.name}
+                      autoFocus
+                      aria-label="Nome da cena"
+                      onChange={(e) => setEditing({ id: scene.id, name: e.target.value })}
+                      onBlur={() => commitRename(scene)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter') commitRename(scene)
+                        if (e.key === 'Escape') setEditing(null)
+                      }}
+                    />
+                  ) : (
+                    <button
+                      type="button"
+                      className="board-scene-btn"
+                      title={scene.isActive ? 'Cena ativa' : 'Ativar esta cena'}
+                      disabled={activate.isPending}
+                      onClick={() => !scene.isActive && activate.mutate(scene)}
+                    >
+                      <span className="board-scene-dot" />
+                      <span className="board-row-main">
+                        <span className="board-row-title">{scene.name}</span>
+                        <span className="board-row-sub">
+                          {scene.isActive ? 'Na mesa agora' : `${scene.tokens.length} token${scene.tokens.length === 1 ? '' : 's'}`}
+                        </span>
+                      </span>
+                    </button>
+                  )}
+                  <div className="board-row-actions">
+                    <button
+                      type="button"
+                      className="board-icon-btn"
+                      title="Renomear cena"
+                      aria-label="Renomear cena"
+                      onClick={() => setEditing({ id: scene.id, name: scene.name })}
+                    >
+                      <IconEdit />
+                    </button>
+                    {/* RN-07: a cena ativa não pode ser excluída */}
+                    {!scene.isActive && (
                       <button
-                        className="btn btn-primary btn-sm"
-                        style={{ width: '100%', marginTop: '0.4rem' }}
-                        onClick={() => selectMap(imp.id, map)}
+                        type="button"
+                        className="board-icon-btn board-icon-btn--danger"
+                        title="Deletar cena"
+                        aria-label="Deletar cena"
+                        onClick={() => setDeleting(scene)}
                       >
-                        Aplicar
+                        <IconTrash />
+                      </button>
+                    )}
+                  </div>
+                </div>
+              ))
+            )}
+          </div>
+          <div className="board-drawer-foot">
+            <div className="board-field-row">
+              <input
+                className="board-field"
+                placeholder="Nome da nova cena"
+                aria-label="Nome da nova cena"
+                value={newName}
+                onChange={(e) => setNewName(e.target.value)}
+                onKeyDown={(e) => e.key === 'Enter' && newName.trim() && create.mutate()}
+              />
+              <button
+                type="button"
+                className="board-send"
+                title="Criar cena"
+                aria-label="Criar cena"
+                onClick={() => create.mutate()}
+                disabled={create.isPending || !newName.trim()}
+              >
+                <IconPlus />
+              </button>
+            </div>
+          </div>
+        </>
+      )}
+
+      {section === 'maps' && (
+        <div className="board-drawer-body">
+          {mapUrl && (
+            <>
+              <span className="board-group-label">Na mesa agora</span>
+              <div className="board-map-current">
+                <img src={mapUrl} alt="" />
+                <span className="board-row-main">
+                  <span className="board-row-title">{currentMap?.imp.name ?? 'Mapa da cena'}</span>
+                  <span className="board-row-sub">
+                    {GRID_LABEL[board.grid.type]}
+                    {board.grid.type !== 'none' && ` · ${board.grid.cellSizePx}px`}
+                  </span>
+                </span>
+                <button
+                  type="button"
+                  className="board-icon-btn board-icon-btn--danger"
+                  title="Tirar o mapa da mesa"
+                  aria-label="Tirar o mapa da mesa"
+                  onClick={() => void actions.patch({ mapImageKey: null })}
+                >
+                  <IconClose />
+                </button>
+              </div>
+              <span className="board-group-label">Mapas da campanha</span>
+            </>
+          )}
+          {maps.length === 0 ? (
+            <p className="board-drawer-empty">
+              <strong>Nenhum mapa importado</strong>
+              Importe mapas da Biblioteca para a campanha e eles aparecem aqui.
+            </p>
+          ) : (
+            <div className="board-maps">
+              {maps.map(({ imp, map }) => {
+                const cfg = configOf(imp.id, map)
+                const open = configId === imp.id
+                const isCurrent = board.mapImageKey === map.imageKey
+                const setCfg = (patch: Partial<MapConfig>) =>
+                  setConfigs((prev) => ({ ...prev, [imp.id]: { ...cfg, ...patch } }))
+                return (
+                  <div
+                    key={imp.id}
+                    className={`board-map-card${isCurrent ? ' board-map-card--active' : ''}${open ? ' board-map-card--open' : ''}`}
+                  >
+                    <button type="button" className="board-map-pick" onClick={() => selectMap(imp.id, map)} title={`Colocar ${imp.name} na mesa`}>
+                      <span className="board-map-thumb">
+                        {imp.thumbnailUrl ? <img src={imp.thumbnailUrl} alt="" /> : <IconMap />}
+                      </span>
+                    </button>
+                    <div className="board-map-meta">
+                      <span className="board-map-name" title={imp.name}>
+                        {imp.name}
+                      </span>
+                      <button
+                        type="button"
+                        className="board-icon-btn"
+                        title="Grade do mapa"
+                        aria-label="Grade do mapa"
+                        aria-expanded={open}
+                        onClick={() => setConfigId(open ? null : imp.id)}
+                      >
+                        <IconGrid />
                       </button>
                     </div>
-                  )}
-                </div>
-              )
-            })}
-          </div>
-        )}
-        {mapUrl && (
-          <div className="board-map-preview">
-            <img src={mapUrl} alt="Preview do mapa" />
-            <button
-              className="board-map-remove"
-              onClick={() => void actions.patch({ mapImageKey: null })}
-              title="Remover mapa"
-            >
-              &#10005;
-            </button>
-          </div>
-        )}
-      </div>
-
-      <div className="board-config-group">
-        <label className="board-config-label">Grimório</label>
-        {creatures.length === 0 ? (
-          <p className="board-panel-empty">Nenhuma criatura na biblioteca.</p>
-        ) : (
-          <div className="board-grimoire-list">
-            {creatures.map(({ imp, creature }) => (
-              <button
-                key={imp.id}
-                className="board-grimoire-item"
-                title={`Adicionar ${imp.name} ao tabuleiro`}
-                onClick={() => addCreature(imp, creature)}
-              >
-                {imp.thumbnailUrl ? (
-                  <img src={imp.thumbnailUrl} alt={imp.name} className="board-grimoire-thumb" />
-                ) : (
-                  <span className="board-grimoire-placeholder">&#9760;</span>
-                )}
-                <span className="board-grimoire-name">{imp.name}</span>
-                <span className="board-grimoire-add">+</span>
-              </button>
-            ))}
-          </div>
-        )}
-      </div>
-
-      <div className="board-config-group">
-        <label className="board-config-label">Fichas dos Jogadores</label>
-        {characters.length === 0 ? (
-          <p className="board-panel-empty" style={{ fontSize: '0.78rem' }}>
-            Nenhuma ficha cadastrada na campanha.
-          </p>
-        ) : (
-          <div className="board-char-tokens-list">
-            {characters.map((cc) => {
-              const placed = board.tokens.some((t) => t.id === cc.id)
-              return (
-                <div key={cc.id} className={`board-char-token-row${placed ? ' placed' : ''}`}>
-                  <div className="board-char-token-portrait">
-                    {cc.portraitUrl ? (
-                      <img src={cc.portraitUrl} alt={cc.characterDisplayName} />
-                    ) : (
-                      <span>{cc.characterDisplayName[0]?.toUpperCase() ?? '?'}</span>
+                    {open && (
+                      <div className="board-map-config">
+                        <label>
+                          Grade
+                          <select className="board-field" value={cfg.gridType} onChange={(e) => setCfg({ gridType: e.target.value as GridType })}>
+                            <option value="square">Quadrada</option>
+                            <option value="hex">Hexagonal</option>
+                            <option value="none">Sem grade</option>
+                          </select>
+                        </label>
+                        <label>
+                          Célula (px)
+                          <input
+                            className="board-field"
+                            type="number"
+                            min={20}
+                            max={200}
+                            value={cfg.cellSizePx}
+                            onChange={(e) => setCfg({ cellSizePx: Number(e.target.value) })}
+                          />
+                        </label>
+                        <button type="button" className="btn btn-primary btn-sm" onClick={() => selectMap(imp.id, map)}>
+                          Aplicar
+                        </button>
+                      </div>
                     )}
                   </div>
-                  <div className="board-char-token-info">
-                    <span className="board-char-token-name">{cc.characterDisplayName}</span>
-                    {cc.ownerUsername && <span className="board-char-token-owner">{cc.ownerUsername}</span>}
-                  </div>
+                )
+              })}
+            </div>
+          )}
+        </div>
+      )}
+
+      {section === 'creatures' && (
+        <div className="board-drawer-body">
+          {creatures.length === 0 ? (
+            <p className="board-drawer-empty">
+              <strong>Nenhuma criatura importada</strong>
+              Importe criaturas da Biblioteca para a campanha e coloque-as na mesa daqui.
+            </p>
+          ) : (
+            creatures.map(({ imp, creature }) => {
+              const onTable = board.tokens.filter((t) => t.type === 'creature' && t.name === imp.name).length
+              return (
+                <div key={imp.id} className="board-row">
+                  <span className="board-row-thumb">
+                    {imp.thumbnailUrl ? <img src={imp.thumbnailUrl} alt="" /> : <IconBook />}
+                  </span>
+                  <span className="board-row-main">
+                    <span className="board-row-title">{imp.name}</span>
+                    <span className="board-row-sub">
+                      {creature.size > 1 ? `${creature.size}×${creature.size} células` : '1 célula'}
+                      {onTable > 0 && ` · ${onTable} na mesa`}
+                    </span>
+                  </span>
+                  <button
+                    type="button"
+                    className="board-send"
+                    title={`Colocar ${imp.name} na mesa`}
+                    aria-label={`Colocar ${imp.name} na mesa`}
+                    onClick={() => addCreature(imp, creature)}
+                  >
+                    <IconPlus />
+                  </button>
+                </div>
+              )
+            })
+          )}
+        </div>
+      )}
+
+      {section === 'characters' && (
+        <div className="board-drawer-body">
+          {characters.length === 0 ? (
+            <p className="board-drawer-empty">
+              <strong>Nenhuma ficha na campanha</strong>
+              Quando os jogadores vincularem fichas, elas aparecem aqui para entrar na mesa.
+            </p>
+          ) : (
+            characters.map((cc) => {
+              const placed = board.tokens.some((t) => t.id === cc.id)
+              return (
+                <div key={cc.id} className={`board-row${placed ? ' board-row--active' : ''}`}>
+                  <span className="board-row-thumb board-row-thumb--round">
+                    {cc.portraitUrl ? <img src={cc.portraitUrl} alt="" /> : (cc.characterDisplayName[0]?.toUpperCase() ?? '?')}
+                  </span>
+                  <span className="board-row-main">
+                    <span className="board-row-title">{cc.characterDisplayName}</span>
+                    <span className="board-row-sub">
+                      {cc.ownerUsername}
+                      {placed && `${cc.ownerUsername ? ' · ' : ''}Na mesa`}
+                    </span>
+                  </span>
                   {placed ? (
                     <button
-                      className="btn btn-danger board-char-token-btn"
+                      type="button"
+                      className="board-icon-btn board-icon-btn--danger"
+                      title="Tirar da mesa"
+                      aria-label={`Tirar ${cc.characterDisplayName} da mesa`}
                       onClick={() => void actions.removeToken(cc.id)}
-                      title="Remover do tabuleiro"
                     >
-                      &#10005;
+                      <IconClose />
                     </button>
                   ) : (
                     <button
-                      className="btn btn-primary board-char-token-btn"
+                      type="button"
+                      className="board-send"
+                      title="Colocar na mesa"
+                      aria-label={`Colocar ${cc.characterDisplayName} na mesa`}
                       onClick={() => addCharacter(cc)}
-                      title="Colocar no tabuleiro"
                     >
-                      +
+                      <IconPlus />
                     </button>
                   )}
                 </div>
               )
-            })}
-          </div>
-        )}
-      </div>
+            })
+          )}
+        </div>
+      )}
 
       {deleting && (
         <ConfirmModal

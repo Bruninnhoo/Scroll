@@ -7,7 +7,7 @@ import { errorMessage } from '../api/client'
 import { librariesApi, marketplaceApi } from '../api/endpoints'
 import type { Library as LibraryT, Paginated } from '../api/types'
 import { useUser } from '../auth'
-import { IconAlert, IconLibrary, IconPlus } from '../components/Icons'
+import { IconAlert, IconLibrary, IconPlus, IconSearch } from '../components/Icons'
 import { LibraryCard } from '../components/library/LibraryCard'
 import { useRpgSystems } from '../hooks/useRpgSystems'
 import { useToast } from '../toast'
@@ -16,15 +16,15 @@ const PER_PAGE = 20
 
 const SORT_OPTIONS: { value: z.infer<typeof LibrarySort>; label: string }[] = [
   { value: 'newest', label: 'Mais recentes' },
-  { value: 'likes', label: 'Mais curtidos' },
-  { value: 'reviews', label: 'Mais bem avaliados' },
-  { value: 'imports', label: 'Mais importados' },
+  { value: 'likes', label: 'Mais curtidas' },
+  { value: 'reviews', label: 'Mais bem avaliadas' },
+  { value: 'imports', label: 'Mais importadas' },
 ]
 
 const TABS = [
   { key: 'discover', label: 'Descobrir' },
   { key: 'liked', label: 'Curtidas' },
-  { key: 'mine', label: 'Minhas Bibliotecas' },
+  { key: 'mine', label: 'Minhas bibliotecas' },
 ] as const
 type Tab = (typeof TABS)[number]['key']
 
@@ -111,6 +111,7 @@ export function Library() {
   const data = list.data
   const totalPages = data ? Math.ceil(data.total / PER_PAGE) : 0
   const goDiscover = (patch: Record<string, string>) => update({ ...patch, tab: '' })
+  const filtered = !!(q || tags || systemId)
 
   return (
     <div className="lib-page">
@@ -118,39 +119,62 @@ export function Library() {
         <div className="lib-header">
           <div>
             <h1 className="chars-title">Biblioteca</h1>
-            {!!data?.total && (
-              <p className="lib-header-count">
-                {data.total} {data.total === 1 ? 'biblioteca encontrada' : 'bibliotecas encontradas'}
-              </p>
-            )}
+            <p className="lib-header-count">
+              {data
+                ? data.total === 0
+                  ? 'Nenhuma biblioteca'
+                  : `${data.total} ${data.total === 1 ? 'biblioteca' : 'bibliotecas'}`
+                : 'Acervo público de criaturas, itens, magias e mapas'}
+              {data && tab === 'discover' && !filtered && ' públicas'}
+            </p>
           </div>
           <Link to="/library/new" className="btn btn-primary">
-            <IconPlus /> Nova Biblioteca
+            <IconPlus /> Nova biblioteca
           </Link>
         </div>
 
-        <div className="lib-tabs" role="tablist">
-          {TABS.map((t) => (
-            <button
-              key={t.key}
-              role="tab"
-              aria-selected={tab === t.key}
-              className={`lib-tab-btn ${tab === t.key ? 'active' : ''}`}
-              onClick={() => update({ tab: t.key === 'discover' ? '' : t.key })}
+        <div className="lib-toolbar">
+          <div className="tabs" role="tablist" aria-label="Seção da biblioteca">
+            {TABS.map((t) => (
+              <button
+                key={t.key}
+                role="tab"
+                aria-selected={tab === t.key}
+                className="tab"
+                onClick={() => update({ tab: t.key === 'discover' ? '' : t.key })}
+              >
+                {t.label}
+              </button>
+            ))}
+          </div>
+          <label className="lib-sort">
+            Ordenar por
+            <select
+              className="form-input form-select"
+              value={sort}
+              onChange={(e) => update({ sort: e.target.value === 'newest' ? '' : e.target.value })}
             >
-              {t.label}
-            </button>
-          ))}
+              {SORT_OPTIONS.map((o) => (
+                <option key={o.value} value={o.value}>
+                  {o.label}
+                </option>
+              ))}
+            </select>
+          </label>
         </div>
 
-        <form className="lib-filters" onSubmit={(e) => e.preventDefault()}>
-          <input
-            className="form-input lib-search-input"
-            value={qInput}
-            onChange={(e) => setQInput(e.target.value)}
-            placeholder="Buscar por nome ou descrição..."
-            aria-label="Buscar"
-          />
+        <form className="lib-filters" onSubmit={(e) => e.preventDefault()} role="search">
+          <div className="lib-search">
+            <IconSearch />
+            <input
+              className="form-input"
+              type="search"
+              value={qInput}
+              onChange={(e) => setQInput(e.target.value)}
+              placeholder="Buscar por nome ou descrição"
+              aria-label="Buscar"
+            />
+          </div>
           <select
             className="form-input form-select"
             value={systemId}
@@ -169,25 +193,28 @@ export function Library() {
             className="form-input"
             value={tagsInput}
             onChange={(e) => setTagsInput(e.target.value)}
-            placeholder="Tags (ex: undead, boss)"
+            placeholder="Tags: undead, boss"
             aria-label="Tags"
           />
-          <select
-            className="form-input form-select"
-            value={sort}
-            onChange={(e) => update({ sort: e.target.value === 'newest' ? '' : e.target.value })}
-            aria-label="Ordenação"
-          >
-            {SORT_OPTIONS.map((o) => (
-              <option key={o.value} value={o.value}>
-                {o.label}
-              </option>
-            ))}
-          </select>
         </form>
 
         {list.isLoading ? (
-          <div className="chars-loading">Invocando bibliotecas...</div>
+          <div className="lib-grid" aria-busy="true" aria-label="Carregando bibliotecas">
+            {Array.from({ length: 6 }, (_, i) => (
+              <div key={i} className="lib-card-skeleton">
+                <div className="skeleton-banner" />
+                <div className="lib-card-skeleton-body">
+                  <div className="skeleton-line skeleton-line-lg" />
+                  <div className="skeleton-line" />
+                  <div className="skeleton-line skeleton-line-sm" />
+                  <div className="skeleton-badges">
+                    <div className="skeleton-badge" />
+                    <div className="skeleton-badge" />
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
         ) : list.isError ? (
           <div className="chars-empty">
             <div className="chars-empty-rune">
@@ -201,9 +228,31 @@ export function Library() {
             <div className="chars-empty-rune">
               <IconLibrary />
             </div>
-            <p className="chars-empty-title">Nenhuma biblioteca encontrada</p>
+            <p className="chars-empty-title">
+              {tab === 'mine' ? 'Você ainda não criou bibliotecas' : tab === 'liked' ? 'Nenhuma biblioteca curtida' : 'Nenhuma biblioteca encontrada'}
+            </p>
             <p className="chars-empty-desc">
-              Tente outros filtros ou <Link to="/library/new">crie a primeira</Link>.
+              {tab === 'mine' ? (
+                <>
+                  Monte seu acervo de criaturas, itens, magias e mapas e importe para as campanhas. <Link to="/library/new">Criar a primeira</Link>.
+                </>
+              ) : tab === 'liked' ? (
+                <>
+                  Curta bibliotecas em <Link to="/library">Descobrir</Link> para encontrá-las aqui depois.
+                </>
+              ) : filtered ? (
+                <>
+                  Tente outros termos ou{' '}
+                  <button type="button" className="link-btn" onClick={() => { setQInput(''); setTagsInput(''); update({ q: '', tags: '', systemId: '' }) }}>
+                    limpe os filtros
+                  </button>
+                  .
+                </>
+              ) : (
+                <>
+                  Ainda não há bibliotecas públicas. <Link to="/library/new">Crie a primeira</Link>.
+                </>
+              )}
             </p>
           </div>
         ) : (
@@ -225,7 +274,7 @@ export function Library() {
         )}
 
         {totalPages > 1 && (
-          <div className="lib-pagination">
+          <nav className="lib-pagination" aria-label="Paginação">
             <button
               className="btn btn-ghost btn-sm"
               disabled={page <= 1}
@@ -243,7 +292,7 @@ export function Library() {
             >
               Próxima
             </button>
-          </div>
+          </nav>
         )}
       </div>
     </div>

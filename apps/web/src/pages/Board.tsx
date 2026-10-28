@@ -7,19 +7,26 @@ import { campaignsApi, charactersApi, scenesApi, sessionsApi } from '../api/endp
 import type { Session } from '../api/types'
 import { useUser } from '../auth'
 import { BoardCanvas, type TokenInfo } from '../components/board/BoardCanvas'
-import { BoardSidebar } from '../components/board/BoardSidebar'
+import { ChatBubbles, ChatPanel } from '../components/board/ChatPanel'
 import { DiceBar } from '../components/board/DiceBar'
 import { TokenContextMenu } from '../components/board/TokenContextMenu'
-import { Workbench } from '../components/board/Workbench'
+import { Workbench, type WorkbenchSection } from '../components/board/Workbench'
+import { IconArrowRight, IconBook, IconChat, IconImage, IconMap, IconPlay, IconUsers } from '../components/Icons'
+import { LoadingScreen } from '../components/Layout'
 import { useBoardSocket } from '../hooks/useBoardSocket'
 import { useToast } from '../toast'
 
-const loadingScreen = (
-  <div className="board-loading">
-    <div className="board-loading-rune">ᛟ</div>
-    <p>Preparando o tabuleiro...</p>
-  </div>
-)
+type Panel = 'chat' | WorkbenchSection
+
+const PANELS: { id: Panel; label: string; icon: JSX.Element; gmOnly: boolean }[] = [
+  { id: 'chat', label: 'Chat da mesa', icon: <IconChat />, gmOnly: false },
+  { id: 'scenes', label: 'Cenas', icon: <IconImage />, gmOnly: true },
+  { id: 'maps', label: 'Mapas', icon: <IconMap />, gmOnly: true },
+  { id: 'creatures', label: 'Grimório', icon: <IconBook />, gmOnly: true },
+  { id: 'characters', label: 'Fichas dos jogadores', icon: <IconUsers />, gmOnly: true },
+]
+
+const MAX_FACES = 5
 
 export function Board() {
   const { campaignId = '', sessionId = '' } = useParams()
@@ -27,6 +34,7 @@ export function Board() {
   const toast = useToast()
   const queryClient = useQueryClient()
   const [menu, setMenu] = useState<{ token: Token; x: number; y: number } | null>(null)
+  const [panel, setPanel] = useState<Panel | null>(null)
   const closeMenu = useCallback(() => setMenu(null), [])
 
   const sessionKey = ['campaign', campaignId, 'session', sessionId]
@@ -110,7 +118,7 @@ export function Board() {
       const char = t.type === 'player' ? characters.find((c) => c.id === t.id) : undefined
       return {
         name: char?.characterDisplayName ?? t.name,
-        border: char?.token.borderColor || (t.type === 'player' ? 'var(--gold)' : 'var(--red, #c0392b)'),
+        border: char?.token.borderColor || (t.type === 'player' ? 'var(--accent)' : 'var(--danger)'),
         hp: char?.currentHp,
         maxHp: char?.maxHp,
       }
@@ -120,24 +128,166 @@ export function Board() {
   // RF-T02: Mestre move qualquer token; jogador só o seu.
   const canDrag = useCallback((t: Token) => isOwner || t.ownerId === user.id, [isOwner, user.id])
 
-  if (campaignQ.isPending || sessionQ.isPending) return loadingScreen
+  // Mensagens que chegaram com a gaveta do chat fechada viram contador no trilho.
+  const seenRef = useRef(0)
+  if (panel === 'chat') seenRef.current = messages.length
+  const unread = panel === 'chat' ? 0 : messages.length - seenRef.current
+
+  useEffect(() => {
+    if (!panel) return
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setPanel(null)
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [panel])
+
+  if (campaignQ.isPending || sessionQ.isPending || (campaign && session && !ready)) {
+    return <LoadingScreen label="Preparando o tabuleiro..." />
+  }
   if (!campaign || !session) {
     return (
-      <div className="board-loading">
+      <div className="board-error">
         <p>{errorMessage(campaignQ.error ?? sessionQ.error)}</p>
-        <Link to={`/campaigns/${campaignId}`} className="btn btn-ghost btn-sm">
-          ← Campanha
+        <Link to={`/campaigns/${campaignId}`} className="btn btn-secondary btn-sm">
+          Voltar à campanha
         </Link>
       </div>
     )
   }
 
-  if (!ready) return loadingScreen
-
-  const dot = !connected ? 'off' : syncing ? 'dirty' : 'on'
+  const live = !connected ? 'off' : syncing ? 'dirty' : 'on'
+  const liveLabel = { off: 'Offline', dirty: 'Sincronizando', on: 'Ao vivo' }[live]
+  const toggle = (id: Panel) => setPanel((p) => (p === id ? null : id))
+  const rail = PANELS.filter((p) => isOwner || !p.gmOnly)
+  const current = PANELS.find((p) => p.id === panel) ?? null
+  const faces = session.attendees.slice(0, MAX_FACES)
 
   return (
-    <div className="board-layout">
+    <div className="board">
+      <BoardCanvas
+        state={board}
+        mapUrl={mapUrl}
+        imageUrl={imageUrl}
+        describe={describe}
+        canDrag={canDrag}
+        onMove={moveToken}
+        onTokenMenu={isOwner ? (token, x, y) => setMenu({ token, x, y }) : undefined}
+        onPickMap={isOwner ? () => setPanel('maps') : undefined}
+      />
+
+      <header className="board-hud">
+        <div className="board-session board-glass">
+          <Link
+            to={`/campaigns/${campaignId}`}
+            className="board-icon-btn board-session-back"
+            title="Voltar à campanha"
+            aria-label="Voltar à campanha"
+          >
+            <IconArrowRight />
+          </Link>
+          <div className="board-session-text">
+            <span className="board-session-campaign">{campaign.name}</span>
+            <span className="board-session-title">{session.title || `Sessão ${session.sessionNumber}`}</span>
+          </div>
+        </div>
+
+        <div className="board-hud-right board-glass">
+          {faces.length > 0 && (
+            <div className="board-crew" aria-label="Participantes">
+              {faces.map((a) =>
+                a.avatarUrl ? (
+                  <img
+                    key={a.id}
+                    src={a.avatarUrl}
+                    alt={a.username}
+                    title={a.isGm ? `${a.username} · Mestre` : a.username}
+                    className={`board-crew-avatar${a.isGm ? ' board-crew-avatar--gm' : ''}`}
+                  />
+                ) : (
+                  <span
+                    key={a.id}
+                    title={a.isGm ? `${a.username} · Mestre` : a.username}
+                    className={`board-crew-avatar${a.isGm ? ' board-crew-avatar--gm' : ''}`}
+                  >
+                    {a.username[0]?.toUpperCase() ?? '?'}
+                  </span>
+                ),
+              )}
+              {session.attendees.length > MAX_FACES && (
+                <span className="board-crew-avatar board-crew-avatar--more">+{session.attendees.length - MAX_FACES}</span>
+              )}
+            </div>
+          )}
+          <span className={`board-live board-live--${live}`} title={liveLabel} role="status">
+            <span>{liveLabel}</span>
+          </span>
+          {session.status === 'scheduled' &&
+            (isOwner ? (
+              <button className="btn btn-primary btn-sm" onClick={() => start.mutate()} disabled={start.isPending}>
+                <IconPlay />
+                {start.isPending ? 'Iniciando...' : 'Iniciar sessão'}
+              </button>
+            ) : (
+              <span className="board-chip board-chip--accent">Pré-sessão</span>
+            ))}
+          {session.status === 'ended' && <span className="board-chip">Encerrada</span>}
+        </div>
+      </header>
+
+      <nav className="board-rail board-glass" aria-label="Painéis do tabuleiro">
+        {rail.map((p) => (
+          <button
+            key={p.id}
+            type="button"
+            className="board-rail-btn"
+            aria-pressed={panel === p.id}
+            title={p.label}
+            aria-label={p.label}
+            onClick={() => toggle(p.id)}
+          >
+            {p.icon}
+            {p.id === 'chat' && unread > 0 && <span className="board-rail-badge">{unread > 9 ? '9+' : unread}</span>}
+          </button>
+        ))}
+      </nav>
+
+      {current && (
+        <section className="board-drawer board-glass" aria-label={current.label} key={current.id}>
+          {current.id === 'chat' ? (
+            <ChatPanel
+              attendees={session.attendees}
+              messages={messages}
+              connected={connected}
+              onSend={sendChat}
+              onClose={() => setPanel(null)}
+            />
+          ) : (
+            <Workbench
+              section={current.id}
+              title={current.label}
+              icon={current.icon}
+              campaignId={campaignId}
+              sessionId={sessionId}
+              board={board}
+              mapUrl={mapUrl}
+              actions={actions}
+              scenes={scenes}
+              imports={imports}
+              characters={characters}
+              onClose={() => setPanel(null)}
+            />
+          )}
+        </section>
+      )}
+
+      {panel !== 'chat' && <ChatBubbles messages={messages} />}
+
+      <DiceBar
+        connected={connected}
+        messages={messages}
+        me={user.id}
+        onRoll={(notation) => sendChat({ type: 'roll', notation })}
+      />
+
       {menu && (
         <TokenContextMenu
           {...menu}
@@ -148,78 +298,6 @@ export function Board() {
           }}
         />
       )}
-
-      <div className="board-topbar">
-        <div className="board-topbar-left">
-          <Link to={`/campaigns/${campaignId}`} className="btn btn-ghost btn-sm">
-            ← Campanha
-          </Link>
-          <div className="board-session-info">
-            <span className="board-campaign-name">{campaign.name}</span>
-            <span className="board-session-name">{session.title || `Sessão ${session.sessionNumber}`}</span>
-          </div>
-        </div>
-
-        <div className="board-topbar-center" />
-
-        <div className="board-topbar-right">
-          {session.status === 'scheduled' &&
-            (isOwner ? (
-              <button className="btn btn-success btn-sm" onClick={() => start.mutate()} disabled={start.isPending}>
-                {start.isPending ? '...' : '▶ Iniciar Sessão'}
-              </button>
-            ) : (
-              <span className="board-prep-badge">Pré-sessão</span>
-            ))}
-          {session.status === 'ended' && <span className="board-prep-badge">Sessão encerrada</span>}
-          <span
-            className={`board-socket-dot board-socket-dot--${dot}`}
-            title={{ off: 'Desconectado', dirty: 'Sincronizando alterações...', on: 'Conectado em tempo real' }[dot]}
-          />
-          {/* Cada escrita já é persistida pelo servidor (C11): sem botão "Salvar" nem autosave. */}
-          {isOwner && syncing && <span className="board-autosave-badge board-autosave-saving">⟳ salvando...</span>}
-        </div>
-      </div>
-
-      <div className="board-body">
-        <BoardSidebar attendees={session.attendees} messages={messages} connected={connected} onSend={sendChat} />
-
-        <BoardCanvas
-          state={board}
-          mapUrl={mapUrl}
-          imageUrl={imageUrl}
-          describe={describe}
-          canDrag={canDrag}
-          onMove={moveToken}
-          onTokenMenu={isOwner ? (token, x, y) => setMenu({ token, x, y }) : undefined}
-          emptyHint={isOwner}
-        />
-
-        <div className="board-sidebar-right">
-          <div className="board-panel-title">Bancada</div>
-          {isOwner ? (
-            <Workbench
-              campaignId={campaignId}
-              sessionId={sessionId}
-              board={board}
-              mapUrl={mapUrl}
-              actions={actions}
-              scenes={scenes}
-              imports={imports}
-              characters={characters}
-            />
-          ) : (
-            <p className="board-config-readonly">Apenas o mestre pode editar o tabuleiro.</p>
-          )}
-        </div>
-
-        <DiceBar
-          connected={connected}
-          messages={messages}
-          me={user.id}
-          onRoll={(notation) => sendChat({ type: 'roll', notation })}
-        />
-      </div>
     </div>
   )
 }

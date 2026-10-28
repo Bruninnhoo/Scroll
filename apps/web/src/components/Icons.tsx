@@ -272,3 +272,10 @@ export const IconImage = (p: IconProps) => (
     <path d="M20.5 15.5 15.5 11l-6 6.5M3.5 17l4-4 3 3" />
   </svg>
 )
+
+export const IconSearch = (p: IconProps) => (
+  <svg {...base(p)}>
+    <circle cx="11" cy="11" r="6.5" />
+    <path d="m20 20-4.4-4.4" />
+  </svg>
+)

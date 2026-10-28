@@ -5,6 +5,7 @@ import { marketplaceApi } from '../../api/endpoints'
 import type { Review } from '../../api/types'
 import { useUser } from '../../auth'
 import { useToast } from '../../toast'
+import { IconStar } from '../Icons'
 
 export function Stars({ value, onChange }: { value: number; onChange?: (n: number) => void }) {
   return (
@@ -16,9 +17,11 @@ export function Stars({ value, onChange }: { value: number; onChange?: (n: numbe
           className={`lib-star ${n <= value ? 'filled' : ''} ${onChange ? 'interactive' : ''}`}
           onClick={onChange ? () => onChange(n) : undefined}
           tabIndex={onChange ? 0 : -1}
+          role={onChange ? 'radio' : undefined}
+          aria-checked={onChange ? n === value : undefined}
           aria-label={onChange ? `${n} estrela${n > 1 ? 's' : ''}` : undefined}
         >
-          ★
+          <IconStar />
         </button>
       ))}
     </div>
@@ -26,7 +29,7 @@ export function Stars({ value, onChange }: { value: number; onChange?: (n: numbe
 }
 
 /** RF-B07 / RN-12: uma avaliação por usuário; o autor edita ou apaga a sua. */
-export function ReviewsSection({ libraryId }: { libraryId: string }) {
+export function ReviewsSection({ libraryId, avg, count }: { libraryId: string; avg: number; count: number }) {
   const user = useUser()
   const toast = useToast()
   const queryClient = useQueryClient()
@@ -71,9 +74,18 @@ export function ReviewsSection({ libraryId }: { libraryId: string }) {
   const totalPages = reviews.data ? Math.ceil(reviews.data.total / reviews.data.perPage) : 0
 
   return (
-    <section className="lib-reviews-section">
-      <div className="lib-section-header">
-        <h3 className="lib-section-title">Avaliações</h3>
+    <section className="lib-reviews" aria-labelledby="lib-reviews-title">
+      <div className="lib-reviews-head">
+        <h2 className="lib-reviews-title" id="lib-reviews-title">
+          Avaliações
+        </h2>
+        {count > 0 && (
+          <div className="lib-reviews-summary">
+            <span className="lib-reviews-avg">{avg.toFixed(1)}</span>
+            <Stars value={Math.round(avg)} />
+            <span>{count === 1 ? '1 avaliação' : `${count} avaliações`}</span>
+          </div>
+        )}
       </div>
 
       {!alreadyReviewed && (
@@ -84,7 +96,7 @@ export function ReviewsSection({ libraryId }: { libraryId: string }) {
             if (rating) create.mutate()
           }}
         >
-          <div className="lib-review-form-header">
+          <div className="lib-review-form-head">
             <span className="lib-review-form-label">Sua avaliação</span>
             <Stars value={rating} onChange={setRating} />
           </div>
@@ -92,23 +104,24 @@ export function ReviewsSection({ libraryId }: { libraryId: string }) {
             className="form-input lib-review-textarea"
             value={comment}
             onChange={(e) => setComment(e.target.value)}
-            placeholder="Deixe um comentário (opcional)..."
+            placeholder="O que achou deste acervo? (opcional)"
             rows={3}
+            aria-label="Comentário"
           />
-          <button className="btn btn-secondary btn-sm" type="submit" disabled={create.isPending || !rating}>
-            {create.isPending ? 'Enviando...' : 'Enviar Avaliação'}
-          </button>
+          <div className="lib-review-form-foot">
+            <button className="btn btn-secondary btn-sm" type="submit" disabled={create.isPending || !rating}>
+              {create.isPending ? 'Enviando...' : rating ? 'Enviar avaliação' : 'Escolha uma nota'}
+            </button>
+          </div>
         </form>
       )}
 
       {reviews.isLoading ? (
-        <div className="chars-loading" style={{ padding: '1rem 0' }}>
-          Carregando avaliações...
-        </div>
+        <p className="lib-review-empty">Carregando avaliações...</p>
       ) : reviews.isError ? (
         <p className="lib-review-empty">{errorMessage(reviews.error)}</p>
       ) : !list.length ? (
-        <p className="lib-review-empty">Nenhuma avaliação ainda. Seja o primeiro!</p>
+        <p className="lib-review-empty">Nenhuma avaliação ainda. A sua pode ser a primeira.</p>
       ) : (
         <div className="lib-review-list">
           {list.map((r) => (
@@ -129,7 +142,7 @@ export function ReviewsSection({ libraryId }: { libraryId: string }) {
       )}
 
       {totalPages > 1 && (
-        <div className="lib-pagination">
+        <nav className="lib-pagination" aria-label="Paginação das avaliações">
           <button className="btn btn-ghost btn-sm" disabled={page <= 1} onClick={() => setPage(page - 1)}>
             Anterior
           </button>
@@ -139,7 +152,7 @@ export function ReviewsSection({ libraryId }: { libraryId: string }) {
           <button className="btn btn-ghost btn-sm" disabled={page >= totalPages} onClick={() => setPage(page + 1)}>
             Próxima
           </button>
-        </div>
+        </nav>
       )}
     </section>
   )
@@ -169,46 +182,45 @@ function ReviewItem({
   busy: boolean
 }) {
   return (
-    <div className="lib-review-item">
+    <article className="lib-review-item">
       <div className="lib-review-author">
-        {r.avatarUrl ? (
-          <img src={r.avatarUrl} alt={r.username ?? ''} className="lib-review-avatar" />
-        ) : (
-          <div className="lib-review-avatar-placeholder">{(r.username ?? '?')[0]?.toUpperCase()}</div>
-        )}
+        <div className="lib-review-avatar">
+          {r.avatarUrl ? <img src={r.avatarUrl} alt="" /> : (r.username ?? '?')[0]?.toUpperCase()}
+        </div>
         <div className="lib-review-author-info">
           <span className="lib-review-username">{r.username ?? 'Anônimo'}</span>
           <span className="lib-review-date">{new Date(r.createdAt).toLocaleDateString('pt-BR')}</span>
         </div>
-        <div className="lib-review-header-right">
+        <div className="lib-review-right">
           {!editing && <Stars value={r.rating} />}
           {mine && !editing && (
-            <div className="lib-review-actions">
-              <button className="lib-review-action-btn" onClick={onEdit}>
+            <>
+              <button type="button" className="btn btn-ghost btn-sm" onClick={onEdit}>
                 Editar
               </button>
-              <button className="lib-review-action-btn lib-review-action-btn--danger" onClick={onDelete} disabled={busy}>
+              <button type="button" className="btn btn-danger btn-sm" onClick={onDelete} disabled={busy}>
                 Apagar
               </button>
-            </div>
+            </>
           )}
         </div>
       </div>
 
       {editing ? (
-        <div className="lib-review-edit-form">
+        <div className="lib-review-edit">
           <Stars value={editing.rating} onChange={(rating) => onChangeEdit({ ...editing, rating })} />
           <textarea
             className="form-input lib-review-textarea"
             value={editing.comment}
             onChange={(e) => onChangeEdit({ ...editing, comment: e.target.value })}
             rows={3}
+            aria-label="Comentário"
           />
           <div className="lib-review-edit-actions">
-            <button className="btn btn-ghost btn-sm" onClick={onCancel}>
+            <button type="button" className="btn btn-ghost btn-sm" onClick={onCancel}>
               Cancelar
             </button>
-            <button className="btn btn-secondary btn-sm" onClick={onSave} disabled={busy}>
+            <button type="button" className="btn btn-secondary btn-sm" onClick={onSave} disabled={busy}>
               Salvar
             </button>
           </div>
@@ -216,6 +228,6 @@ function ReviewItem({
       ) : (
         r.comment && <p className="lib-review-comment">{r.comment}</p>
       )}
-    </div>
+    </article>
   )
 }

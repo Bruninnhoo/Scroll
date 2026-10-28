@@ -1,9 +1,12 @@
 import type { BoardState, Token } from '@scrollforge/shared'
 import { useEffect, useRef, useState } from 'react'
+import { IconHeart, IconMap } from '../Icons'
 
 const MIN_SCALE = 0.15
 const MAX_SCALE = 5
 const MOVE_THROTTLE_MS = 40
+// hex-grid.svg é 84×48: a largura da célula dita a altura do tile.
+const HEX_RATIO = 48 / 84
 
 export type TokenInfo = { name: string; border: string; hp?: number | null; maxHp?: number | null }
 type Drag = { tokenId: string; startX: number; startY: number; origX: number; origY: number; cell: number }
@@ -18,7 +21,7 @@ export function BoardCanvas({
   canDrag,
   onMove,
   onTokenMenu,
-  emptyHint,
+  onPickMap,
 }: {
   state: BoardState
   mapUrl: string | null
@@ -27,7 +30,7 @@ export function BoardCanvas({
   canDrag: (token: Token) => boolean
   onMove: (tokenId: string, x: number, y: number, final: boolean) => void
   onTokenMenu?: (token: Token, x: number, y: number) => void
-  emptyHint: boolean
+  onPickMap?: () => void
 }) {
   const canvasRef = useRef<HTMLDivElement>(null)
   const mapRef = useRef<HTMLDivElement>(null)
@@ -130,34 +133,39 @@ export function BoardCanvas({
     setDragPos({ tokenId: token.id, px: token.x * cell, py: token.y * cell })
   }
 
+  const gridVisible = state.grid.visible && state.grid.type !== 'none'
+  const hex = state.grid.type === 'hex'
+
   return (
     <div
       ref={canvasRef}
-      className="board-canvas-area"
+      className="board-canvas"
       onMouseDown={handleMouseDown}
       onMouseMove={handleMouseMove}
       onMouseUp={handleMouseUp}
       onMouseLeave={handleMouseUp}
     >
       {tooltip && (
-        <div className="board-token-tooltip" style={{ left: tooltip.x + 16, top: tooltip.y - 10 }}>
-          <div className="board-tooltip-body">
-            <div className="board-tooltip-name">{tooltip.name}</div>
-            {tooltip.hp != null && (
-              <div className="board-tooltip-hp">
-                ❤️ {tooltip.hp}
-                {tooltip.maxHp != null ? `/${tooltip.maxHp}` : ''} PV
-              </div>
-            )}
-          </div>
+        <div className="board-token-tip board-glass" style={{ left: tooltip.x + 16, top: tooltip.y - 10 }}>
+          <div className="board-token-tip-name">{tooltip.name}</div>
+          {tooltip.hp != null && (
+            <div className="board-token-tip-hp">
+              <IconHeart />
+              {tooltip.hp}
+              {tooltip.maxHp != null ? `/${tooltip.maxHp}` : ''} PV
+            </div>
+          )}
         </div>
       )}
 
       {mapUrl ? (
-        <div ref={mapRef} className="board-map-container">
+        <div ref={mapRef} className="board-map">
           <img src={mapUrl} alt="Mapa" className="board-map-img" draggable={false} />
-          {state.grid.visible && state.grid.type !== 'none' && (
-            <div className="board-grid-overlay" style={{ backgroundSize: `${cell}px ${cell}px` }} />
+          {gridVisible && (
+            <div
+              className={`board-grid${hex ? ' board-grid--hex' : ''}`}
+              style={{ backgroundSize: hex ? `${cell}px ${cell * HEX_RATIO}px` : `${cell}px ${cell}px` }}
+            />
           )}
           {state.tokens.map((token) => {
             const dragging = dragPos?.tokenId === token.id
@@ -176,9 +184,8 @@ export function BoardCanvas({
                   height: size,
                   borderColor: info.border,
                   cursor: draggable ? (dragging ? 'grabbing' : 'grab') : 'default',
-                  backgroundImage: thumb ? `url(${thumb})` : 'none',
-                  backgroundSize: 'cover',
-                  backgroundPosition: 'center',
+                  backgroundImage: thumb ? `url(${thumb})` : undefined,
+                  fontSize: Math.max(10, size * 0.38),
                 }}
                 title={token.name}
                 onMouseDown={(e) => handleTokenMouseDown(e, token)}
@@ -197,10 +204,21 @@ export function BoardCanvas({
           })}
         </div>
       ) : (
-        <div className="board-empty-map">
-          <div className="board-empty-rune">ᛗ</div>
-          <p>Nenhum mapa carregado</p>
-          {emptyHint && <p className="board-empty-hint">Escolha um mapa na Bancada →</p>}
+        <div className="board-empty" onMouseDown={(e) => e.stopPropagation()}>
+          <span className="board-empty-icon">
+            <IconMap />
+          </span>
+          <h2>Nenhum mapa na mesa</h2>
+          {onPickMap ? (
+            <>
+              <p>Escolha um mapa importado para a campanha e os tokens aparecem sobre ele.</p>
+              <button type="button" className="btn btn-secondary btn-sm" onClick={onPickMap}>
+                <IconMap /> Escolher mapa
+              </button>
+            </>
+          ) : (
+            <p>O Mestre ainda não colocou um mapa nesta cena.</p>
+          )}
         </div>
       )}
     </div>

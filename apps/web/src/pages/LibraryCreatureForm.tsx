@@ -1,5 +1,6 @@
 import { CreatureActionType } from '@scrollforge/shared'
 import { useId, useState, type ReactNode } from 'react'
+import { IconClose, IconImage, IconPlus } from '../components/Icons'
 import { LoadingScreen } from '../components/Layout'
 import { TagInput } from '../components/TagInput'
 import { TokenEditor, type TokenValue } from '../components/TokenEditor'
@@ -16,7 +17,7 @@ import {
   type BodyProps,
 } from '../components/library-forms/AdaptationCard'
 import { ContentFormShell, useContentForm, type ContentFormCtx } from '../components/library-forms/ContentForm'
-import { ImageField, resolveImageKey } from '../components/library-forms/ImageField'
+import { DropEmpty, ImageField, resolveImageKey } from '../components/library-forms/ImageField'
 import { SchemaFields } from '../components/library-forms/SchemaFields'
 import { useToast } from '../toast'
 
@@ -24,13 +25,13 @@ const DAMAGE_TYPES = ['acid', 'bludgeoning', 'cold', 'fire', 'force', 'lightning
 const CONDITIONS = ['blinded', 'charmed', 'deafened', 'frightened', 'grappled', 'incapacitated', 'invisible', 'paralyzed', 'petrified', 'poisoned', 'prone', 'restrained', 'stunned', 'unconscious', 'exhaustion']
 // Chaves internas em camelCase (C6); `dropChance` numérico corrige o `drop_chance` × `chance` do doc 05 §1.1.
 const DEFENSES = [
-  { key: 'immunities', label: 'Imunidades a Dano', options: DAMAGE_TYPES },
+  { key: 'immunities', label: 'Imunidades a dano', options: DAMAGE_TYPES },
   { key: 'resistances', label: 'Resistências', options: DAMAGE_TYPES },
   { key: 'vulnerabilities', label: 'Vulnerabilidades', options: DAMAGE_TYPES },
-  { key: 'conditionImmunities', label: 'Imunidades a Condições', options: CONDITIONS },
+  { key: 'conditionImmunities', label: 'Imunidades a condições', options: CONDITIONS },
 ]
 const SUB_TABS = [
-  { key: 'stats', label: 'Stats' },
+  { key: 'stats', label: 'Atributos' },
   { key: 'actions', label: 'Ações' },
   { key: 'abilities', label: 'Habilidades' },
   { key: 'defenses', label: 'Defesas' },
@@ -41,7 +42,7 @@ type Row = Record<string, unknown>
 const str = (v: unknown) => (typeof v === 'string' || typeof v === 'number' ? String(v) : '')
 const list = (v: unknown) => (Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : [])
 
-/** Lista de cartões numerados (ações, habilidades, loot) com remover e adicionar. */
+/** Lista numerada (ações, habilidades, loot): faixas com hairline, remover e adicionar. */
 function RowList({ rows, onChange, noun, addLabel, empty, render }: {
   rows: Row[]
   onChange: (rows: Row[]) => void
@@ -51,19 +52,26 @@ function RowList({ rows, onChange, noun, addLabel, empty, render }: {
   render: (row: Row, set: (key: string, value: unknown) => void) => ReactNode
 }) {
   return (
-    <div className="lib-form-section">
+    <div className="lib-rowlist">
+      {rows.length === 0 && <p className="lib-adapt-hint">Nenhum registro ainda.</p>}
       {rows.map((row, i) => (
-        <div key={i} className="lib-list-item-card">
-          <div className="lib-list-item-header">
-            <span className="lib-list-item-num">{noun} {i + 1}</span>
-            <button type="button" className="lib-list-item-remove" aria-label={`Remover ${noun} ${i + 1}`} onClick={() => onChange(rows.filter((_, j) => j !== i))}>✕</button>
+        <div key={i} className="lib-rowlist-item">
+          <div className="lib-rowlist-head">
+            <span className="lib-rowlist-label">{noun} {i + 1}</span>
+            <button type="button" className="lib-icon-btn" aria-label={`Remover ${noun} ${i + 1}`} onClick={() => onChange(rows.filter((_, j) => j !== i))}>
+              <IconClose />
+            </button>
           </div>
           <div className="lib-form-grid-2">
             {render(row, (key, value) => onChange(rows.map((r, j) => (j === i ? { ...r, [key]: value } : r))))}
           </div>
         </div>
       ))}
-      <button type="button" className="btn btn-ghost" onClick={() => onChange([...rows, { ...empty }])}>{addLabel}</button>
+      <div>
+        <button type="button" className="btn btn-ghost btn-sm" onClick={() => onChange([...rows, { ...empty }])}>
+          <IconPlus /> {addLabel}
+        </button>
+      </div>
     </div>
   )
 }
@@ -106,21 +114,26 @@ function CreatureMechanics({ adaptation: a, schema, errors, update }: BodyProps)
     const current = list(a.defenses[key])
     update({ defenses: { ...a.defenses, [key]: on ? [...current, opt] : current.filter((x) => x !== opt) } })
   }
+  const count: Record<string, number> = {
+    actions: a.actions.length,
+    abilities: a.specialAbilities.length,
+    loot: a.lootTable.length,
+    defenses: Object.values(a.defenses).reduce<number>((n, v) => n + list(v).length, 0),
+  }
 
   return (
     <>
-      <div className="lib-form-tabs" style={{ marginBottom: '1rem' }}>
+      <div className="tabs lib-subtabs" role="tablist" aria-label="Seção da mecânica">
         {SUB_TABS.map((t) => (
-          <button key={t.key} type="button" className={`lib-form-tab ${sub === t.key ? 'active' : ''}`} style={{ fontSize: '0.78rem' }} onClick={() => setSub(t.key)}>
+          <button key={t.key} type="button" role="tab" aria-selected={sub === t.key} className="tab" onClick={() => setSub(t.key)}>
             {t.label}
+            {!!count[t.key] && <span className="lib-tab-count">{count[t.key]}</span>}
           </button>
         ))}
       </div>
 
       {sub === 'stats' && (
-        <div className="lib-form-section">
-          <SchemaFields fields={schema} values={a.stats} errors={errors} onChange={(stats) => update({ stats })} className="lib-form-grid-3" />
-        </div>
+        <SchemaFields fields={schema} values={a.stats} errors={errors} onChange={(stats) => update({ stats })} className="lib-form-grid-3" />
       )}
 
       {sub === 'actions' && (
@@ -128,15 +141,15 @@ function CreatureMechanics({ adaptation: a, schema, errors, update }: BodyProps)
           rows={a.actions}
           onChange={(actions) => update({ actions })}
           noun="Ação"
-          addLabel="+ Adicionar Ação"
+          addLabel="Adicionar ação"
           empty={{ name: '', description: '', type: 'attack', damage: '', damageType: '', recharge: '' }}
           render={(r, set) => (
             <>
-              <Text label="Nome" value={r.name} onChange={(v) => set('name', v)} placeholder="Nome da ação" />
+              <Text label="Nome" value={r.name} onChange={(v) => set('name', v)} placeholder="Garras" />
               <Text label="Tipo" value={r.type} onChange={(v) => set('type', v)} options={CreatureActionType.options} />
-              <Text label="Descrição" value={r.description} onChange={(v) => set('description', v)} placeholder="Descrição da ação..." rows={2} wide />
+              <Text label="Descrição" value={r.description} onChange={(v) => set('description', v)} placeholder="O que a ação faz em jogo" rows={2} wide />
               <Text label="Dano" value={r.damage} onChange={(v) => set('damage', v)} placeholder="2d6+3" />
-              <Text label="Tipo de Dano" value={r.damageType} onChange={(v) => set('damageType', v)} options={DAMAGE_TYPES} blank="Nenhum" />
+              <Text label="Tipo de dano" value={r.damageType} onChange={(v) => set('damageType', v)} options={DAMAGE_TYPES} blank="Nenhum" />
               <Text label="Recarga" value={r.recharge} onChange={(v) => set('recharge', v)} placeholder="5-6" />
             </>
           )}
@@ -148,12 +161,12 @@ function CreatureMechanics({ adaptation: a, schema, errors, update }: BodyProps)
           rows={a.specialAbilities}
           onChange={(specialAbilities) => update({ specialAbilities })}
           noun="Habilidade"
-          addLabel="+ Adicionar Habilidade"
+          addLabel="Adicionar habilidade"
           empty={{ name: '', description: '' }}
           render={(r, set) => (
             <>
-              <Text label="Nome" value={r.name} onChange={(v) => set('name', v)} placeholder="Nome da habilidade" />
-              <Text label="Descrição" value={r.description} onChange={(v) => set('description', v)} placeholder="Descrição..." rows={3} wide />
+              <Text label="Nome" value={r.name} onChange={(v) => set('name', v)} placeholder="Regeneração" />
+              <Text label="Descrição" value={r.description} onChange={(v) => set('description', v)} placeholder="Como a habilidade funciona" rows={3} wide />
             </>
           )}
         />
@@ -182,12 +195,12 @@ function CreatureMechanics({ adaptation: a, schema, errors, update }: BodyProps)
           rows={a.lootTable}
           onChange={(lootTable) => update({ lootTable })}
           noun="Item"
-          addLabel="+ Adicionar Item ao Loot"
+          addLabel="Adicionar item ao loot"
           empty={{ name: '', dropChance: null }}
           render={(r, set) => (
             <>
-              <Text label="Nome do Item" value={r.name} onChange={(v) => set('name', v)} placeholder="Espada longa" />
-              <Text label="Chance de Drop (%)" type="number" value={r.dropChance} onChange={(v) => set('dropChance', v === '' ? null : Number(v))} placeholder="25" />
+              <Text label="Nome do item" value={r.name} onChange={(v) => set('name', v)} placeholder="Espada longa" />
+              <Text label="Chance de drop (%)" type="number" value={r.dropChance} onChange={(v) => set('dropChance', v === '' ? null : Number(v))} placeholder="25" />
             </>
           )}
         />
@@ -208,7 +221,7 @@ function CreatureForm({ ctx }: { ctx: ContentFormCtx<'creature'> }) {
   const [tab, setTab] = useState('casca')
   const [errors, setErrors] = useState<AdaptationErrors>({})
   const [art, setArt] = useState({ file: null as File | null, url: c?.thumbnailUrl ?? null })
-  const [token, setToken] = useState<TokenValue>(c?.token ?? { borderColor: '#c9a84c' })
+  const [token, setToken] = useState<TokenValue>(c?.token ?? { borderColor: '#facc15' })
   const [form, setForm] = useState(() => ({
     name: c?.name ?? '',
     lore: c?.lore ?? '',
@@ -259,31 +272,25 @@ function CreatureForm({ ctx }: { ctx: ContentFormCtx<'creature'> }) {
     <ContentFormShell
       ctx={ctx}
       onSubmit={submit}
-      tabs={adaptationTabs('Casca', 'Mecânicas', form.systemAdaptations, librarySystemId)}
+      tabs={adaptationTabs('Identidade', 'Mecânicas', form.systemAdaptations, librarySystemId)}
       tab={tab}
       onTab={setTab}
     >
       {tab === 'casca' && (
-        <div className="lib-creature-casca-layout">
-          <div className="lib-creature-left-col">
-            <div className="lib-creature-art-wrap">
+        <div className="lib-creature-layout">
+          <div className="lib-creature-side">
+            <div className="lib-art-wrap">
               <ImageField
                 value={art}
                 onChange={setArt}
                 crop={512}
-                className="lib-art-upload lib-art-upload--card"
-                imgClassName="lib-art-preview-img"
+                className="lib-drop--art"
                 overlayText="Alterar arte"
-                empty={
-                  <div className="lib-thumb-empty">
-                    <span className="lib-thumb-empty-icon">🎨</span>
-                    <span className="lib-thumb-empty-label">Adicionar arte</span>
-                    <span className="lib-thumb-empty-sub">JPG · PNG · WebP · máx. 10 MB</span>
-                  </div>
-                }
+                label="Adicionar arte da criatura"
+                empty={<DropEmpty icon={<IconImage />} label="Adicionar arte" sub="JPG, PNG ou WebP · máx. 10 MB" />}
               />
               {/* "Usar arte como base": com arte nova ainda não enviada, só a URL local serve de origem. */}
-              <div className="lib-creature-token-overlay">
+              <div className="lib-token-overlay">
                 <TokenEditor value={token} onChange={setToken} artUrl={art.url} artKey={art.file ? null : c?.thumbnailKey} />
               </div>
             </div>
@@ -293,9 +300,9 @@ function CreatureForm({ ctx }: { ctx: ContentFormCtx<'creature'> }) {
                 Tamanho
                 <span className="lib-label-sub">casas no tabuleiro</span>
               </span>
-              <div className="lib-size-selector">
+              <div className="lib-size-selector" role="group" aria-label="Tamanho no tabuleiro">
                 {[1, 2, 3, 4].map((n) => (
-                  <button key={n} type="button" className={`lib-size-btn ${form.size === n ? 'active' : ''}`} onClick={() => set('size', n)} title={`${n}×${n} casas`}>
+                  <button key={n} type="button" className="lib-size-btn" aria-pressed={form.size === n} onClick={() => set('size', n)} title={`${n}×${n} casas`}>
                     <span className="lib-size-grid">
                       {Array.from({ length: n * n }, (_, i) => <span key={i} className="lib-size-cell" />)}
                     </span>
@@ -306,24 +313,24 @@ function CreatureForm({ ctx }: { ctx: ContentFormCtx<'creature'> }) {
             </div>
 
             <div className="form-group">
-              <label className="form-label">Tags</label>
-              <TagInput value={form.tags} onChange={(v) => set('tags', v)} placeholder="undead, boss... (Enter para adicionar)" />
+              <label className="form-label" htmlFor="creature-tags">Tags</label>
+              <TagInput id="creature-tags" value={form.tags} onChange={(v) => set('tags', v)} placeholder="undead, boss… Enter para adicionar" />
             </div>
           </div>
 
-          <div className="lib-creature-right-col">
+          <div className="lib-creature-main">
             <div className="form-group">
-              <label className="form-label" htmlFor="creature-name">Nome da Criatura *</label>
-              <input id="creature-name" className="form-input creature-name-input" value={form.name} onChange={(e) => set('name', e.target.value)} placeholder="Nome da criatura" required />
+              <label className="form-label" htmlFor="creature-name">Nome da criatura<span className="lib-required">*</span></label>
+              <input id="creature-name" className="form-input lib-name-input" value={form.name} onChange={(e) => set('name', e.target.value)} placeholder="Troll das Cavernas" required />
             </div>
             {([
-              ['lore', 'Lore', 9, 'História, origem e contexto da criatura...'],
-              ['visualDescription', 'Descrição Visual', 5, 'Aparência física detalhada...'],
-              ['personality', 'Personalidade', 5, 'Comportamento, motivações, traços marcantes...'],
+              ['lore', 'Lore', 8, 'História, origem e contexto da criatura'],
+              ['visualDescription', 'Descrição visual', 4, 'Aparência física como os jogadores a veem'],
+              ['personality', 'Personalidade', 4, 'Comportamento, motivações e traços marcantes'],
             ] as const).map(([key, label, rows, placeholder]) => (
               <div className="form-group" key={key}>
                 <label className="form-label" htmlFor={`creature-${key}`}>{label}</label>
-                <textarea id={`creature-${key}`} className="form-input" rows={rows} value={form[key]} onChange={(e) => set(key, e.target.value)} placeholder={placeholder} />
+                <textarea id={`creature-${key}`} className="form-input form-textarea" rows={rows} value={form[key]} onChange={(e) => set(key, e.target.value)} placeholder={placeholder} />
               </div>
             ))}
           </div>

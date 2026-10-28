@@ -1,0 +1,202 @@
+/* ===== TOKEN EDITOR (editor de token das fichas e da Biblioteca; antes vivia em 27-board.css) ===== */
+.token-editor {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  position: relative;
+}
+
+/* Small inline thumbnail */
+.token-editor-thumb {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: 3px solid var(--gold);
+  overflow: hidden;
+  position: relative;
+  background: var(--surface-2);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.token-editor-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.token-editor-thumb-overlay {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.52);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  opacity: 0;
+  transition: opacity 0.18s;
+}
+
+.token-editor-thumb:hover .token-editor-thumb-overlay {
+  opacity: 1;
+}
+
+.token-editor-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  color: var(--text-muted);
+}
+
+/* Color swatches (shared inline + modal) */
+.token-editor-colors {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.token-color-swatch {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  padding: 0;
+  flex-shrink: 0;
+  transition: transform 0.1s;
+}
+
+.token-color-swatch:hover {
+  transform: scale(1.2);
+}
+
+.token-color-swatch--active {
+  border-color: #fff;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.25);
+  transform: scale(1.15);
+}
+
+/* Anel dourado quando popover está aberto */
+.token-editor-thumb--active {
+  box-shadow: 0 0 0 3px var(--gold-dim);
+}
+
+/* ── Popover do token ────────────────────────────────────────────────────── */
+.token-popover {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  z-index: 300;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  padding: 0.875rem;
+  min-width: 190px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+  animation: token-popover-in 0.14s ease;
+}
+
+@keyframes token-popover-in {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.token-popover-divider {
+  height: 1px;
+  background: var(--border-faint);
+  margin: 0.65rem 0 0.5rem;
+}
+
+.token-popover-label {
+  font-family: var(--font-heading);
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin: 0 0 0.45rem;
+}
+
+.token-popover-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 0.65rem;
+}
+
+/* ── Token crop modal ────────────────────────────────────────────────────── */
+.token-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  backdrop-filter: blur(4px);
+}
+
+.token-modal-card {
+  background: var(--surface-1, #1a1a2e);
+  border: 1px solid var(--border-default);
+  border-radius: 14px;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  width: 340px;
+  max-width: 95vw;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.7);
+}
+
+.token-modal-title {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  color: var(--gold);
+  margin: 0;
+  letter-spacing: 0.05em;
+}
+
+.token-modal-hint {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin: -0.75rem 0 0;
+  text-align: center;
+}
+
+.token-modal-circle {
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  border: 4px solid var(--gold);
+  overflow: hidden;
+  position: relative;
+  background: var(--surface-2, #12122a);
+  cursor: grab;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.token-modal-circle:active {
+  cursor: grabbing;
+}
+
+.token-modal-actions {
+  display: flex;
+  gap: 0.75rem;
+  width: 100%;
+  justify-content: flex-end;
+}
+

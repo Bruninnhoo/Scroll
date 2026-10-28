@@ -1,11 +1,15 @@
 import { useState } from 'react'
+import { IconClose } from './Icons'
 
 /** Tags em minúsculas, sem repetição; Enter ou vírgula adiciona, Backspace no vazio remove a última. */
 export function TagInput({
+  id,
   value,
   onChange,
   placeholder = 'Ex: horror, fantasia, combate...',
 }: {
+  /** `id` do input interno, para o `<label htmlFor>` do formulário. */
+  id?: string
   value: string[]
   onChange: (tags: string[]) => void
   placeholder?: string
@@ -34,12 +38,14 @@ export function TagInput({
             aria-label={`Remover ${t}`}
             onClick={() => onChange(value.filter((x) => x !== t))}
           >
-            ×
+            <IconClose />
           </button>
         </span>
       ))}
       <input
+        id={id}
         className="lib-tag-inner-input"
+        aria-label={id ? undefined : 'Tags'}
         value={input}
         onChange={(e) => setInput(e.target.value)}
         onKeyDown={handleKey}

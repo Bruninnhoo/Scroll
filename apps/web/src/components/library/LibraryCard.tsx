@@ -2,9 +2,27 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import type { Library } from '../../api/types'
 import { useRpgSystems } from '../../hooks/useRpgSystems'
-import { IconBag, IconBolt, IconDownload, IconHeart, IconLibrary, IconMap, IconStar, IconUsers } from '../Icons'
+import { IconBag, IconBolt, IconDownload, IconHeart, IconMap, IconStar, IconUsers } from '../Icons'
 import { ImageLoader } from '../ImageLoader'
 import { ImportLibraryModal } from '../ImportLibraryModal'
+
+/** Iniciais para a capa sem imagem (mesma convenção das campanhas). */
+export const initials = (name: string) =>
+  name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w) => w[0]?.toUpperCase())
+    .join('')
+
+export const VISIBILITY_LABEL = { public: null, private: 'Privada', unlisted: 'Não listada' } as const
+
+const COUNT_ENTRIES = [
+  { key: 'creatures', icon: <IconUsers />, one: 'criatura', many: 'criaturas' },
+  { key: 'items', icon: <IconBag />, one: 'item', many: 'itens' },
+  { key: 'spells', icon: <IconBolt />, one: 'magia', many: 'magias' },
+  { key: 'maps', icon: <IconMap />, one: 'mapa', many: 'mapas' },
+] as const
 
 /**
  * Card do marketplace. `onSystemClick`/`onTagClick` viram filtros na listagem;
@@ -28,6 +46,7 @@ export function LibraryCard({
   const { data: systems } = useRpgSystems()
   const [importing, setImporting] = useState(false)
   const systemName = library.systemId ? systems?.find((s) => s.id === library.systemId)?.name : null
+  const badge = VISIBILITY_LABEL[library.visibility]
 
   // O card inteiro é um link; os filtros clicáveis não podem navegar.
   const filter = (fn: () => void) => (e: React.MouseEvent) => {
@@ -37,36 +56,26 @@ export function LibraryCard({
   }
 
   return (
-    <div className={`lib-card ${library.liked ? 'lib-card--liked' : ''}`}>
-      <Link to={`/library/${library.id}`} className="lib-card-link">
-        <div className="lib-card-thumb">
+    <article className={`lib-card${library.iconUrl ? ' lib-card--iconed' : ''}`}>
+      <Link to={`/library/${library.id}`} className="lib-card-link" aria-label={library.name}>
+        <div className="lib-card-cover">
           <ImageLoader
             src={library.thumbnailUrl}
-            alt={library.name}
+            alt=""
             className="lib-card-img"
-            fallback={
-              <div className="lib-card-placeholder">
-                <span className="lib-card-placeholder-icon">
-                  <IconLibrary />
-                </span>
-                <span className="lib-card-placeholder-type">Biblioteca</span>
-              </div>
-            }
+            fallback={<span className="lib-card-initials" aria-hidden>{initials(library.name)}</span>}
           />
-          {library.visibility === 'private' && <span className="lib-card-badge lib-card-badge--private">Privado</span>}
-          {library.visibility === 'unlisted' && (
-            <span className="lib-card-badge lib-card-badge--unlisted">Não listado</span>
-          )}
+          {badge && <span className="lib-card-badge">{badge}</span>}
           {library.iconUrl && (
-            <div className="lib-card-icon">
+            <span className="lib-card-icon">
               <ImageLoader src={library.iconUrl} alt="" className="lib-card-icon-img" />
-            </div>
+            </span>
           )}
         </div>
 
         <div className="lib-card-body">
-          <div className="lib-card-name">{library.name}</div>
-          {library.description && <div className="lib-card-desc">{library.description}</div>}
+          <h3 className="lib-card-name">{library.name}</h3>
+          {library.description && <p className="lib-card-desc">{library.description}</p>}
           {library.counts && <ContentCounts counts={library.counts} />}
 
           {(systemName || library.tags.length > 0) && (
@@ -91,40 +100,37 @@ export function LibraryCard({
               {library.tags.length > 3 && <span className="lib-tag lib-tag--more">+{library.tags.length - 3}</span>}
             </div>
           )}
-
-          <div className="lib-card-stats">
-            <span className="lib-card-stat" title="Curtidas">
-              <IconHeart /> {library.likesCount}
-            </span>
-            <span
-              className="lib-card-stat"
-              title={`${library.reviewsCount ? library.reviewsAvg.toFixed(1) : '—'} (${library.reviewsCount} avaliações)`}
-            >
-              <IconStar /> {library.reviewsCount ? library.reviewsAvg.toFixed(1) : '—'}
-              <span className="lib-card-stat-sub">({library.reviewsCount})</span>
-            </span>
-            <span className="lib-card-stat" title="Importações">
-              <IconDownload /> {library.importsCount}
-            </span>
-          </div>
         </div>
       </Link>
 
-      <div className="lib-card-actions">
+      <div className="lib-card-foot">
+        <div className="lib-card-stats">
+          <span className="lib-card-stat" title={`${library.likesCount} curtidas`}>
+            <IconHeart /> {library.likesCount}
+          </span>
+          <span
+            className="lib-card-stat"
+            title={library.reviewsCount ? `Nota ${library.reviewsAvg.toFixed(1)} em ${library.reviewsCount} avaliações` : 'Sem avaliações'}
+          >
+            <IconStar /> {library.reviewsCount ? library.reviewsAvg.toFixed(1) : '—'}
+            {library.reviewsCount > 0 && <span className="lib-card-stat-sub">({library.reviewsCount})</span>}
+          </span>
+          <span className="lib-card-stat" title={`${library.importsCount} importações`}>
+            <IconDownload /> {library.importsCount}
+          </span>
+        </div>
         <button
-          className={`lib-card-like-btn ${library.liked ? 'active' : ''}`}
+          type="button"
+          className="lib-like"
           onClick={() => onLike?.(library)}
           title={library.liked ? 'Descurtir' : 'Curtir'}
+          aria-label={library.liked ? 'Descurtir' : 'Curtir'}
           aria-pressed={library.liked}
           disabled={!onLike || likeBusy}
         >
           <IconHeart />
         </button>
-        <button
-          className="btn btn-secondary btn-sm lib-card-import-btn"
-          onClick={() => setImporting(true)}
-          title="Importar para campanha"
-        >
+        <button type="button" className="btn btn-secondary btn-sm" onClick={() => setImporting(true)}>
           Importar
         </button>
       </div>
@@ -136,26 +142,25 @@ export function LibraryCard({
           preselectedCampaignId={preselectedCampaignId}
         />
       )}
-    </div>
+    </article>
   )
 }
 
-const COUNT_ENTRIES = [
-  { key: 'creatures', icon: <IconUsers />, label: 'criaturas' },
-  { key: 'items', icon: <IconBag />, label: 'itens' },
-  { key: 'spells', icon: <IconBolt />, label: 'magias' },
-  { key: 'maps', icon: <IconMap />, label: 'mapas' },
-] as const
-
 function ContentCounts({ counts }: { counts: NonNullable<Library['counts']> }) {
   const entries = COUNT_ENTRIES.filter((e) => counts[e.key] > 0)
-  if (!entries.length) return <span className="lib-card-system lib-card-system--generic">Vazia</span>
+  if (!entries.length) {
+    return (
+      <div className="lib-card-counts">
+        <span className="lib-card-count lib-card-count--empty">Sem conteúdo ainda</span>
+      </div>
+    )
+  }
   return (
     <div className="lib-card-counts">
       {entries.map((e) => (
-        <span key={e.key} className="lib-card-count-item" title={`${counts[e.key]} ${e.label}`}>
-          <span className="lib-card-count-icon">{e.icon}</span>
-          {counts[e.key]}
+        <span key={e.key} className="lib-card-count">
+          {e.icon}
+          {counts[e.key]} {counts[e.key] === 1 ? e.one : e.many}
         </span>
       ))}
     </div>

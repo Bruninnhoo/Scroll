@@ -1,6 +1,7 @@
 import { validateSchemaFields, type RpgSystem, type SchemaField } from '@scrollforge/shared'
 import type { ReactNode } from 'react'
 import type { SystemAdaptation } from '../../api/types'
+import { IconClose, IconPlus } from '../Icons'
 
 /** Adaptação em edição: o corpo enviado à API (a lista vai sempre inteira e substitui a anterior). */
 export type Adaptation = Omit<SystemAdaptation, 'id'>
@@ -39,7 +40,7 @@ export type BodyProps = {
   update: (patch: Partial<Adaptation>) => void
 }
 
-/** Um card de adaptação: cabeçalho (sistema fixo ou seletor + remover) e o corpo do tipo de conteúdo. */
+/** Uma adaptação: faixa com hairline, cabeçalho (sistema fixo ou seletor + remover) e o corpo do tipo de conteúdo. */
 export function AdaptationCard({
   adaptation,
   systems,
@@ -66,19 +67,17 @@ export function AdaptationCard({
   const options = systems.filter((s) => s.id === adaptation.systemId || !takenIds.includes(s.id))
 
   return (
-    <div style={{ background: 'var(--bg-card)', border: '1px solid var(--border-faint)', borderRadius: 6, padding: '1.25rem', marginBottom: '1rem' }}>
+    <section className="lib-adapt">
       {fixed ? (
-        <div style={{ marginBottom: '1rem' }}>
-          <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>Sistema</span>
-          <p style={{ margin: '0.15rem 0 0', fontWeight: 600, fontSize: '0.95rem', color: 'var(--text-primary)' }}>
-            {adaptation.systemName ?? system?.name}
-          </p>
+        <div className="lib-adapt-head">
+          <span className="lib-adapt-title">Mecânicas</span>
+          <span className="lib-adapt-system">{adaptation.systemName ?? system?.name}</span>
         </div>
       ) : (
-        <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center', marginBottom: '1rem' }}>
+        <div className="lib-adapt-head">
           <select
             className="form-input form-select"
-            style={{ flex: 1 }}
+            aria-label="Sistema da adaptação"
             value={adaptation.systemId ?? ''}
             onChange={(e) => {
               // Trocar de sistema zera `stats`: o schema muda.
@@ -86,11 +85,11 @@ export function AdaptationCard({
               onChange({ ...adaptation, systemId: next?.id ?? null, systemName: next?.name ?? null, stats: {} })
             }}
           >
-            <option value="">Selecione um sistema...</option>
+            <option value="">Selecione um sistema</option>
             {options.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
           </select>
-          <button type="button" className="lib-list-item-remove" onClick={onRemove} title="Remover adaptação" aria-label="Remover adaptação">
-            ✕
+          <button type="button" className="lib-icon-btn" onClick={onRemove} title="Remover adaptação" aria-label="Remover adaptação">
+            <IconClose />
           </button>
         </div>
       )}
@@ -103,11 +102,9 @@ export function AdaptationCard({
           update: (patch) => onChange({ ...adaptation, ...patch }),
         })
       ) : (
-        <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)', margin: 0 }}>
-          Selecione um sistema para configurar as mecânicas desta adaptação.
-        </p>
+        <p className="lib-adapt-hint">Escolha um sistema para preencher as mecânicas desta adaptação.</p>
       )}
-    </div>
+    </section>
   )
 }
 
@@ -145,14 +142,14 @@ export function ExtraAdaptations({ value, onChange, systems, librarySystemId, no
 
   if (!extras.length) {
     return (
-      <div style={{ textAlign: 'center', padding: '2.5rem 1.5rem', color: 'var(--text-muted)', border: '1px dashed var(--border-faint)', borderRadius: 6, marginBottom: '1rem' }}>
-        <p style={{ margin: '0 0 1.25rem', fontSize: '0.875em' }}>
+      <div className="lib-adapt-empty">
+        <p>
           {librarySystemId
-            ? `Nenhuma adaptação para outros sistemas. Adicione para tornar ${noun} compatível com múltiplos sistemas.`
-            : 'Sem vinculação de sistema. Adicione uma adaptação para configurar mecânicas de jogo.'}
+            ? `Nenhuma adaptação para outros sistemas. Adicione uma para tornar ${noun} compatível com mais de um sistema.`
+            : 'Esta biblioteca é genérica. Adicione uma adaptação para registrar as mecânicas de um sistema.'}
         </p>
         <button type="button" className="btn btn-secondary" onClick={add}>
-          + Adicionar Adaptação de Sistema
+          <IconPlus /> Adicionar adaptação
         </button>
       </div>
     )
@@ -171,8 +168,8 @@ export function ExtraAdaptations({ value, onChange, systems, librarySystemId, no
           onRemove={() => onChange(value.filter((_, j) => j !== i))}
         />
       ))}
-      <button type="button" className="btn btn-ghost" onClick={add}>
-        + Adicionar Adaptação
+      <button type="button" className="btn btn-ghost btn-sm lib-adapt-add" onClick={add}>
+        <IconPlus /> Adicionar adaptação
       </button>
     </>
   )

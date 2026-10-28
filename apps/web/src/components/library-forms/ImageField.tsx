@@ -4,6 +4,7 @@ import Cropper, { type Area } from 'react-easy-crop'
 import type { z } from 'zod'
 import { uploadImage } from '../../api/endpoints'
 import { useToast } from '../../toast'
+import { IconCamera, IconClose } from '../Icons'
 import { Modal } from '../Modal'
 
 /** Imagem em edição: arquivo local ainda não enviado e/ou URL de preview (null = sem imagem). */
@@ -30,25 +31,25 @@ async function cropToFile(src: string, area: Area, size: number) {
   return new File([blob], 'art.jpg', { type: 'image/jpeg' })
 }
 
-/** Upload com preview, trocar e remover; com `crop`, passa antes por um recorte 1:1. */
+/** Zona de upload (`.lib-drop`) com preview, trocar e remover; com `crop`, passa antes por um recorte 1:1. */
 export function ImageField({
   value,
   onChange,
   maxMb = 10,
   crop,
   className,
-  imgClassName,
   overlayText,
   empty,
+  label,
 }: {
   value: PendingImage
   onChange: (next: PendingImage) => void
   maxMb?: number
   crop?: number
   className: string
-  imgClassName: string
   overlayText: string
   empty: ReactNode
+  label: string
 }) {
   const toast = useToast()
   const fileRef = useRef<HTMLInputElement>(null)
@@ -87,28 +88,34 @@ export function ImageField({
   return (
     <>
       <input ref={fileRef} type="file" accept={ACCEPT} style={{ display: 'none' }} onChange={pick} />
-      <div className={className} 
+      <div
+        className={`lib-drop ${className}${value.url ? ' lib-drop--filled' : ''}`}
         onClick={() => fileRef.current?.click()}
-        onKeyDown={(e) => e.key === 'Enter' && fileRef.current?.click()}
+        onKeyDown={(e) => {
+          if (e.key !== 'Enter' && e.key !== ' ') return
+          e.preventDefault()
+          fileRef.current?.click()
+        }}
         role="button"
         tabIndex={0}
+        aria-label={value.url ? overlayText : label}
       >
         {value.url ? (
           <>
-            <img src={value.url} alt="" className={imgClassName} />
-            <div className="lib-thumb-overlay">
-              <span className="lib-thumb-overlay-text">{overlayText}</span>
+            <img src={value.url} alt="" />
+            <div className="lib-drop-overlay">
+              <IconCamera /> {overlayText}
             </div>
             <button
               type="button"
-              className="lib-thumb-remove"
+              className="lib-drop-remove"
               aria-label="Remover imagem"
               onClick={(e) => {
                 e.stopPropagation()
                 onChange({ file: null, url: null })
               }}
             >
-              ×
+              <IconClose />
             </button>
           </>
         ) : (
@@ -118,12 +125,12 @@ export function ImageField({
 
       {cropSrc && crop && (
         <Modal onClose={closeCrop} className="crop-modal-backdrop">
-          <div className="crop-modal">
+          <div className="crop-modal crop-modal--icon">
             <div className="crop-modal-header">
-              <span className="crop-modal-title">Enquadrar Arte</span>
+              <span className="crop-modal-title">Enquadrar arte</span>
               <span className="crop-modal-res">{crop} × {crop} px · proporção 1:1</span>
             </div>
-            <div className="crop-modal-canvas-area" style={{ aspectRatio: '1 / 1' }}>
+            <div className="crop-modal-canvas-area crop-modal-canvas-area--icon">
               <Cropper
                 image={cropSrc}
                 crop={pos}
@@ -134,7 +141,7 @@ export function ImageField({
                 onCropComplete={(_, px) => setArea(px)}
               />
             </div>
-            <div className="crop-modal-controls">
+            <div className="crop-modal-controls crop-modal-controls--icon">
               <label className="crop-zoom-label">
                 Zoom
                 <input type="range" min={1} max={3} step={0.01} value={zoom} onChange={(e) => setZoom(Number(e.target.value))} className="crop-zoom-slider" />
@@ -148,5 +155,16 @@ export function ImageField({
         </Modal>
       )}
     </>
+  )
+}
+
+/** Conteúdo vazio padrão de uma zona de upload. */
+export function DropEmpty({ icon, label, sub }: { icon: ReactNode; label: string; sub?: string }) {
+  return (
+    <div className="lib-drop-empty">
+      <span className="lib-drop-icon">{icon}</span>
+      <span className="lib-drop-label">{label}</span>
+      {sub && <span className="lib-drop-sub">{sub}</span>}
+    </div>
   )
 }

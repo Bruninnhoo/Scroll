@@ -7,6 +7,7 @@ import { errorMessage, fieldErrors } from '../../api/client'
 import { contentApi, librariesApi } from '../../api/endpoints'
 import { useRpgSystems } from '../../hooks/useRpgSystems'
 import { useToast } from '../../toast'
+import { IconArrowRight } from '../Icons'
 
 const LABELS = {
   creature: { section: 'Criaturas', noun: 'Criatura', a: 'a' },
@@ -74,7 +75,49 @@ export type ContentFormCtx<T extends ContentType> = ReturnType<typeof useContent
 
 type Tab = { key: string; label: string; count?: number }
 
-/** Breadcrumb, título, abas e rodapé — o markup que os quatro formulários repetiam. */
+/**
+ * Barra fixa sob a navbar: voltar + título à esquerda, Cancelar/Salvar à direita.
+ * O botão de salvar aciona o `<form id={formId}>` de fora dele.
+ */
+export function FormBar({
+  back,
+  backLabel,
+  title,
+  formId,
+  submitLabel,
+  pending,
+}: {
+  back: string
+  backLabel: string
+  title: string
+  formId: string
+  submitLabel: string
+  pending: boolean
+}) {
+  return (
+    <div className="lib-form-bar">
+      <div className="lib-form-bar-left">
+        <Link to={back} className="btn btn-ghost btn-sm" title={backLabel}>
+          <span className="icon-flip">
+            <IconArrowRight />
+          </span>
+          {backLabel}
+        </Link>
+        <h1 className="lib-form-bar-title">{title}</h1>
+      </div>
+      <div className="lib-form-bar-actions">
+        <Link to={back} className="btn btn-ghost">
+          Cancelar
+        </Link>
+        <button type="submit" form={formId} className="btn btn-primary" disabled={pending}>
+          {pending ? 'Salvando...' : submitLabel}
+        </button>
+      </div>
+    </div>
+  )
+}
+
+/** Barra, prancha e abas — o markup que os quatro formulários repetiam. */
 export function ContentFormShell({
   ctx,
   onSubmit,
@@ -91,7 +134,7 @@ export function ContentFormShell({
   children: ReactNode
 }) {
   const l = LABELS[ctx.type]
-  const title = ctx.isEdit ? `Editar ${l.noun}` : `Nov${l.a} ${l.noun}`
+  const title = ctx.isEdit ? `Editar ${l.noun.toLowerCase()}` : `Nov${l.a} ${l.noun.toLowerCase()}`
   const submit = (e: FormEvent) => {
     e.preventDefault()
     onSubmit()
@@ -100,40 +143,30 @@ export function ContentFormShell({
   return (
     <div className="lib-page">
       <div className="container">
-        <div className="lib-breadcrumb">
-          <Link to="/library">Biblioteca</Link>
-          <span>›</span>
-          <Link to={`/library/${ctx.libraryId}`}>{ctx.library?.name ?? 'Biblioteca'}</Link>
-          <span>›</span>
-          <span>{l.section}</span>
-          <span>›</span>
-          <span>{ctx.isEdit ? 'Editar' : title}</span>
-        </div>
+        <FormBar
+          back={`/library/${ctx.libraryId}`}
+          backLabel={ctx.library?.name ?? 'Biblioteca'}
+          title={title}
+          formId="lib-content-form"
+          submitLabel={ctx.isEdit ? 'Salvar alterações' : `Criar ${l.noun.toLowerCase()}`}
+          pending={ctx.save.isPending}
+        />
 
-        <div className="lib-form-header">
-          <h1 className="chars-title">{title}</h1>
-        </div>
-
-        <form onSubmit={submit} className="lib-form">
+        <form id="lib-content-form" onSubmit={submit} className="lib-form" noValidate>
           {tabs && (
             <div className="lib-form-tabs">
-              {tabs.map((t) => (
-                <button key={t.key} type="button" className={`lib-form-tab ${tab === t.key ? 'active' : ''}`} onClick={() => onTab?.(t.key)}>
-                  {t.label}
-                  {!!t.count && <span style={{ marginLeft: '0.4rem', opacity: 0.65, fontSize: '0.8em' }}>({t.count})</span>}
-                </button>
-              ))}
+              <div className="tabs" role="tablist">
+                {tabs.map((t) => (
+                  <button key={t.key} type="button" role="tab" aria-selected={tab === t.key} className="tab" onClick={() => onTab?.(t.key)}>
+                    {t.label}
+                    {!!t.count && <span className="lib-tab-count">{t.count}</span>}
+                  </button>
+                ))}
+              </div>
             </div>
           )}
 
           <div className="lib-form-body">{children}</div>
-
-          <div className="lib-form-footer">
-            <Link to={`/library/${ctx.libraryId}`} className="btn btn-ghost">Cancelar</Link>
-            <button type="submit" className="btn btn-primary" disabled={ctx.save.isPending}>
-              {ctx.save.isPending ? 'Salvando...' : ctx.isEdit ? 'Salvar Alterações' : `Criar ${l.noun}`}
-            </button>
-          </div>
         </form>
       </div>
     </div>
