@@ -1,4 +1,4 @@
-import type { Campaign, CampaignMember, User } from '@prisma/client'
+import type { Campaign, CampaignMember, Session, User } from '@prisma/client'
 import { randomInt } from 'node:crypto'
 import { AppError } from '../../lib/errors.js'
 import { prisma } from '../../lib/prisma.js'
@@ -51,6 +51,15 @@ export function assertWritable(access: CampaignAccess) {
 type CampaignRow = Campaign & {
   system?: { name: string } | null
   members?: (CampaignMember & { user?: User | null })[]
+  sessions?: Session[]
+}
+
+/** Sessão em andamento; senão a agendada mais próxima (sem data por último). */
+export function pickNextSession(sessions: Session[]) {
+  const active = sessions.find((s) => s.status === 'active')
+  if (active) return active
+  const at = (s: Session) => s.scheduledAt?.getTime() ?? Infinity
+  return [...sessions].filter((s) => s.status === 'scheduled').sort((a, b) => at(a) - at(b) || a.sessionNumber - b.sessionNumber)[0] ?? null
 }
 
 /**
@@ -79,6 +88,20 @@ export async function toCampaignJson(campaign: CampaignRow, userId: string, deta
     isOwner,
     createdAt: campaign.createdAt,
     updatedAt: campaign.updatedAt,
+  }
+
+  // Só a lista inclui sessões: o início e os cards mostram a mesa, não contagens.
+  if (campaign.sessions) {
+    const next = pickNextSession(campaign.sessions)
+    json.nextSession = next
+      ? { id: next.id, sessionNumber: next.sessionNumber, title: next.title, status: next.status, scheduledAt: next.scheduledAt }
+      : null
+    json.players = await Promise.all(
+      members
+        .filter((m) => m.role === 'player')
+        .slice(0, 6)
+        .map(async (m) => ({ id: m.userId, username: m.user?.username ?? null, avatarUrl: await presignGet(m.user?.avatarKey) })),
+    )
   }
 
   if (detail) {

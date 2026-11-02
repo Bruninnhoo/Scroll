@@ -4,7 +4,8 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
 import { errorMessage } from '../api/client'
 import { campaignsApi, charactersApi, sessionsApi } from '../api/endpoints'
-import type { Campaign, CampaignImport, Session } from '../api/types'
+import type { Campaign, CampaignCharacter, CampaignImport, Session } from '../api/types'
+import { seatsLabel } from '../components/campaign/CampaignCard'
 import { Avatar, CampaignHeader, Facepile } from '../components/campaign/CampaignHero'
 import { AddCharModal } from '../components/campaign/CharacterModals'
 import { CharactersSection, NoCharacter } from '../components/campaign/CharactersSection'
@@ -14,7 +15,7 @@ import { JournalPanel } from '../components/campaign/JournalPanel'
 import { MyCharacterTab } from '../components/campaign/MyCharacterTab'
 import { SessionsSection } from '../components/campaign/SessionsSection'
 import { TypedImportsTab } from '../components/campaign/TypedImportsTab'
-import { IconArrowRight, IconClaw, IconSpell, IconSword, IconCalendar, IconEdit, IconGrid, IconInfo, IconLibrary, IconLogout, IconMap, IconSheet, IconTrash, IconUsers } from '../components/Icons'
+import { IconArrowRight, IconClaw, IconSpell, IconSword, IconCalendar, IconEdit, IconGrid, IconInfo, IconLibrary, IconLogout, IconMap, IconTrash, IconUsers } from '../components/Icons'
 import { Modal } from '../components/Modal'
 import { markRecent } from '../recent'
 import { useToast } from '../toast'
@@ -80,16 +81,22 @@ function LivePanel({ campaign, readOnly, sessions }: { campaign: Campaign; readO
           <IconCalendar />
         </span>
         <div className="camp-live-text">
-          <strong>Próxima sessão{next.scheduledAt ? `: ${fmtDate(next.scheduledAt)}` : ' sem data'}</strong>
-          <span>
-            Sessão {next.sessionNumber}
-            {next.title && ` · ${next.title}`}
-          </span>
+          <strong>
+            {next.scheduledAt ? `Sessão ${next.sessionNumber}: ${fmtDate(next.scheduledAt)}` : `Sessão ${next.sessionNumber} ainda sem dia`}
+          </strong>
+          <span>{next.title ?? 'Sem título'}</span>
         </div>
         {campaign.isOwner && (
-          <Link to={board(next)} className="btn btn-secondary">
-            <IconMap /> Preparar
-          </Link>
+          <div className="camp-live-actions">
+            {!next.scheduledAt && (
+              <Link to={`/campaigns/${campaign.id}/sessoes`} className="btn btn-ghost">
+                Marcar dia
+              </Link>
+            )}
+            <Link to={board(next)} className="btn btn-secondary">
+              <IconMap /> Preparar mapa
+            </Link>
+          </div>
         )}
       </div>
     )
@@ -112,62 +119,93 @@ function LivePanel({ campaign, readOnly, sessions }: { campaign: Campaign; readO
   )
 }
 
-/** Visão geral do Mestre: cards que levam às seções. */
-function Overview({ campaign, imports, sessions, charCount }: { campaign: Campaign; imports: CampaignImport[]; sessions: Session[] | undefined; charCount: number }) {
+/** Visão geral do Mestre: a mesa da próxima sessão (quem joga, com que ficha, em que mapa) e o que aconteceu da última vez. */
+function Overview({ campaign, imports, sessions, characters }: { campaign: Campaign; imports: CampaignImport[]; sessions: Session[] | undefined; characters: CampaignCharacter[] }) {
   const base = `/campaigns/${campaign.id}`
   const players = (campaign.members ?? []).filter((m) => m.role === 'player')
-  const ended = sessions?.filter((s) => s.status === 'ended').length ?? 0
-  const libraries = new Set(imports.map((i) => i.libraryId).filter(Boolean)).size
-  const countOf = (type: ContentType) => imports.filter((i) => i.contentType === type).length
+  const charByOwner = new Map(characters.map((c) => [c.ownerId, c]))
+  const free = campaign.maxPlayers != null ? Math.max(0, campaign.maxPlayers - players.length) : 0
+  const maps = imports.filter((i) => i.contentType === 'map')
+  const last = sessions?.filter((s) => s.status === 'ended').sort((a, b) => b.sessionNumber - a.sessionNumber)[0]
 
   return (
     <div className="camp-overview">
       {campaign.description && <p className="camp-overview-desc">{campaign.description}</p>}
-      <div className="camp-overview-grid">
-        <Link to={`${base}/jogadores`} className="camp-ov-card">
-          <span className="camp-ov-title">
-            <IconUsers /> Jogadores
-          </span>
-          <Facepile members={players} maxPlayers={campaign.maxPlayers} />
-          <span className="camp-ov-foot">
-            {charCount} {charCount === 1 ? 'ficha vinculada' : 'fichas vinculadas'} <IconArrowRight />
-          </span>
+
+      <section className="camp-ov-block" aria-labelledby="camp-ov-table">
+        <header className="camp-ov-head">
+          <h2 id="camp-ov-table">À mesa</h2>
+          <span>{seatsLabel(players.length, campaign.maxPlayers)}</span>
+        </header>
+        {players.length === 0 && free === 0 ? (
+          <p className="camp-ov-empty">Ninguém na mesa ainda. Passe o código da mesa para os jogadores entrarem.</p>
+        ) : (
+          <ul className="camp-seats">
+            {players.map((m) => {
+              const ch = charByOwner.get(m.id)
+              return (
+                <li key={m.id} className="camp-seat">
+                  <span className="camp-seat-portrait">
+                    {ch?.portraitUrl ? <img src={ch.portraitUrl} alt="" /> : <Avatar url={m.avatarUrl} name={m.username} />}
+                  </span>
+                  <span className="camp-seat-body">
+                    <strong>{ch ? ch.characterDisplayName : 'Sem ficha'}</strong>
+                    <span>
+                      {m.username}
+                      {ch?.maxHp != null && ` · PV ${ch.currentHp ?? ch.maxHp}/${ch.maxHp}`}
+                    </span>
+                  </span>
+                </li>
+              )
+            })}
+            {Array.from({ length: Math.min(free, 4) }, (_, i) => (
+              <li key={`free-${i}`} className="camp-seat is-free">
+                <span className="camp-seat-portrait">+</span>
+                <span className="camp-seat-body">
+                  <strong>Cadeira livre</strong>
+                  <span>Passe o código da mesa</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        )}
+        <Link to={`${base}/jogadores`} className="camp-ov-link">
+          Fichas e jogadores <IconArrowRight />
         </Link>
-        <Link to={`${base}/sessoes`} className="camp-ov-card">
-          <span className="camp-ov-title">
-            <IconCalendar /> Sessões
-          </span>
-          <span className="camp-ov-big">{sessions?.length ?? '–'}</span>
-          <span className="camp-ov-foot">
-            {ended} {ended === 1 ? 'encerrada' : 'encerradas'} <IconArrowRight />
-          </span>
-        </Link>
-        <div className="camp-ov-card camp-ov-acervo">
-          <span className="camp-ov-title">
-            <IconSheet /> Acervo da campanha
-          </span>
-          <ul className="camp-ov-acervo-list">
-            {TYPED.map((t) => (
-              <li key={t.section}>
-                <Link to={`${base}/${t.section}`}>
-                  {t.icon}
-                  <span>{t.label}</span>
-                  <strong>{countOf(t.type)}</strong>
+      </section>
+
+      <section className="camp-ov-block" aria-labelledby="camp-ov-maps">
+        <header className="camp-ov-head">
+          <h2 id="camp-ov-maps">Mapas prontos</h2>
+          {maps.length > 0 && <span>{maps.length}</span>}
+        </header>
+        {maps.length > 0 ? (
+          <ul className="camp-maps">
+            {maps.slice(0, 4).map((m) => (
+              <li key={m.id}>
+                <Link to={`${base}/mapas`} className="camp-map">
+                  {m.thumbnailUrl || m.imageUrl ? <img src={m.thumbnailUrl ?? m.imageUrl ?? ''} alt="" /> : <IconMap />}
+                  <span>{m.customName ?? m.name}</span>
                 </Link>
               </li>
             ))}
           </ul>
-        </div>
-        <Link to={`${base}/biblioteca`} className="camp-ov-card">
-          <span className="camp-ov-title">
-            <IconLibrary /> Bibliotecas
-          </span>
-          <span className="camp-ov-big">{libraries}</span>
-          <span className="camp-ov-foot">
-            {libraries === 1 ? 'importada' : 'importadas'} · importar mais <IconArrowRight />
-          </span>
-        </Link>
-      </div>
+        ) : (
+          <p className="camp-ov-empty">
+            Nenhum mapa ainda. <Link to={`${base}/biblioteca`}>Importar da biblioteca</Link>
+          </p>
+        )}
+      </section>
+
+      {last?.summary && (
+        <section className="camp-ov-block camp-ov-recap" aria-labelledby="camp-ov-recap">
+          <header className="camp-ov-head">
+            <h2 id="camp-ov-recap">Da última vez</h2>
+            <span>Sessão {last.sessionNumber}</span>
+          </header>
+          <p>{last.summary}</p>
+        </section>
+      )}
     </div>
   )
 }
@@ -323,7 +361,7 @@ export function CampaignDetail() {
               ))}
             </nav>
             <main key={gmSection} className="camp-content">
-              {gmSection === 'geral' && <Overview campaign={campaign} imports={imports} sessions={sessions.data} charCount={charList.length} />}
+              {gmSection === 'geral' && <Overview campaign={campaign} imports={imports} sessions={sessions.data} characters={charList} />}
               {gmSection === 'jogadores' && (
                 <CharactersSection campaign={campaign} characters={charList} imports={imports} loading={characters.isPending} readOnly={readOnly} onAdd={() => setShowAddChar(true)} />
               )}

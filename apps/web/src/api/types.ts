@@ -65,6 +65,9 @@ export interface Campaign {
   isOwner: boolean
   createdAt: ISODate
   updatedAt: ISODate
+  // só na lista: o início e os cards mostram a mesa
+  nextSession?: { id: string; sessionNumber: number; title: string | null; status: SessionStatus; scheduledAt: ISODate | null } | null
+  players?: { id: string; username: string | null; avatarUrl: string | null }[]
   // só no detalhe
   members?: CampaignMemberJson[]
   owner?: { id: string; username: string; avatarUrl: string | null } | null

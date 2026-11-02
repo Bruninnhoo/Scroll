@@ -146,6 +146,16 @@ describe.skipIf(!dbUp)('fichas, campanhas e personagens', () => {
 
     const lista = await req('GET', '/campaigns', token)
     expect(lista.json().map((c: { id: string }) => c.id)).toContain(campanha.id)
+    expect(lista.json()[0]).toMatchObject({ nextSession: null, players: [] })
+
+    // A lista traz a próxima sessão: a agendada com data vem antes da sem data.
+    await prisma.session.createMany({
+      data: [
+        { campaignId: campanha.id, sessionNumber: 1, title: 'Sem data' },
+        { campaignId: campanha.id, sessionNumber: 2, title: 'Sábado', scheduledAt: new Date(Date.now() + 864e5) },
+      ],
+    })
+    expect((await req('GET', '/campaigns', token)).json()[0].nextSession).toMatchObject({ sessionNumber: 2, title: 'Sábado' })
 
     // RN-04: arquivada só aparece com includeArchived=true.
     await req('PATCH', `/campaigns/${campanha.id}`, token, { status: 'archived' })

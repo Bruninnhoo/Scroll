@@ -8,7 +8,8 @@
 /* Cabeçalho: saudação + numerais + ações */
 .dash-head {
   display: flex;
-  align-items: flex-end;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
   gap: 1.5rem;
   margin-bottom: 1.25rem;
@@ -20,7 +21,7 @@
 }
 
 .dash-title {
-  margin-top: 0.3rem;
+  margin: 0 0 1rem;
   font-family: var(--font-display);
   font-weight: 800;
   font-size: clamp(1.9rem, 3.6vw, 2.8rem);
@@ -583,11 +584,63 @@
     grid-template-columns: 1fr;
   }
 
-  .dash-head-actions {
-    flex-direction: column;
+  /* Ações em linha compacta: a Próxima mesa precisa aparecer sem rolar */
+  .dash-head-actions .btn {
+    flex: 1 1 auto;
+    padding: 0.5rem 0.8rem;
+    font-size: var(--fs-label);
   }
+}
 
-  .dash-stats {
-    gap: 0.35rem 1.25rem;
+/* "Próxima mesa": a sessão que vem aí, com quem joga e o próximo passo */
+.dash-next {
+  min-height: 17rem;
+}
+
+a.dash-hero-name:hover {
+  color: var(--primary-bright);
+}
+
+.dash-next-when {
+  font-size: var(--fs-lead);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.dash-next-when span {
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+.dash-next-table {
+  display: inline-flex;
+  align-items: center;
+}
+
+.dash-next-table .facepile-avatar {
+  width: 2rem;
+  height: 2rem;
+  margin-right: -0.45rem;
+  border: 2px solid var(--bg-void);
+}
+
+.dash-next-table .dash-time {
+  margin-left: 0.9rem;
+}
+
+.dash-next-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.dash-chip-live {
+  background: var(--accent-soft);
+  color: var(--accent-bright);
+}
+
+@media (max-width: 760px) {
+  .dash-head-actions {
+    flex-wrap: wrap;
   }
 }

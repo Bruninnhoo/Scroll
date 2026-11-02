@@ -1,10 +1,16 @@
+import type { Prisma } from '@prisma/client'
 import { CampaignInput, CampaignUpdate, JoinCampaignInput } from '@scrollforge/shared'
 import type { FastifyPluginAsync } from 'fastify'
 import { AppError } from '../../lib/errors.js'
 import { prisma } from '../../lib/prisma.js'
 import { assertGM, generateInviteCode, loadAccess, toCampaignJson } from './service.js'
 
-const LIST_INCLUDE = { system: true, members: { include: { user: true } } }
+// Lista leva a próxima sessão e os jogadores para o início e os cards mostrarem a mesa, não contagens.
+const LIST_INCLUDE = {
+  system: true,
+  members: { include: { user: true }, orderBy: { joinedAt: 'asc' } },
+  sessions: { where: { status: { in: ['active', 'scheduled'] } }, orderBy: { sessionNumber: 'asc' } },
+} satisfies Prisma.CampaignInclude
 
 const campaignsRoutes: FastifyPluginAsync = async (app) => {
   app.addHook('preHandler', app.requireUser)

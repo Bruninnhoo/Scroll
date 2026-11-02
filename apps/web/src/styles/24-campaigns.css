@@ -1586,3 +1586,247 @@ a.camp-ov-card:hover .camp-ov-foot svg {
     flex-direction: column;
   }
 }
+
+/* Visão geral: a mesa, os mapas e a última sessão (conteúdo, não contagens) */
+.camp-ov-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 1.15rem 1.25rem 1.25rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+}
+
+.camp-ov-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.camp-ov-head h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-title);
+  color: var(--text-bright);
+}
+
+.camp-ov-head span {
+  font-size: var(--fs-label);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.camp-ov-empty {
+  font-size: var(--fs-ui);
+  color: var(--text-muted);
+}
+
+.camp-seats {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+  gap: 0.6rem;
+  list-style: none;
+}
+
+.camp-seat {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+  padding: 0.6rem 0.7rem;
+  background: var(--bg-input);
+  border: 1px solid var(--border-faint);
+  border-radius: var(--radius-md);
+}
+
+.camp-seat-portrait {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--primary-soft);
+  color: var(--primary-bright);
+  font-weight: 700;
+  font-size: var(--fs-label);
+}
+
+.camp-seat-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.camp-seat-body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.camp-seat-body strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+  color: var(--text-bright);
+}
+
+.camp-seat-body span {
+  font-size: var(--fs-label);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.camp-seat.is-free {
+  background: none;
+  border-style: dashed;
+  border-color: var(--border-default);
+}
+
+.camp-seat.is-free .camp-seat-portrait {
+  background: none;
+  border: 1px dashed var(--border-strong);
+  color: var(--text-muted);
+  font-size: var(--fs-title);
+}
+
+.camp-seat.is-free strong {
+  color: var(--text-secondary);
+}
+
+.camp-ov-link {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: var(--fs-label);
+  font-weight: 600;
+}
+
+.camp-ov-link svg {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+.camp-maps {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+  gap: 0.6rem;
+  list-style: none;
+}
+
+.camp-map {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: url('/assets/patterns/hex-grid.svg') var(--bg-input);
+  color: var(--text-muted);
+}
+
+.camp-map img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--t-slow);
+}
+
+.camp-map:hover img {
+  transform: scale(1.04);
+}
+
+.camp-map span {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 1.5rem 0.65rem 0.5rem;
+  background: linear-gradient(to top, rgba(12, 11, 10, 0.88), transparent);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--fs-label);
+  font-weight: 600;
+  color: var(--text-bright);
+}
+
+.camp-ov-recap p {
+  max-width: 68ch;
+  font-size: var(--fs-ui);
+  line-height: 1.65;
+  color: var(--text-secondary);
+  white-space: pre-wrap;
+}
+
+.camp-live-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+
+/* Card de campanha: sessão e rostos */
+.camp-tag-text {
+  font-size: var(--fs-micro);
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.camp-card-next {
+  font-size: var(--fs-label);
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.camp-card-next.is-live {
+  color: var(--accent-bright);
+}
+
+.camp-card-faces {
+  display: inline-flex;
+  margin-right: 0.25rem;
+}
+
+.camp-card-faces .facepile-avatar {
+  width: 1.6rem;
+  height: 1.6rem;
+  margin-right: -0.4rem;
+  border: 2px solid var(--bg-surface);
+  font-size: 0.6rem;
+}
+
+.camp-card-foot .camp-chip:last-child {
+  margin-left: auto;
+}
+
+@media (max-width: 900px) {
+  /* A trilha de seções rola: o esmaecido na borda mostra que há mais */
+  .camp-nav {
+    mask-image: linear-gradient(to right, #000 85%, transparent);
+  }
+}
+
+@media (max-width: 560px) {
+  .camp-live-actions {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .camp-live-actions .btn {
+    flex: 1;
+  }
+}
+
+@media (max-width: 560px) {
+  /* Uma cadeira livre basta para dizer que há vaga */
+  .camp-seat.is-free ~ .camp-seat.is-free {
+    display: none;
+  }
+}

@@ -2,16 +2,12 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import type { Campaign, CampaignMemberJson } from '../../api/types'
 import { IconArrowRight, IconCopy, IconEye, IconEyeOff } from '../Icons'
-import { CampaignCover, StatusChip } from './CampaignCard'
+import { Avatar, CampaignCover, seatsLabel, StatusChip } from './CampaignCard'
+
+export { Avatar }
 
 const INVITE_VISIBLE_KEY = 'camp_invite_visible'
 const MAX_VISIBLE = 5
-
-const initials = (name: string | null) => (name || '?').slice(0, 2).toUpperCase()
-
-export function Avatar({ url, name }: { url: string | null; name: string | null }) {
-  return url ? <img src={url} alt="" /> : <span>{initials(name)}</span>
-}
 
 /** Jogadores (sem o Mestre) em pilha, com vagas fantasmas quando há limite. */
 export function Facepile({ members, maxPlayers }: { members: CampaignMemberJson[]; maxPlayers: number | null }) {
@@ -20,7 +16,7 @@ export function Facepile({ members, maxPlayers }: { members: CampaignMemberJson[
   const visible = members.slice(0, overflow > 0 ? MAX_VISIBLE - 1 : MAX_VISIBLE)
   const ghostCount = maxPlayers !== null ? Math.max(0, Math.min(maxPlayers - count, MAX_VISIBLE - visible.length - (overflow > 0 ? 1 : 0))) : 0
   const isFull = maxPlayers !== null && count >= maxPlayers
-  const capacity = maxPlayers !== null ? (isFull ? 'Mesa lotada' : `${count} de ${maxPlayers} vagas`) : `${count} jogador${count !== 1 ? 'es' : ''}`
+  const capacity = seatsLabel(count, maxPlayers)
 
   return (
     <div className="facepile-wrap">
@@ -47,7 +43,7 @@ export function Facepile({ members, maxPlayers }: { members: CampaignMemberJson[
           </div>
         )}
         {Array.from({ length: ghostCount }, (_, i) => (
-          <div key={i} className="facepile-avatar facepile-avatar--ghost" title="Vaga disponível">
+          <div key={i} className="facepile-avatar facepile-avatar--ghost" title="Cadeira livre">
             <span>+</span>
           </div>
         ))}

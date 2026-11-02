@@ -2,9 +2,9 @@ import { useQuery } from '@tanstack/react-query'
 import { Link } from 'react-router-dom'
 import { campaignsApi, templatesApi } from '../api/endpoints'
 import type { Campaign, CharacterTemplate } from '../api/types'
-import { useUser } from '../auth'
 import { initials } from '../components/characters/initials'
-import { IconArrowRight, IconKey, IconLibrary, IconPlus, IconSheet, IconUser, IconUsers } from '../components/Icons'
+import { Avatar, nextSessionLabel, seatsLabel } from '../components/campaign/CampaignCard'
+import { IconArrowRight, IconGrid, IconKey, IconPlus, IconSheet, IconUsers } from '../components/Icons'
 import { recentIndex } from '../recent'
 
 const STATUS_LABEL: Record<Campaign['status'], string> = {
@@ -29,10 +29,6 @@ function timeAgo(ms: number) {
   return 'agora há pouco'
 }
 
-function greeting() {
-  const h = new Date().getHours()
-  return h < 6 ? 'Boa madrugada' : h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite'
-}
 
 const today = () =>
   new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' })
@@ -45,17 +41,16 @@ function lastSeen<T extends { id: string; updatedAt: string }>(items: T[], seen:
 }
 
 export function Dashboard() {
-  const user = useUser()
   const campaigns = useQuery({ queryKey: ['campaigns'], queryFn: () => campaignsApi.list() })
   const templates = useQuery({ queryKey: ['templates'], queryFn: templatesApi.list })
 
   const recentCampaigns = lastSeen(campaigns.data ?? [], recentIndex('campaign'))
   const recentTemplates = lastSeen(templates.data ?? [], recentIndex('template'))
 
-  const owned = campaigns.data?.filter((c) => c.isOwner).length ?? 0
-  const joined = (campaigns.data?.length ?? 0) - owned
-  const sheets = templates.data?.length ?? 0
-  const loaded = campaigns.isSuccess && templates.isSuccess
+  // "Próxima mesa": sessão em andamento primeiro, depois a agendada mais cedo, depois as sem dia.
+  const rank = (c: Campaign) =>
+    !c.nextSession ? Infinity : c.nextSession.status === 'active' ? -Infinity : c.nextSession.scheduledAt ? Date.parse(c.nextSession.scheduledAt) : Number.MAX_SAFE_INTEGER
+  const nextTable = [...(campaigns.data ?? [])].filter((c) => c.nextSession && c.status !== 'finished').sort((a, b) => rank(a) - rank(b))[0]
 
   // "Continuar": o item mais recente entre campanhas e fichas.
   const top = [
@@ -64,60 +59,57 @@ export function Dashboard() {
   ]
     .filter(Boolean)
     .sort((a, b) => b!.at - a!.at)[0]
+  // Com "Próxima mesa" no topo, "Continuar" só aparece se for uma ficha.
+  const showContinue = top && (!nextTable || top.kind === 'template')
   // O item em 'Continuar' sai da lista; se era o único, a seção some em vez de ficar vazia.
-  const campList = recentCampaigns.slice(top?.kind === 'campaign' ? 1 : 0, 5)
-  const sheetList = recentTemplates.slice(top?.kind === 'template' ? 1 : 0, 5)
+  const campList = nextTable
+    ? recentCampaigns.filter(({ item }) => item.id !== nextTable.id).slice(0, 4)
+    : recentCampaigns.slice(top?.kind === 'campaign' ? 1 : 0, 5)
+  const sheetList = recentTemplates.slice(showContinue && top?.kind === 'template' ? 1 : 0, 5)
 
   return (
     <div className="dash">
       <div className="container">
         <header className="dash-head">
-          <div>
-            <p className="dash-date">{today()}</p>
-            <h1 className="dash-title">
-              {greeting()}, <span>{user.username}</span>.
-            </h1>
-            <dl className="dash-stats" aria-live="polite">
-              <Stat n={owned} label={owned === 1 ? 'campanha mestrada' : 'campanhas mestradas'} loaded={loaded} />
-              <Stat n={joined} label={joined === 1 ? 'mesa como jogador' : 'mesas como jogador'} loaded={loaded} />
-              <Stat n={sheets} label={sheets === 1 ? 'ficha' : 'fichas'} loaded={loaded} />
-            </dl>
-          </div>
+          <p className="dash-date">{today()}</p>
           <div className="dash-head-actions">
-            <Link to="/campaigns/new" className="btn btn-primary">
+            <Link to="/campaigns/new" className="btn btn-secondary">
               <IconPlus /> Nova campanha
             </Link>
             <Link to="/characters/new" className="btn btn-secondary">
               <IconPlus /> Nova ficha
             </Link>
+            <Link to="/campaigns?join" className="btn btn-ghost">
+              <IconKey /> Entrar com código
+            </Link>
           </div>
         </header>
 
-        <nav className="dash-shortcuts" aria-label="Atalhos">
-          <Link to="/library" className="dash-shortcut dash-shortcut-library">
-            <IconLibrary /> Biblioteca
-          </Link>
-          <Link to="/campaigns?join" className="dash-shortcut">
-            <IconKey /> Entrar com código
-          </Link>
-          <Link to="/profile" className="dash-shortcut">
-            <span className="dash-avatar">
-              {user.avatarUrl ? <img src={user.avatarUrl} alt="" /> : <IconUser />}
-            </span>
-            Perfil
-          </Link>
-        </nav>
-
         <div className="dash-main">
-          {top && (
+          {nextTable && (
+            <section className="dash-continue" aria-labelledby="dash-next-title">
+              <h1 id="dash-next-title" className="dash-title">
+                Próxima mesa
+              </h1>
+              <NextTable c={nextTable} />
+            </section>
+          )}
+
+          {showContinue && top && (
             <section className="dash-continue" aria-labelledby="dash-continue-title">
-              <h2 id="dash-continue-title" className="dash-section-title">
-                Continuar de onde parou
-              </h2>
-              {top.kind === 'campaign' ? (
-                <ContinueCampaign c={top.c} at={top.at} visited={top.visited} />
+              {nextTable ? (
+                <h2 id="dash-continue-title" className="dash-section-title">
+                  Continuar de onde parou
+                </h2>
               ) : (
-                <ContinueTemplate t={top.t} at={top.at} visited={top.visited} />
+                <h1 id="dash-continue-title" className="dash-title">
+                  Continuar de onde parou
+                </h1>
+              )}
+              {top.kind === 'campaign' ? (
+                <ContinueCampaign c={top.c} at={top.at} visited={top.visited} quiet={!!nextTable} />
+              ) : (
+                <ContinueTemplate t={top.t} at={top.at} visited={top.visited} quiet={!!nextTable} />
               )}
             </section>
           )}
@@ -235,11 +227,53 @@ export function Dashboard() {
   )
 }
 
-function Stat({ n, label, loaded }: { n: number; label: string; loaded: boolean }) {
+/** A mesa que vem aí: campanha, sessão, quem joga e o próximo passo (tabuleiro ou preparo). */
+function NextTable({ c }: { c: Campaign }) {
+  const ns = c.nextSession!
+  const live = ns.status === 'active'
+  const board = `/campaigns/${c.id}/sessions/${ns.id}/board`
   return (
-    <div className="dash-stat">
-      <dd>{loaded ? n : <span className="skeleton-line skeleton-line-xs" />}</dd>
-      <dt>{label}</dt>
+    <div className="dash-card dash-hero dash-next" style={c.coverImageUrl ? { backgroundImage: `url(${c.coverImageUrl})` } : undefined}>
+      <div className="dash-hero-body">
+        <div className="dash-meta">
+          {live && <span className="dash-chip dash-chip-live">Ao vivo</span>}
+          <span className="dash-chip">{c.isOwner ? 'Mestre' : 'Jogador'}</span>
+          {c.systemName && <span className="dash-meta-sys">{c.systemName}</span>}
+        </div>
+        <Link to={`/campaigns/${c.id}`} className="dash-hero-name">
+          {c.name}
+        </Link>
+        <p className="dash-next-when">
+          {nextSessionLabel(ns)}
+          {ns.title && <span> · {ns.title}</span>}
+        </p>
+        <div className="dash-hero-foot">
+          <span className="dash-next-table">
+            {(c.players ?? []).slice(0, 5).map((p) => (
+              <span key={p.id} className="facepile-avatar">
+                <Avatar url={p.avatarUrl} name={p.username} />
+              </span>
+            ))}
+            <span className="dash-time">{seatsLabel(c.memberCount, c.maxPlayers)}</span>
+          </span>
+          <span className="dash-next-actions">
+            {!live && !ns.scheduledAt && c.isOwner && (
+              <Link to={`/campaigns/${c.id}/sessoes`} className="btn btn-ghost btn-sm">
+                Marcar dia
+              </Link>
+            )}
+            {live || c.isOwner ? (
+              <Link to={board} className="btn btn-primary btn-sm">
+                <IconGrid /> {live ? 'Abrir tabuleiro' : 'Preparar mapa'}
+              </Link>
+            ) : (
+              <Link to={`/campaigns/${c.id}`} className="btn btn-primary btn-sm">
+                Abrir campanha <IconArrowRight />
+              </Link>
+            )}
+          </span>
+        </div>
+      </div>
     </div>
   )
 }
@@ -256,7 +290,7 @@ function Portrait({ t }: { t: CharacterTemplate }) {
   return <div className="dash-portrait">{t.portraitUrl ? <img src={t.portraitUrl} alt="" /> : initials(t.name)}</div>
 }
 
-function ContinueCampaign({ c, at, visited }: { c: Campaign; at: number; visited: boolean }) {
+function ContinueCampaign({ c, at, visited, quiet }: { c: Campaign; at: number; visited: boolean; quiet?: boolean }) {
   return (
     <Link to={`/campaigns/${c.id}`} className="dash-card dash-hero" style={c.coverImageUrl ? { backgroundImage: `url(${c.coverImageUrl})` } : undefined}>
       <div className="dash-hero-body">
@@ -271,7 +305,7 @@ function ContinueCampaign({ c, at, visited }: { c: Campaign; at: number; visited
           <span className="dash-time">
             {c.memberCount} {c.memberCount === 1 ? 'membro' : 'membros'} · {visited ? 'acessada' : 'editada'} {timeAgo(at)}
           </span>
-          <span className="btn btn-primary btn-sm">
+          <span className={`btn btn-sm ${quiet ? 'btn-secondary' : 'btn-primary'}`}>
             Abrir campanha <IconArrowRight />
           </span>
         </div>
@@ -280,7 +314,7 @@ function ContinueCampaign({ c, at, visited }: { c: Campaign; at: number; visited
   )
 }
 
-function ContinueTemplate({ t, at, visited }: { t: CharacterTemplate; at: number; visited: boolean }) {
+function ContinueTemplate({ t, at, visited, quiet }: { t: CharacterTemplate; at: number; visited: boolean; quiet?: boolean }) {
   return (
     <Link to={`/characters/${t.id}`} className="dash-card dash-hero dash-hero-sheet">
       <Portrait t={t} />
@@ -295,7 +329,7 @@ function ContinueTemplate({ t, at, visited }: { t: CharacterTemplate; at: number
           <span className="dash-time">
             {visited ? 'acessada' : 'editada'} {timeAgo(at)}
           </span>
-          <span className="btn btn-primary btn-sm">
+          <span className={`btn btn-sm ${quiet ? 'btn-secondary' : 'btn-primary'}`}>
             Abrir ficha <IconArrowRight />
           </span>
         </div>
