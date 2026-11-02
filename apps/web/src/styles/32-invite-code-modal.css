@@ -44,7 +44,7 @@
 
 .invite-modal-title {
   font-family: var(--font-heading);
-  font-size: 0.85rem;
+  font-size: var(--fs-ui);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--gold);
@@ -55,7 +55,7 @@
   border: none;
   color: var(--text-muted);
   cursor: pointer;
-  font-size: 1rem;
+  font-size: var(--fs-body);
   line-height: 1;
   padding: 0.25rem 0.4rem;
   transition: color var(--t-fast);
@@ -86,8 +86,8 @@
   height: 3.25rem;
   margin: 0 auto 1.25rem;
   border-radius: 50%;
-  background: var(--accent-soft);
-  color: var(--accent-bright);
+  background: var(--primary-soft);
+  color: var(--primary-bright);
 }
 
 .invite-modal-rune svg {
@@ -96,7 +96,7 @@
 }
 
 .invite-modal-desc {
-  font-size: 0.88rem;
+  font-size: var(--fs-ui);
   color: var(--text-secondary);
   line-height: 1.7;
   margin-bottom: 0.65rem;
@@ -128,7 +128,7 @@
 }
 
 .invite-code-display {
-  font-family: 'Courier New', monospace;
+  font-family: var(--font-mono);
   font-size: 1.8rem;
   font-weight: 700;
   letter-spacing: 0.22em;
@@ -143,7 +143,7 @@
 }
 
 .invite-modal-expiry {
-  font-size: 0.82rem;
+  font-size: var(--fs-label);
   color: var(--text-muted);
   text-align: center;
   margin-bottom: 1.5rem;
@@ -165,7 +165,7 @@
 
 .invite-copy-btn--copied {
   background: rgba(74, 222, 128, 0.1);
-  color: #4ade80;
+  color: var(--success);
   border: 1px solid rgba(74, 222, 128, 0.35);
   pointer-events: none;
   width: 100%;
@@ -177,10 +177,10 @@
 
 /* Mensagem de erro */
 .invite-modal-error {
-  font-size: 0.8rem;
+  font-size: var(--fs-label);
   color: var(--crimson-bright);
-  background: rgba(200, 75, 49, 0.07);
-  border: 1px solid rgba(200, 75, 49, 0.22);
+  background: rgba(229, 72, 77, 0.07);
+  border: 1px solid rgba(229, 72, 77, 0.22);
   padding: 0.6rem 0.85rem;
   margin-bottom: 1rem;
   line-height: 1.5;
@@ -265,7 +265,7 @@
 
 .lib-map-zoom-title {
   font-family: var(--font-heading);
-  font-size: 0.82rem;
+  font-size: var(--fs-label);
   letter-spacing: 0.06em;
   color: var(--text-secondary);
   text-transform: uppercase;
@@ -285,7 +285,7 @@
   border: 1px solid var(--border-dim);
   background: var(--bg-base);
   color: var(--text-secondary);
-  font-size: 1rem;
+  font-size: var(--fs-body);
   cursor: pointer;
   transition: all var(--t-base);
   display: flex;
@@ -302,7 +302,7 @@
   width: auto;
   padding: 0 0.6rem;
   font-family: var(--font-heading);
-  font-size: 0.72rem;
+  font-size: var(--fs-micro);
   letter-spacing: 0.04em;
 }
 
@@ -312,7 +312,7 @@
 
 .lib-map-zoom-pct {
   font-family: var(--font-heading);
-  font-size: 0.78rem;
+  font-size: var(--fs-label);
   color: var(--gold);
   min-width: 3.5rem;
   text-align: center;
@@ -325,7 +325,7 @@
   border: 1px solid var(--border-dim);
   background: transparent;
   color: var(--text-muted);
-  font-size: 1.1rem;
+  font-size: var(--fs-lead);
   cursor: pointer;
   transition: all var(--t-base);
   display: flex;
@@ -335,8 +335,8 @@
 }
 
 .lib-map-zoom-close:hover {
-  border-color: #c0392b;
-  color: #c0392b;
+  border-color: var(--danger);
+  color: var(--danger);
 }
 
 .lib-map-zoom-area {
@@ -364,8 +364,8 @@
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(255, 215, 0, 0.5) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 215, 0, 0.5) 1px, transparent 1px);
+    linear-gradient(rgba(255, 240, 220, 0.5) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 240, 220, 0.5) 1px, transparent 1px);
   pointer-events: none;
 }
 
@@ -425,7 +425,7 @@
 
 .lib-mapview-title {
   font-family: var(--font-heading);
-  font-size: 0.85rem;
+  font-size: var(--fs-ui);
   letter-spacing: 0.06em;
   color: var(--text-secondary);
   text-transform: uppercase;
@@ -435,7 +435,7 @@
 }
 
 .lib-mapview-desc {
-  font-size: 0.78rem;
+  font-size: var(--fs-label);
   color: var(--text-muted);
   line-height: 1.45;
   margin: 0;
@@ -462,7 +462,7 @@
   border: 1px solid rgba(255, 255, 255, 0.3);
   background: rgba(0, 0, 0, 0.55);
   color: rgba(255, 255, 255, 0.8);
-  font-size: 0.95rem;
+  font-size: var(--fs-ui);
   cursor: pointer;
   display: flex;
   align-items: center;

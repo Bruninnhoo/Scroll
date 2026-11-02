@@ -102,10 +102,10 @@
 
   0%,
   100% {
-    text-shadow: 0 0 8px rgba(201, 168, 76, 0.3);
+    text-shadow: 0 0 8px rgba(233, 223, 207, 0.3);
   }
 
   50% {
-    text-shadow: 0 0 20px rgba(201, 168, 76, 0.7), 0 0 40px rgba(201, 168, 76, 0.3);
+    text-shadow: 0 0 20px rgba(233, 223, 207, 0.7), 0 0 40px rgba(233, 223, 207, 0.3);
   }
 }

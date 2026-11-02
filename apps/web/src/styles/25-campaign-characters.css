@@ -35,7 +35,7 @@
   background: var(--primary-soft);
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 1rem;
+  font-size: var(--fs-body);
   color: var(--primary-bright);
   overflow: hidden;
 }
@@ -56,20 +56,20 @@
 .cc-card-name {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 1.02rem;
+  font-size: var(--fs-body);
   letter-spacing: -0.015em;
   color: var(--text-bright);
 }
 
 .cc-card-system,
 .cc-card-owner {
-  font-size: 0.78rem;
+  font-size: var(--fs-label);
   color: var(--text-muted);
 }
 
 .cc-card-notes {
   margin-top: 0.25rem;
-  font-size: 0.82rem;
+  font-size: var(--fs-label);
   line-height: 1.5;
   color: var(--text-secondary);
 }
@@ -138,7 +138,7 @@
 }
 
 .cc-hp-label {
-  font-size: 0.74rem;
+  font-size: var(--fs-micro);
   font-weight: 600;
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
@@ -148,7 +148,7 @@
   padding: 1.5rem;
   border: 1px dashed var(--border-default);
   border-radius: var(--radius-lg);
-  font-size: 0.9rem;
+  font-size: var(--fs-ui);
   color: var(--text-secondary);
   text-align: center;
 }
@@ -190,7 +190,7 @@
 .cc-modal-title {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 1.2rem;
+  font-size: var(--fs-title);
   letter-spacing: -0.015em;
   color: var(--text-bright);
 }
@@ -232,8 +232,8 @@
 }
 
 .cc-template-item.selected {
-  border-color: var(--accent);
-  background: var(--accent-faint);
+  border-color: var(--primary);
+  background: var(--primary-faint);
 }
 
 .cc-template-portrait {
@@ -246,7 +246,7 @@
   background: var(--primary-soft);
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 0.85rem;
+  font-size: var(--fs-ui);
   color: var(--primary-bright);
   overflow: hidden;
 }
@@ -264,18 +264,18 @@
 
 .cc-template-name {
   font-weight: 600;
-  font-size: 0.92rem;
+  font-size: var(--fs-ui);
   color: var(--text-bright);
 }
 
 .cc-template-sub,
 .cc-template-level {
   margin-top: 0.1rem;
-  font-size: 0.76rem;
+  font-size: var(--fs-micro);
   color: var(--text-secondary);
 }
 
 .cc-template-check {
   flex-shrink: 0;
-  color: var(--accent);
+  color: var(--primary);
 }

@@ -55,12 +55,12 @@
   align-items: center;
   justify-content: center;
   color: var(--gold-dim);
-  font-size: 1.1rem;
+  font-size: var(--fs-lead);
 }
 
 .import-lib-header-label {
   font-family: var(--font-heading);
-  font-size: 0.68rem;
+  font-size: var(--fs-micro);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--text-muted);
@@ -68,7 +68,7 @@
 
 .import-lib-header-name {
   font-family: var(--font-heading);
-  font-size: 0.95rem;
+  font-size: var(--fs-ui);
   color: var(--gold);
   white-space: nowrap;
   overflow: hidden;
@@ -93,7 +93,7 @@
   border: 1px solid var(--border-subtle);
   background: var(--bg-card);
   color: var(--text-muted);
-  font-size: 0.72rem;
+  font-size: var(--fs-micro);
   font-family: var(--font-heading);
   display: flex;
   align-items: center;
@@ -129,7 +129,7 @@
 
 .import-lib-step-title {
   font-family: var(--font-heading);
-  font-size: 0.82rem;
+  font-size: var(--fs-label);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--text-secondary);
@@ -168,7 +168,7 @@
 }
 
 .import-lib-mode-icon {
-  font-size: 1.2rem;
+  font-size: var(--fs-title);
   color: var(--gold);
   display: block;
   margin-bottom: 0.1rem;
@@ -176,13 +176,13 @@
 
 .import-lib-mode-title {
   font-family: var(--font-heading);
-  font-size: 0.82rem;
+  font-size: var(--fs-label);
   color: var(--text-bright);
   display: block;
 }
 
 .import-lib-mode-desc {
-  font-size: 0.75rem;
+  font-size: var(--fs-micro);
   color: var(--text-muted);
   line-height: 1.4;
   display: block;
@@ -190,11 +190,11 @@
 
 /* Info banner for partial import */
 .import-lib-banner {
-  background: rgba(201, 168, 76, 0.06);
+  background: rgba(233, 223, 207, 0.06);
   border: 1px solid var(--border-subtle);
   border-radius: 8px;
   padding: 0.65rem 0.9rem;
-  font-size: 0.78rem;
+  font-size: var(--fs-label);
   color: var(--text-secondary);
   line-height: 1.5;
 }
@@ -224,7 +224,7 @@
 
 .import-lib-group-label {
   font-family: var(--font-heading);
-  font-size: 0.74rem;
+  font-size: var(--fs-micro);
   letter-spacing: 0.07em;
   text-transform: uppercase;
   color: var(--text-secondary);
@@ -259,7 +259,7 @@
 }
 
 .import-lib-item-row:hover {
-  background: rgba(201, 168, 76, 0.04);
+  background: rgba(233, 223, 207, 0.04);
 }
 
 .import-lib-item-row input[type="checkbox"] {
@@ -322,7 +322,7 @@
 }
 
 .import-lib-item-name {
-  font-size: 0.82rem;
+  font-size: var(--fs-label);
   color: var(--text-primary);
   flex: 1;
   min-width: 0;
@@ -332,7 +332,7 @@
 }
 
 .import-lib-count-hint {
-  font-size: 0.76rem;
+  font-size: var(--fs-micro);
   color: var(--gold-dim);
   text-align: right;
 }
@@ -360,7 +360,7 @@
   width: 52px;
   height: 52px;
   border-radius: 50%;
-  background: rgba(201, 168, 76, 0.1);
+  background: rgba(233, 223, 207, 0.1);
   border: 2px solid var(--gold-dim);
   display: flex;
   align-items: center;
@@ -371,12 +371,12 @@
 
 .import-lib-success-msg {
   font-family: var(--font-heading);
-  font-size: 1rem;
+  font-size: var(--fs-body);
   color: var(--text-bright);
 }
 
 .import-lib-success-hint {
-  font-size: 0.82rem;
+  font-size: var(--fs-label);
   color: var(--text-muted);
   max-width: 340px;
   line-height: 1.5;
@@ -384,7 +384,7 @@
 
 /* Empty / error message */
 .import-lib-empty {
-  font-size: 0.82rem;
+  font-size: var(--fs-label);
   color: var(--text-muted);
   padding: 0.5rem 0;
 }

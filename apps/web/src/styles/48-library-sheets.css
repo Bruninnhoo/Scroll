@@ -70,7 +70,7 @@
   color: var(--primary-bright);
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 1.6rem;
+  font-size: var(--fs-stat);
   overflow: hidden;
 }
 
@@ -95,7 +95,7 @@
 .lib-sheet-name {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 1.6rem;
+  font-size: var(--fs-stat);
   line-height: 1.1;
   letter-spacing: -0.02em;
   color: var(--text-bright);
@@ -112,8 +112,8 @@
 }
 
 .lib-tag--accent {
-  background: var(--accent-soft);
-  color: var(--accent-bright);
+  background: var(--primary-soft);
+  color: var(--primary-bright);
 }
 
 .lib-tag--primary {
@@ -140,7 +140,7 @@
 
 .lib-sheet-label {
   margin-bottom: 0.3rem;
-  font-size: 0.72rem;
+  font-size: var(--fs-micro);
   font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -149,7 +149,7 @@
 
 .lib-sheet-text {
   margin: 0;
-  font-size: 0.95rem;
+  font-size: var(--fs-ui);
   line-height: 1.6;
   color: var(--text-secondary);
   white-space: pre-wrap;
@@ -158,7 +158,7 @@
 .lib-sheet-system {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 1.15rem;
+  font-size: var(--fs-title);
   letter-spacing: -0.015em;
   color: var(--text-bright);
 }
@@ -178,7 +178,7 @@
 }
 
 .sheet-tile-value.is-text {
-  font-size: 1.05rem;
+  font-size: var(--fs-lead);
   line-height: 1.25;
   overflow-wrap: anywhere;
 }
@@ -222,7 +222,7 @@
 }
 
 .lib-sheet-row-note {
-  font-size: 0.8rem;
+  font-size: var(--fs-label);
   color: var(--text-muted);
 }
 
@@ -230,14 +230,14 @@
   margin-left: auto;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 0.95rem;
+  font-size: var(--fs-ui);
   font-variant-numeric: tabular-nums;
   color: var(--text-primary);
 }
 
 .lib-sheet-row-desc {
   margin: 0;
-  font-size: 0.92rem;
+  font-size: var(--fs-ui);
   line-height: 1.55;
   color: var(--text-secondary);
 }
@@ -246,7 +246,7 @@
   font-family: var(--font-display);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  color: var(--accent-bright);
+  color: var(--primary-bright);
 }
 
 .lib-sheet-defenses {

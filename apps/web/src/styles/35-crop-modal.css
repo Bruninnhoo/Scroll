@@ -40,13 +40,13 @@
 .crop-modal-title {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 1.1rem;
+  font-size: var(--fs-lead);
   letter-spacing: -0.015em;
   color: var(--text-bright);
 }
 
 .crop-modal-res {
-  font-size: 0.78rem;
+  font-size: var(--fs-label);
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
 }
@@ -89,7 +89,7 @@
   align-items: center;
   gap: 0.75rem;
   flex: 1;
-  font-size: 0.78rem;
+  font-size: var(--fs-label);
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -98,7 +98,7 @@
 
 .crop-zoom-slider {
   flex: 1;
-  accent-color: var(--accent);
+  accent-color: var(--primary);
 }
 
 .crop-modal-actions {

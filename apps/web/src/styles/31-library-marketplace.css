@@ -20,7 +20,7 @@
 
 .lib-header-count {
   margin-top: 0.4rem;
-  font-size: 0.92rem;
+  font-size: var(--fs-ui);
   color: var(--text-secondary);
   font-variant-numeric: tabular-nums;
 }
@@ -43,7 +43,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  font-size: 0.86rem;
+  font-size: var(--fs-ui);
   color: var(--text-muted);
   white-space: nowrap;
 }
@@ -51,7 +51,7 @@
 .lib-sort .form-input {
   width: auto;
   padding: 0.5rem 2.2rem 0.5rem 0.85rem;
-  font-size: 0.88rem;
+  font-size: var(--fs-ui);
   background-color: transparent;
   border-color: var(--border-subtle);
   border-radius: var(--radius-pill);
@@ -91,7 +91,7 @@
 .lib-filters .form-input {
   padding-top: 0.65rem;
   padding-bottom: 0.65rem;
-  font-size: 0.92rem;
+  font-size: var(--fs-ui);
 }
 
 /* Grade de cards */
@@ -151,7 +151,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, var(--bg-surface) 0%, rgba(23, 19, 38, 0.55) 35%, transparent 70%);
+  background: linear-gradient(to top, var(--bg-surface) 0%, rgba(25, 24, 22, 0.55) 35%, transparent 70%);
   pointer-events: none;
 }
 
@@ -188,10 +188,10 @@
   z-index: 1;
   padding: 0.25rem 0.6rem;
   border-radius: var(--radius-pill);
-  background: rgba(11, 9, 20, 0.72);
+  background: rgba(12, 11, 10, 0.72);
   border: 1px solid var(--border-subtle);
   color: var(--text-secondary);
-  font-size: 0.68rem;
+  font-size: var(--fs-micro);
   font-weight: 600;
   letter-spacing: 0.02em;
   backdrop-filter: blur(6px);
@@ -234,7 +234,7 @@
 .lib-card-name {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 1.12rem;
+  font-size: var(--fs-title);
   line-height: 1.2;
   letter-spacing: -0.015em;
   color: var(--text-bright);
@@ -244,7 +244,7 @@
 }
 
 .lib-card-desc {
-  font-size: 0.86rem;
+  font-size: var(--fs-ui);
   line-height: 1.5;
   color: var(--text-secondary);
   display: -webkit-box;
@@ -265,7 +265,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  font-size: 0.8rem;
+  font-size: var(--fs-label);
   font-weight: 500;
   color: var(--text-secondary);
   font-variant-numeric: tabular-nums;
@@ -306,7 +306,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  font-size: 0.8rem;
+  font-size: var(--fs-label);
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
 }
@@ -317,7 +317,7 @@
 }
 
 .lib-card-stat-sub {
-  font-size: 0.7rem;
+  font-size: var(--fs-micro);
   opacity: 0.75;
 }
 
@@ -335,7 +335,7 @@
   background: transparent;
   color: var(--text-muted);
   font-family: var(--font-body);
-  font-size: 0.86rem;
+  font-size: var(--fs-ui);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   cursor: pointer;
@@ -386,15 +386,15 @@
   background: var(--bg-elevated);
   color: var(--text-secondary);
   font-family: var(--font-body);
-  font-size: 0.7rem;
+  font-size: var(--fs-micro);
   font-weight: 600;
   letter-spacing: 0.02em;
   white-space: nowrap;
 }
 
 .lib-tag--system {
-  background: var(--accent-soft);
-  color: var(--accent-bright);
+  background: var(--primary-soft);
+  color: var(--primary-bright);
 }
 
 .lib-tag--more {
@@ -466,7 +466,7 @@
 }
 
 .lib-pagination-info {
-  font-size: 0.86rem;
+  font-size: var(--fs-ui);
   color: var(--text-secondary);
   font-variant-numeric: tabular-nums;
 }
@@ -516,7 +516,7 @@
 .lib-modal-title {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 1.15rem;
+  font-size: var(--fs-title);
   letter-spacing: -0.015em;
   color: var(--text-bright);
 }
@@ -560,7 +560,7 @@
   border-bottom: 1px solid var(--border-faint);
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 1rem;
+  font-size: var(--fs-body);
   color: var(--text-bright);
 }
 
@@ -575,8 +575,8 @@
 }
 
 .lib-json-editor {
-  font-family: monospace;
-  font-size: 0.82rem;
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
   resize: vertical;
 }
 
@@ -642,7 +642,7 @@
   background: none;
   font: inherit;
   font-weight: 600;
-  color: var(--accent-bright);
+  color: var(--primary-bright);
   cursor: pointer;
 }
 

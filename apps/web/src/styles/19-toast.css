@@ -51,8 +51,8 @@
 }
 
 .toast.info .toast-icon {
-  background: var(--accent-soft);
-  color: var(--accent-bright);
+  background: var(--primary-soft);
+  color: var(--primary-bright);
 }
 
 .toast-content {
@@ -63,13 +63,13 @@
 
 .toast-title {
   margin-bottom: 0.15rem;
-  font-size: 0.9rem;
+  font-size: var(--fs-ui);
   font-weight: 600;
   color: var(--text-bright);
 }
 
 .toast-message {
-  font-size: 0.84rem;
+  font-size: var(--fs-ui);
   line-height: 1.45;
   color: var(--text-secondary);
 }

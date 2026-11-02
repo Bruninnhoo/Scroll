@@ -1,43 +1,43 @@
 ---
 name: Scrollforge
-description: Plataforma brasileira de RPG de mesa em grafite arroxeado, roxo arcano, amarelo de forja e pílulas.
+description: Plataforma brasileira de RPG de mesa em grafite neutro-quente, osso para seleção e resina de dado para ação.
 colors:
-  primary: "#8b5cf6"
-  primary-bright: "#a78bfa"
-  primary-deep: "#6d3fe0"
-  primary-ink: "#f5f1ff"
-  primary-faint: "rgba(139, 92, 246, 0.1)"
-  primary-soft: "rgba(139, 92, 246, 0.2)"
-  primary-glow: "rgba(139, 92, 246, 0.35)"
-  accent: "#facc15"
-  accent-bright: "#fde047"
-  accent-deep: "#d4a80b"
-  accent-ink: "#1a1400"
-  accent-faint: "rgba(250, 204, 21, 0.08)"
-  accent-soft: "rgba(250, 204, 21, 0.16)"
-  accent-glow: "rgba(250, 204, 21, 0.28)"
-  secondary: "#2dd4bf"
-  secondary-soft: "rgba(45, 212, 191, 0.14)"
-  tertiary: "#f472b6"
-  tertiary-soft: "rgba(244, 114, 182, 0.14)"
-  danger: "#f43f5e"
-  danger-soft: "rgba(244, 63, 94, 0.14)"
-  success: "#34d399"
-  success-soft: "rgba(52, 211, 153, 0.14)"
-  bg-void: "#0b0914"
-  bg-deep: "#100d1b"
-  bg-surface: "#171326"
-  bg-elevated: "#1e1930"
-  bg-input: "#120e1f"
-  bg-overlay: "rgba(11, 9, 20, 0.74)"
-  border-faint: "rgba(200, 180, 255, 0.07)"
-  border-subtle: "rgba(200, 180, 255, 0.12)"
-  border-default: "rgba(200, 180, 255, 0.18)"
-  border-strong: "rgba(200, 180, 255, 0.3)"
-  text-bright: "#f7f4ff"
-  text-primary: "#e6e1f2"
-  text-secondary: "#aaa3c2"
-  text-muted: "#817a98"
+  primary: "#e9dfcf"
+  primary-bright: "#f6efe3"
+  primary-deep: "#3a3129"
+  primary-ink: "#17130f"
+  primary-faint: "rgba(233, 223, 207, 0.06)"
+  primary-soft: "rgba(233, 223, 207, 0.12)"
+  primary-glow: "rgba(233, 223, 207, 0.22)"
+  accent: "#f2683c"
+  accent-bright: "#ff8a62"
+  accent-deep: "#c94a22"
+  accent-ink: "#1c0a03"
+  accent-faint: "rgba(242, 104, 60, 0.08)"
+  accent-soft: "rgba(242, 104, 60, 0.16)"
+  accent-glow: "rgba(242, 104, 60, 0.28)"
+  secondary: "#8fb4c4"
+  secondary-soft: "rgba(143, 180, 196, 0.14)"
+  tertiary: "#d0ab6b"
+  tertiary-soft: "rgba(208, 171, 107, 0.14)"
+  danger: "#e5484d"
+  danger-soft: "rgba(229, 72, 77, 0.14)"
+  success: "#5bbf8a"
+  success-soft: "rgba(91, 191, 138, 0.14)"
+  bg-void: "#0c0b0a"
+  bg-deep: "#121110"
+  bg-surface: "#191816"
+  bg-elevated: "#22201d"
+  bg-input: "#0f0e0d"
+  bg-overlay: "rgba(12, 11, 10, 0.76)"
+  border-faint: "rgba(255, 240, 220, 0.06)"
+  border-subtle: "rgba(255, 240, 220, 0.1)"
+  border-default: "rgba(255, 240, 220, 0.16)"
+  border-strong: "rgba(255, 240, 220, 0.28)"
+  text-bright: "#f7f2ea"
+  text-primary: "#e6dfd4"
+  text-secondary: "#aea596"
+  text-muted: "#8a8174"
 typography:
   display:
     fontFamily: "Bricolage Grotesque, Segoe UI, system-ui, sans-serif"
@@ -191,61 +191,64 @@ components:
 
 ## Overview
 
-**Creative North Star: "A Forja Moderna"**
+**Creative North Star: "A Mesa à Noite"**
 
-Scrollforge é uma plataforma de RPG de mesa que se apresenta como produto de software, não como grimório. O chão é grafite arroxeado em quatro degraus próximos; sobre ele, superfícies arredondadas delimitadas por hairlines de lavanda translúcida e pílulas para tudo que é clicável. Duas cores de marca com papéis separados: o roxo arcano é identidade (nome do usuário, retratos, ícones de módulo, seleção) e o amarelo de forja é ação (botão primário, estado ativo, hover de link, brasa dos destaques). Teal e rosa são secundárias de apoio, só para informação e marcação. A fantasia entra por material, nunca por tipografia: dados poliédricos e grade hexagonal em traço fino como tiles de fundo, fotografia real de dados sob luz âmbar como plate, e mockups do produto com dados sintéticos rotulados.
+Scrollforge é uma plataforma de RPG de mesa que se apresenta como produto de software, não como grimório. O chão é grafite neutro-quente em quatro degraus próximos (a mesa à noite, sem tinta roxa); sobre ele, superfícies arredondadas delimitadas por hairlines de osso translúcido. Duas cores com papéis separados: **osso** (`primary`) é seleção e identidade (aba ativa, foco, link, item atual, o que é do usuário) e **resina de dado** (`accent`, vermelho-alaranjado próprio) é ação e acaso (o botão primário da tela, dados, resultado de rolagem, caret). Aço e latão são secundárias discretas, só para informação e marcação. A fantasia entra por material, nunca por tipografia: dados poliédricos e grade hexagonal em traço fino como tiles, fotografia real de dados como plate, e o próprio conteúdo do usuário (retratos, tokens, mapas, capas).
 
 A densidade é editorial-leve: colunas largas (1180px), seções com respiro generoso (4–7.5rem), texto de apoio em branco-quente rebaixado. A hierarquia vem do peso e do tracking negativo do Bricolage Grotesque; o Figtree faz o corpo, os rótulos e toda a UI. Movimento é curto e direcional (subida de 12–14px com fade, 0.4–0.7s, uma curva padrão), desligado em `prefers-reduced-motion`.
 
 Este mundo substitui dois anteriores (oficina do ferreiro, Grimório Iluminado) que foram descartados. Rejeições confirmadas: serifas místicas e dourado-pergaminho; ornamentos SVG autorais; padrões de fundo fixos com blend; o arranjo "hero + três cards de ícone".
 
-**Escopo construído (2026-10-13):** tokens (paleta roxo + amarelo adotada nesta data), botões, navbar, landing completa e as telas internas principais: login e registro (`14`, `16`), formulários (`04`), início da conta com recentes (`17`), perfil (`18`), toasts (`19`), concha de página, estado vazio, cards de ficha (`21`), listas e modais de campanhas (`24`), marketplace da biblioteca (`31`, `47`) e skeletons (`39`). **2026-10-22:** detalhe e formulário de ficha como prancha de uma tela (bloco `.sheet-*` / `.pool-chip*` ao fim de `21`, `SheetPlate` e `AbilityTray`) e o rolador configurável (`23`) migrado de `--gold`/`--crimson` para `--accent`. Na mesma data, as fichas de criatura, item e magia da Biblioteca (`48`, `CreatureSheet`/`ItemSheet`/`SpellSheet`) passaram a modais na linguagem da prancha; `44` e `45` e o bloco legado em `35` foram removidos. Ícones de traço único em `src/components/Icons.tsx` substituem os glifos rúnicos. **2026-10-28:** a Biblioteca inteira passou ao sistema: lista/marketplace reescrita (`31`), detalhe com capa, acervo em abas e avaliações (`49`), formulários de biblioteca, criatura, item, magia e mapa sob barra fixa (`50`), modal de recorte (`35`); `33`, `40`, `41` e `47` e os blocos legados de `32` foram removidos, e `CONTENT_GROUPS` passou a usar ícones SVG (ver Biblioteca em Components). Ainda no CSS legado, herdando só os tokens: tabuleiro (`27`–`30`), diário (`46`), modal de importação de biblioteca (`36`), modal de zoom/grade do mapa (`lib-map-zoom-*` em `32`) e o editor de token. Trabalho futuro nessas telas deve estender este sistema, não inventar outro.
+**2026-11-02:** paleta roxo + amarelo (defaults do Tailwind) substituída por grafite neutro-quente + osso + resina de dado; rampa tipográfica tokenizada (`--fs-*`), `--font-mono` e `--radius` definidos; cores legadas (ouro, carmesim, lavanda) removidas do CSS e dos componentes. Nas seções de Components abaixo, "amarelo" em estado ativo, seleção, foco, ícone de destaque ou link deve ser lido como osso (`primary`); "amarelo" em botão primário, dado ou rolagem deve ser lido como resina (`accent`); "roxo" em retratos e capas sem imagem é osso/`primary-deep`.
+
+**Escopo construído (2026-10-13):** tokens, , botões, navbar, landing completa e as telas internas principais: login e registro (`14`, `16`), formulários (`04`), início da conta com recentes (`17`), perfil (`18`), toasts (`19`), concha de página, estado vazio, cards de ficha (`21`), listas e modais de campanhas (`24`), marketplace da biblioteca (`31`, `47`) e skeletons (`39`). **2026-10-22:** detalhe e formulário de ficha como prancha de uma tela (bloco `.sheet-*` / `.pool-chip*` ao fim de `21`, `SheetPlate` e `AbilityTray`) e o rolador configurável (`23`) migrado de `--gold`/`--crimson` para `--accent`. Na mesma data, as fichas de criatura, item e magia da Biblioteca (`48`, `CreatureSheet`/`ItemSheet`/`SpellSheet`) passaram a modais na linguagem da prancha; `44` e `45` e o bloco legado em `35` foram removidos. Ícones de traço único em `src/components/Icons.tsx` substituem os glifos rúnicos. **2026-10-28:** a Biblioteca inteira passou ao sistema: lista/marketplace reescrita (`31`), detalhe com capa, acervo em abas e avaliações (`49`), formulários de biblioteca, criatura, item, magia e mapa sob barra fixa (`50`), modal de recorte (`35`); `33`, `40`, `41` e `47` e os blocos legados de `32` foram removidos, e `CONTENT_GROUPS` passou a usar ícones SVG (ver Biblioteca em Components). Ainda no CSS legado, herdando só os tokens: tabuleiro (`27`–`30`), diário (`46`), modal de importação de biblioteca (`36`), modal de zoom/grade do mapa (`lib-map-zoom-*` em `32`) e o editor de token. Trabalho futuro nessas telas deve estender este sistema, não inventar outro.
 
 **Key Characteristics:**
-- Grafite arroxeado em degraus próximos (#0b0914 → #1e1930); profundidade por tom + hairline lavanda, sombras só em flutuantes.
-- Roxo arcano (#8b5cf6) para identidade e amarelo de forja (#facc15) para ação, com tinta escura por cima; nunca texto amarelo sobre amarelo.
+- Grafite neutro-quente em degraus próximos (#0c0b0a → #22201d); profundidade por tom + hairline de osso, sombras só em flutuantes.
+- Osso (#e9dfcf) para seleção e identidade, resina de dado (#f2683c) para a ação primária e para dados; tinta escura sobre ambas.
 - Pílulas (999px) para botões, nav, abas, chips; cantos 12–24px para superfícies.
 - Display Bricolage Grotesque 700–800 com tracking negativo; Figtree 400–600 para corpo e UI.
 - Caracterização por tile geométrico de traço fino e foto real; ícones SVG de traço único 1.75px.
 
 ## Colors
 
-Grafite arroxeado, branco-lilás e duas cores de marca com papéis distintos: roxo para identidade, amarelo para ação. Teal e rosa apoiam; verde e vermelho são semântica.
+Grafite neutro-quente, texto cor de osso e duas cores com papéis distintos: osso para seleção e identidade, resina para ação e acaso. Aço e latão apoiam; verde e vermelho são semântica. Nenhum hue vem da paleta padrão do Tailwind.
 
 ### Primary
-- **Roxo Arcano** (`primary`): identidade do produto. Nome do usuário na saudação (`primary-bright`), ícones de módulo no trilho do início, retratos e avatares sem imagem (`primary-soft` + `primary-bright`), gradiente de capa sem imagem (`primary-deep` → `bg-elevated`), alias `--color-primary` do tabuleiro.
-- **Amarelo de Forja** (`accent`): ação. Fundo do botão primário, sublinhado do link ativo da navbar, aba selecionada, filtro ligado, `em` do H1, hover de links e setas, anel de foco, seleção de texto, caret, logo e favicon.
-- **Amarelo Claro / Fundo** (`accent-bright` / `accent-deep`): hover e pressionado do primário; texto sobre `accent-soft` (chips de hiato, ícone da Biblioteca).
-- **Tinta Amarela** (`accent-ink`): o texto que vai sobre qualquer superfície amarela sólida.
-- **Véus** (`primary-faint/soft/glow`, `accent-faint/soft/glow`): fundos de chips e retratos, brasa radial atrás de plates, sombras coloridas.
+- **Osso** (`primary`, `primary-bright`): seleção e identidade. Aba e segmento ativos (sólido com `primary-ink`), sublinhado do link ativo da navbar, item atual da sidebar, anel de foco, seleção de texto, links e hover de setas, chips de sistema, retratos e avatares sem imagem (`primary-soft`).
+- **Resina de Dado** (`accent`): ação e acaso. Fundo do botão primário (um por tela), `em` do H1 da landing, botão de enviar do chat da mesa, dados da bandeja, resultado de rolagem, caret, logo e favicon.
+- **Resina Clara / Funda** (`accent-bright` / `accent-deep`): hover e pressionado do primário; total de rolagem.
+- **Tintas** (`primary-ink`, `accent-ink`): texto sobre osso sólido e sobre resina sólida.
+- **Véus** (`primary-faint/soft/glow`, `accent-faint/soft/glow`): fundos de chips, seleção suave, brasa radial atrás do plate do hero.
+- **Osso Fundo** (`primary-deep`, #3a3129): gradiente de capa sem imagem.
 
 ### Secondary
-- **Teal** (`secondary`, `secondary-soft`): informação e links neutros; é o `info` do sistema (ícone do card de jogador na landing).
-- **Rosa** (`tertiary`, `tertiary-soft`): tags, raridade e destaque alternativo onde amarelo e roxo já estão em uso.
+- **Aço** (`secondary`): informação e magia; é o `info` do sistema.
+- **Latão** (`tertiary`): tags, raridade, estrelas de avaliação e o estado "em hiato"; é o `warning` do sistema.
 
 ### Neutral
-- **Vazio** (`bg-void`): seções de contraste (funcionalidades, FAQ, rodapé), véu sobre capas e selo "Dados de exemplo".
-- **Fundo** (`bg-deep`): `body` e chão padrão das seções; a navbar rolada é este tom a 86% com blur.
-- **Superfície** (`bg-surface`): cards, mocks, contêiner das abas, chips de pilar, gaveta mobile.
-- **Elevado** (`bg-elevated`): botão secundário, menu do usuário, toast de rolagem, chips neutros, hover de linhas.
-- **Campo** (`bg-input`): trilho da barra de PV, bloco do código de convite, fundo de arte dos mini-cards.
+- **Vazio** (`bg-void`): seções de contraste, véu sobre capas e selos.
+- **Fundo** (`bg-deep`): `body` e chão padrão; a navbar rolada é este tom a 86% com blur.
+- **Superfície** (`bg-surface`): cards, mocks, contêiner das abas, gaveta mobile.
+- **Elevado** (`bg-elevated`): botão secundário, menus, chips neutros, hover de linhas, thumb da barra de rolagem.
+- **Campo** (`bg-input`): inputs, trilho da barra de PV, bloco do código de convite.
 - **Overlay** (`bg-overlay`): backdrop da gaveta mobile e dos modais.
-- **Hairlines** (`border-faint` → `border-strong`): quatro opacidades de lavanda (200,180,255). `faint` separa seções e linhas internas; `subtle` contorna cards e pílulas; `default` contorna elementos interativos, menus e o estado vazio tracejado; `strong` é o hover.
-- **Branco Lilás** (`text-bright` / `text-primary` / `text-secondary` / `text-muted`): títulos e botões; corpo; parágrafos de apoio e nav em repouso; rótulos, datas e tempos relativos.
+- **Hairlines** (`border-faint` → `border-strong`): quatro opacidades de osso (255,240,220).
+- **Osso** (`text-bright` / `text-primary` / `text-secondary` / `text-muted`): títulos; corpo; apoio e nav em repouso; rótulos e datas.
 
 ### Semantic
-- **Perigo** (`danger`, `danger-soft`): botão danger, item "Sair" do menu, avisos de erro.
-- **Sucesso** (`success`, `success-soft`): barra de PV, chip "Ativa", rodapé do mock de ficha.
-- **Aviso** (`warning` = `accent`) e **Informação** (`info` = `secondary`): aliases semânticos; não introduzem cor nova.
+- **Perigo** (`danger`, carmim #e5484d, mais frio que a resina): botão danger (sempre contornado, nunca sólido ao lado de um primário), "Sair", erros.
+- **Sucesso** (`success`): barra de PV, chip "Ativa".
+- **Aviso** (`warning` = `tertiary`) e **Informação** (`info` = `secondary`): aliases; não introduzem cor nova.
 
 ### Named Rules
-**The Dark Ink Rule.** Texto sobre amarelo sólido é sempre `accent-ink`. Amarelo como cor de texto só aparece sobre grafite ou sobre `accent-soft`.
+**The One Die Rule.** Resina sólida aparece em no máximo um botão por tela, mais o que for dado e rolagem. Estado ativo, foco e seleção nunca são resina.
 
-**The One Flame Rule.** O amarelo marca a ação primária e o estado ativo. Em qualquer bloco, no máximo um botão e um item ativo são amarelo sólido; o resto usa hairline e branco-lilás.
+**The Bone Selects Rule.** O que está selecionado, focado ou atual é osso (sólido com `primary-ink`, ou sublinhado/borda osso). Osso nunca é botão de ação primária.
 
-**The Purple Is Identity Rule.** O roxo nunca é botão nem estado ativo: ele nomeia (usuário, retrato, módulo). Se um elemento pede clique, a cor é amarelo ou hairline.
+**The Dark Ink Rule.** Texto sobre resina ou osso sólidos é sempre a tinta escura correspondente.
 
-**The Hairline Rule.** Bordas são lavanda translúcida em quatro opacidades. Nenhuma borda colorida em repouso; cor na borda só em estado (hover do avatar, danger/success).
+**The Hairline Rule.** Bordas são osso translúcido em quatro opacidades. Nenhuma borda colorida em repouso; cor na borda só em estado.
 
 ## Typography
 
@@ -381,7 +384,7 @@ Três durações: `--t-fast` 0.15s ease para cor e borda; `--t-base` 0.25s e `--
 ## Do's and Don'ts
 
 ### Do:
-- **Do** usar amarelo sólido só para a ação primária e o estado ativo, sempre com texto `accent-ink`; roxo só para identidade (nome, retrato, módulo).
+- **Do** usar resina sólida só no botão primário da tela e em dados/rolagens, sempre com `accent-ink`; osso para seleção, foco e identidade.
 - **Do** separar seções por hairline `border-faint` e alternância `bg-deep` / `bg-void`, não por divisores desenhados.
 - **Do** manter pílulas (999px) em tudo que é clicável em linha e 12–24px nas superfícies.
 - **Do** caracterizar com `dice-tile.svg` / `hex-grid.svg` em traço fino e foto real recortada; registrar a procedência de toda foto em `CREDITS.md`.
@@ -394,7 +397,7 @@ Três durações: `--t-fast` 0.15s ease para cor e borda; `--t-base` 0.25s e `--
 - **Don't** usar serifas, versaletes decorativas ou ornamentos SVG autorais; a fantasia entra por imagem e padrão.
 - **Don't** colocar um rótulo em caixa alta (kicker) acima de um H2; o label só nomeia colunas e grupos de campos.
 - **Don't** aplicar sombra em cards de conteúdo em repouso; sombra é para o que flutua, para plates do produto e para o hover de cards clicáveis (`shadow-md`).
-- **Don't** usar amarelo como texto sobre amarelo, roxo em botões ou estados ativos, nem borda colorida em repouso.
-- **Don't** colocar padrão de fundo fixo com `mix-blend-mode` em página inteira; o único blend permitido é o véu amarelo sobre a foto do CTA final.
+- **Don't** usar resina em estado ativo, foco ou seleção; nem hues padrão do Tailwind; nem borda colorida em repouso.
+- **Don't** colocar padrão de fundo fixo com `mix-blend-mode` em página inteira; o único blend permitido é o véu sobre a foto do CTA final.
 - **Don't** reintroduzir os assets do mundo descartado (`d20.png`, `hero-magic-bg.png`, `molten-gold.png`) nem os ícones de glifo.
 - **Don't** inventar números, depoimentos ou preços nas demonstrações; só funcionalidades implementadas.

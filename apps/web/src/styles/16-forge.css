@@ -37,7 +37,7 @@
   padding: 2.5rem 2.25rem;
   background-color: var(--bg-void);
   background-image:
-    radial-gradient(60% 45% at 25% 15%, rgba(250, 204, 21, 0.2), transparent 70%),
+    radial-gradient(60% 45% at 25% 15%, rgba(242, 104, 60, 0.2), transparent 70%),
     url('/assets/patterns/hex-grid.svg');
   background-size: auto, 84px 48px;
   border-right: 1px solid var(--border-faint);
@@ -69,7 +69,7 @@
   border-radius: 50%;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 0.9rem;
+  font-size: var(--fs-ui);
   color: var(--text-secondary);
   background: var(--bg-deep);
   border: 2px solid var(--border-default);
@@ -77,14 +77,14 @@
 }
 
 .step-dot.active .step-number {
-  color: var(--accent-ink);
-  background: var(--accent);
-  border-color: var(--accent);
+  color: var(--primary-ink);
+  background: var(--primary);
+  border-color: var(--primary);
   box-shadow: var(--shadow-accent);
 }
 
 .step-label {
-  font-size: 0.92rem;
+  font-size: var(--fs-ui);
   font-weight: 500;
   color: var(--text-secondary);
 }
@@ -124,8 +124,8 @@
   height: 2.6rem;
   flex: none;
   border-radius: 50%;
-  background: var(--accent-soft);
-  color: var(--accent-bright);
+  background: var(--primary-soft);
+  color: var(--primary-bright);
 }
 
 .preview-rune svg {
@@ -142,7 +142,7 @@
 }
 
 .preview-label {
-  font-size: 0.72rem;
+  font-size: var(--fs-micro);
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -152,7 +152,7 @@
 .preview-value {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 1.05rem;
+  font-size: var(--fs-lead);
   line-height: 1.2;
   color: var(--text-bright);
   overflow-wrap: anywhere;
@@ -204,13 +204,13 @@
   margin-bottom: 2rem;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 1.05rem;
+  font-size: var(--fs-lead);
   letter-spacing: -0.015em;
   color: var(--text-bright);
 }
 
 .forge-logo:hover {
-  color: var(--accent-bright);
+  color: var(--primary-bright);
 }
 
 .forge-title {
@@ -225,7 +225,7 @@
 }
 
 .forge-desc {
-  font-size: 0.98rem;
+  font-size: var(--fs-body);
   line-height: 1.55;
   color: var(--text-secondary);
 }
@@ -237,7 +237,7 @@
 }
 
 .forge-input {
-  font-size: 1rem;
+  font-size: var(--fs-body);
   padding: 0.85rem 1rem;
 }
 
@@ -258,14 +258,14 @@
 .forge-footer {
   padding: 1.1rem 3.25rem;
   border-top: 1px solid var(--border-faint);
-  font-size: 0.9rem;
+  font-size: var(--fs-ui);
   color: var(--text-secondary);
 }
 
 .forge-footer a {
   margin-left: 0.3rem;
   font-weight: 600;
-  color: var(--accent-bright);
+  color: var(--primary-bright);
 }
 
 .forge-footer a:hover {

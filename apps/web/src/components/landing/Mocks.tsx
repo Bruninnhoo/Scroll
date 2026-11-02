@@ -188,11 +188,11 @@ export function LibraryMock() {
 }
 
 const TOKENS = [
-  { id: 'EV', x: 22, y: 38, bg: '#3e4a7a', selected: true },
-  { id: 'LM', x: 34, y: 56, bg: '#5a3e7a' },
-  { id: 'JP', x: 14, y: 62, bg: '#3e7a63' },
-  { id: 'G', x: 62, y: 28, bg: '#7a3e3e' },
-  { id: 'G', x: 70, y: 48, bg: '#7a3e3e' },
+  { id: 'EV', x: 22, y: 38, bg: '#465865', selected: true },
+  { id: 'LM', x: 34, y: 56, bg: '#6a4636' },
+  { id: 'JP', x: 14, y: 62, bg: '#46604f' },
+  { id: 'G', x: 62, y: 28, bg: '#6e3a35' },
+  { id: 'G', x: 70, y: 48, bg: '#6e3a35' },
 ]
 
 export function BoardMock() {

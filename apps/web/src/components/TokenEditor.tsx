@@ -4,7 +4,7 @@ import { uploadImage } from '../api/endpoints'
 import { useToast } from '../toast'
 import { Modal } from './Modal'
 
-const PRESET_COLORS = ['#3B82F6', '#EF4444', '#10B981', '#F59E0B', '#8B5CF6', '#EC4899', '#06B6D4', '#F97316', '#e5c97a']
+const PRESET_COLORS = ['#f2683c', '#d9434a', '#d0ab6b', '#6f9e5a', '#4fa59b', '#6f9fc0', '#9a7bc4', '#e9dfcf', '#5a5650']
 const MODAL_SIZE = 260
 const OUTPUT_SIZE = 140
 const SCALE_RATIO = OUTPUT_SIZE / MODAL_SIZE

@@ -7,14 +7,14 @@
 
 .form-label {
   display: block;
-  font-size: 0.86rem;
+  font-size: var(--fs-ui);
   font-weight: 500;
   color: var(--text-secondary);
 }
 
 .form-label-optional {
   margin-left: 0.3rem;
-  font-size: 0.8rem;
+  font-size: var(--fs-label);
   font-weight: 400;
   color: var(--text-muted);
 }
@@ -27,7 +27,7 @@
   width: 100%;
   padding: 0.75rem 0.95rem;
   font-family: var(--font-body);
-  font-size: 0.95rem;
+  font-size: var(--fs-ui);
   line-height: 1.4;
   color: var(--text-primary);
   background: var(--bg-input);
@@ -48,8 +48,8 @@
 .form-input:focus,
 .form-input:focus-visible {
   outline: none;
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px var(--accent-soft);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-soft);
 }
 
 .form-input:disabled {
@@ -123,12 +123,12 @@
 }
 
 .form-hint {
-  font-size: 0.8rem;
+  font-size: var(--fs-label);
   color: var(--text-muted);
 }
 
 .form-error {
-  font-size: 0.8rem;
+  font-size: var(--fs-label);
   color: var(--danger);
 }
 
@@ -147,7 +147,7 @@
   gap: 0.6rem;
   padding: 0.8rem 1rem;
   border-radius: var(--radius-md);
-  font-size: 0.86rem;
+  font-size: var(--fs-ui);
   line-height: 1.5;
 }
 
@@ -155,21 +155,21 @@
   flex-direction: column;
   gap: 0.2rem;
   background: var(--danger-soft);
-  border: 1px solid rgba(239, 91, 91, 0.35);
+  border: 1px solid rgba(229, 72, 77, 0.35);
   color: #ffb3ab;
 }
 
 .success-banner {
   background: var(--success-soft);
-  border: 1px solid rgba(62, 207, 142, 0.35);
+  border: 1px solid rgba(91, 191, 138, 0.35);
   color: #9fe8c6;
 }
 
 .credential-change-notice {
   align-items: center;
-  background: var(--accent-faint);
-  border: 1px solid rgba(250, 204, 21, 0.3);
-  color: var(--accent-bright);
+  background: var(--primary-faint);
+  border: 1px solid rgba(255, 240, 220, 0.3);
+  color: var(--primary-bright);
 }
 
 .credential-change-notice svg {

@@ -35,7 +35,7 @@ export function MapViewerModal({ map, onClose }: { map: LibraryMap; onClose: () 
     canvas.height = img.naturalHeight
     const ctx = canvas.getContext('2d')
     if (!ctx) return
-    ctx.strokeStyle = 'rgba(255, 215, 0, 0.6)'
+    ctx.strokeStyle = 'rgba(255, 240, 220, 0.6)'
     ctx.lineWidth = 2
     const r = map.gridCellSizePx / 2
     const w = r * 2

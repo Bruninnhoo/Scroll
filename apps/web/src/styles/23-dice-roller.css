@@ -72,7 +72,7 @@
 .dice-title {
   font-family: var(--font-heading);
   font-weight: 700;
-  font-size: 1.05rem;
+  font-size: var(--fs-lead);
   color: var(--text-bright);
   display: flex;
   align-items: center;
@@ -108,7 +108,7 @@
 
 .dice-section-label {
   font-family: var(--font-heading);
-  font-size: 0.7rem;
+  font-size: var(--fs-micro);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--text-muted);
@@ -139,13 +139,13 @@
 }
 
 .dice-preset-btn.active {
-  border-color: var(--accent);
-  background: var(--accent-faint);
+  border-color: var(--primary);
+  background: var(--primary-faint);
 }
 
 .dice-preset-name {
   font-family: var(--font-heading);
-  font-size: 0.85rem;
+  font-size: var(--fs-ui);
   color: var(--text-primary);
 }
 
@@ -168,7 +168,7 @@
   border-radius: var(--radius-sm);
   color: var(--text-secondary);
   font-family: var(--font-heading);
-  font-size: 0.82rem;
+  font-size: var(--fs-label);
   padding: 0.35rem 0.65rem;
   cursor: pointer;
   transition: border-color var(--t-fast), color var(--t-fast), background var(--t-fast);
@@ -182,9 +182,9 @@
 
 .dice-type-btn.active,
 .dice-count-btn.active {
-  border-color: var(--accent);
-  color: var(--accent);
-  background: var(--accent-faint);
+  border-color: var(--primary);
+  color: var(--primary);
+  background: var(--primary-faint);
 }
 
 .dice-controls-row {
@@ -198,7 +198,7 @@
   display: flex;
   align-items: center;
   gap: 0.45rem;
-  font-size: 0.82rem;
+  font-size: var(--fs-label);
   color: var(--text-secondary);
   cursor: pointer;
   padding-bottom: 0.1rem;
@@ -217,7 +217,7 @@
   color: var(--accent-ink);
   font-family: var(--font-body);
   font-weight: 600;
-  font-size: 0.95rem;
+  font-size: var(--fs-ui);
   padding: 0.7rem 1.5rem;
   cursor: pointer;
   transition: opacity var(--t-fast), box-shadow var(--t-fast);
@@ -259,7 +259,7 @@
   align-items: center;
   justify-content: center;
   font-family: var(--font-heading);
-  font-size: 1.1rem;
+  font-size: var(--fs-lead);
   font-weight: 700;
   color: var(--text-primary);
   transition: border-color var(--t-base);
@@ -297,14 +297,14 @@
 
 .dice-total-label {
   font-family: var(--font-heading);
-  font-size: 0.8rem;
+  font-size: var(--fs-label);
   color: var(--text-secondary);
   letter-spacing: 0.03em;
 }
 
 .dice-total-value {
   font-family: var(--font-heading);
-  font-size: 1.6rem;
+  font-size: var(--fs-stat);
   font-weight: 700;
   color: var(--accent-bright);
 }

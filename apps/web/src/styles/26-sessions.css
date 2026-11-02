@@ -44,7 +44,7 @@
   padding-top: 0.1rem;
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 1.1rem;
+  font-size: var(--fs-lead);
   letter-spacing: -0.02em;
   text-align: center;
   color: var(--primary-bright);
@@ -69,13 +69,13 @@
 .session-title {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 1rem;
+  font-size: var(--fs-body);
   letter-spacing: -0.01em;
   color: var(--text-bright);
 }
 
 .session-meta {
-  font-size: 0.8rem;
+  font-size: var(--fs-label);
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
 }
@@ -93,7 +93,7 @@
 
 .session-summary {
   margin-top: 0.2rem;
-  font-size: 0.86rem;
+  font-size: var(--fs-ui);
   line-height: 1.55;
   color: var(--text-secondary);
 }
@@ -111,7 +111,7 @@
   padding: 0.22rem 0.6rem;
   border-radius: var(--radius-pill);
   background: var(--bg-elevated);
-  font-size: 0.7rem;
+  font-size: var(--fs-micro);
   font-weight: 600;
   letter-spacing: 0.02em;
   color: var(--text-secondary);

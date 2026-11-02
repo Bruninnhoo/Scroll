@@ -89,7 +89,7 @@ function MapForm({ ctx }: { ctx: ContentFormCtx<'map'> }) {
     const ratio = Math.min(el.width / img.naturalWidth, el.height / img.naturalHeight)
     const w = img.naturalWidth * ratio
     const h = img.naturalHeight * ratio
-    c.strokeStyle = 'rgba(250, 204, 21, 0.55)'
+    c.strokeStyle = 'rgba(255, 240, 220, 0.55)'
     c.lineWidth = 1
     drawGrid(c, gridType, cell * ratio, el.left - box.left + (el.width - w) / 2, el.top - box.top + (el.height - h) / 2, w, h)
   }
@@ -240,7 +240,7 @@ function GridModal({ src, gridType, cell, onGridType, onCell, onClose }: {
     canvas.width = img.naturalWidth
     canvas.height = img.naturalHeight
     const c = canvas.getContext('2d')!
-    c.strokeStyle = 'rgba(250, 204, 21, 0.6)'
+    c.strokeStyle = 'rgba(255, 240, 220, 0.6)'
     c.lineWidth = 2
     drawGrid(c, gridType, cell, 0, 0, canvas.width, canvas.height)
   }

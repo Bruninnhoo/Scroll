@@ -163,14 +163,14 @@
 
 .token-modal-title {
   font-family: var(--font-heading);
-  font-size: 1.1rem;
+  font-size: var(--fs-lead);
   color: var(--gold);
   margin: 0;
   letter-spacing: 0.05em;
 }
 
 .token-modal-hint {
-  font-size: 0.72rem;
+  font-size: var(--fs-micro);
   color: var(--text-muted);
   margin: -0.75rem 0 0;
   text-align: center;

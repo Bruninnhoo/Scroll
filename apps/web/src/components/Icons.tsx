@@ -22,9 +22,9 @@ function base({ size = 20, ...rest }: IconProps) {
 export function Logo({ size = 28, ...rest }: IconProps) {
   return (
     <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden focusable={false} {...rest}>
-      <rect width="64" height="64" rx="14" fill="#1e1930" />
-      <polygon points="32,10 51,21 51,43 32,54 13,43 13,21" fill="none" stroke="#facc15" strokeWidth="3" strokeLinejoin="round" />
-      <polygon points="32,20 43,38 21,38" fill="#facc15" />
+      <rect width="64" height="64" rx="14" fill="#22201d" />
+      <polygon points="32,10 51,21 51,43 32,54 13,43 13,21" fill="none" stroke="#f2683c" strokeWidth="3" strokeLinejoin="round" />
+      <polygon points="32,20 43,38 21,38" fill="#f2683c" />
     </svg>
   )
 }

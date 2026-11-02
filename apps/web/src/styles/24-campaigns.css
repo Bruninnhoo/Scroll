@@ -7,7 +7,7 @@
   padding: 0.22rem 0.6rem;
   border-radius: var(--radius-pill);
   background: var(--bg-elevated);
-  font-size: 0.7rem;
+  font-size: var(--fs-micro);
   font-weight: 600;
   letter-spacing: 0.02em;
   color: var(--text-secondary);
@@ -20,8 +20,8 @@
 }
 
 .camp-chip-on_hiatus {
-  background: var(--accent-soft);
-  color: var(--accent-bright);
+  background: var(--tertiary-soft);
+  color: var(--tertiary);
 }
 
 .camp-chip-finished,
@@ -46,15 +46,15 @@
   padding: 0.2rem 0.6rem;
   border-radius: var(--radius-pill);
   background: var(--bg-elevated);
-  font-size: 0.7rem;
+  font-size: var(--fs-micro);
   font-weight: 600;
   color: var(--text-secondary);
   white-space: nowrap;
 }
 
 .camp-tag-system {
-  background: var(--accent-soft);
-  color: var(--accent-bright);
+  background: var(--primary-soft);
+  color: var(--primary-bright);
 }
 
 .camp-tag-more {
@@ -70,7 +70,7 @@
   background: linear-gradient(135deg, var(--primary-deep), var(--bg-elevated) 85%) center / cover no-repeat;
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 1.6rem;
+  font-size: var(--fs-stat);
   letter-spacing: -0.02em;
   color: var(--primary-ink);
   overflow: hidden;
@@ -107,7 +107,7 @@
   border-radius: var(--radius-pill);
   background: var(--primary-soft);
   color: var(--primary-bright);
-  font-size: 0.68rem;
+  font-size: var(--fs-micro);
   font-weight: 700;
   line-height: 1;
   font-variant-numeric: tabular-nums;
@@ -115,7 +115,7 @@
 
 .tab[aria-selected='true'] .camp-tab-badge {
   background: rgba(26, 20, 0, 0.18);
-  color: var(--accent-ink);
+  color: var(--primary-ink);
 }
 
 .camp-grid {
@@ -154,7 +154,7 @@
 }
 
 .camp-card .camp-cover::after {
-  background: linear-gradient(to top, var(--bg-void) 0%, rgba(11, 9, 20, 0.85) 38%, rgba(11, 9, 20, 0.2) 70%, transparent);
+  background: linear-gradient(to top, var(--bg-void) 0%, rgba(12, 11, 10, 0.85) 38%, rgba(12, 11, 10, 0.2) 70%, transparent);
   opacity: 1;
 }
 
@@ -192,7 +192,7 @@
 }
 
 .camp-card:has(.camp-card-name a:focus-visible) {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--primary);
   outline-offset: 3px;
 }
 
@@ -209,7 +209,7 @@
 }
 
 .camp-card-top .camp-chip {
-  background: rgba(11, 9, 20, 0.7);
+  background: rgba(12, 11, 10, 0.7);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
 }
@@ -249,7 +249,7 @@
 }
 
 .camp-card-members {
-  font-size: 0.78rem;
+  font-size: var(--fs-label);
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
 }
@@ -275,7 +275,7 @@
   height: 2rem;
   border: 1px solid transparent;
   border-radius: 50%;
-  background: rgba(11, 9, 20, 0.7);
+  background: rgba(12, 11, 10, 0.7);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
   color: var(--text-primary);
@@ -319,7 +319,7 @@
   border-radius: var(--radius-sm);
   background: none;
   color: var(--text-primary);
-  font-size: 0.88rem;
+  font-size: var(--fs-ui);
   font-weight: 500;
   text-align: left;
   cursor: pointer;
@@ -389,8 +389,8 @@
   height: 3rem;
   margin: 0 auto 0.4rem;
   border-radius: 50%;
-  background: var(--accent-soft);
-  color: var(--accent-bright);
+  background: var(--primary-soft);
+  color: var(--primary-bright);
 }
 
 .camp-join-icon svg {
@@ -407,7 +407,7 @@
 }
 
 .camp-join-desc {
-  font-size: 0.9rem;
+  font-size: var(--fs-ui);
   color: var(--text-secondary);
 }
 
@@ -462,14 +462,14 @@
   margin: 0 0 0.75rem;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 1.25rem;
+  font-size: var(--fs-title);
   letter-spacing: -0.015em;
   color: var(--text-bright);
 }
 
 .confirm-modal-body {
   margin: 0 0 1.25rem;
-  font-size: 0.88rem;
+  font-size: var(--fs-ui);
   line-height: 1.6;
   color: var(--text-secondary);
 }
@@ -483,7 +483,7 @@
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
   background: var(--bg-input);
-  font-size: 0.82rem;
+  font-size: var(--fs-label);
   color: var(--text-secondary);
   cursor: pointer;
   user-select: none;
@@ -514,7 +514,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  font-size: 0.9rem;
+  font-size: var(--fs-ui);
   font-weight: 500;
   color: var(--text-secondary);
 }
@@ -527,7 +527,7 @@
 }
 
 .camp-back:hover {
-  color: var(--accent-bright);
+  color: var(--primary-bright);
 }
 
 .camp-back:hover svg {
@@ -563,7 +563,7 @@
 }
 
 .camp-head-cover::after {
-  background: linear-gradient(to top, var(--bg-void) 0%, rgba(11, 9, 20, 0.82) 45%, rgba(11, 9, 20, 0.45) 100%);
+  background: linear-gradient(to top, var(--bg-void) 0%, rgba(12, 11, 10, 0.82) 45%, rgba(12, 11, 10, 0.45) 100%);
   opacity: 1;
 }
 
@@ -648,13 +648,13 @@
 .camp-live-text strong {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 1rem;
+  font-size: var(--fs-body);
   letter-spacing: -0.01em;
   color: var(--text-bright);
 }
 
 .camp-live-text span {
-  font-size: 0.84rem;
+  font-size: var(--fs-ui);
   color: var(--text-secondary);
   white-space: nowrap;
   overflow: hidden;
@@ -678,11 +678,11 @@
 
 @keyframes live-pulse {
   0% {
-    box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.5);
+    box-shadow: 0 0 0 0 rgba(91, 191, 138, 0.5);
   }
 
   100% {
-    box-shadow: 0 0 0 10px rgba(52, 211, 153, 0);
+    box-shadow: 0 0 0 10px rgba(91, 191, 138, 0);
   }
 }
 
@@ -693,10 +693,10 @@
 }
 
 .camp-live-readonly {
-  background: var(--accent-faint);
-  border-color: rgba(250, 204, 21, 0.3);
-  color: var(--accent-bright);
-  font-size: 0.9rem;
+  background: var(--primary-faint);
+  border-color: rgba(255, 240, 220, 0.3);
+  color: var(--primary-bright);
+  font-size: var(--fs-ui);
 }
 
 .camp-live-readonly svg {
@@ -736,7 +736,7 @@
   gap: 0.6rem;
   padding: 0.6rem 0.75rem 0.6rem 0.9rem;
   border-radius: var(--radius-md);
-  font-size: 0.92rem;
+  font-size: var(--fs-ui);
   font-weight: 500;
   color: var(--text-secondary);
   transition: background var(--t-fast), color var(--t-fast);
@@ -773,18 +773,18 @@
   bottom: 0.65rem;
   width: 2px;
   border-radius: 2px;
-  background: var(--accent);
+  background: var(--primary);
 }
 
 .camp-nav-item[aria-current='page'] svg {
-  color: var(--accent-bright);
+  color: var(--primary);
 }
 
 .camp-nav-count {
   padding: 0.1rem 0.45rem;
   border-radius: var(--radius-pill);
   background: var(--primary-soft);
-  font-size: 0.7rem;
+  font-size: var(--fs-micro);
   font-weight: 700;
   color: var(--primary-bright);
   font-variant-numeric: tabular-nums;
@@ -804,7 +804,7 @@
 
 .camp-overview-desc {
   max-width: 62ch;
-  font-size: 0.98rem;
+  font-size: var(--fs-body);
   line-height: 1.65;
   color: var(--text-secondary);
   overflow-wrap: anywhere;
@@ -840,7 +840,7 @@ a.camp-ov-card:hover {
   gap: 0.5rem;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 1.02rem;
+  font-size: var(--fs-body);
   letter-spacing: -0.015em;
   color: var(--text-bright);
 }
@@ -866,7 +866,7 @@ a.camp-ov-card:hover {
   align-items: center;
   gap: 0.3rem;
   margin-top: auto;
-  font-size: 0.82rem;
+  font-size: var(--fs-label);
   color: var(--text-muted);
 }
 
@@ -877,7 +877,7 @@ a.camp-ov-card:hover {
 }
 
 a.camp-ov-card:hover .camp-ov-foot {
-  color: var(--accent-bright);
+  color: var(--primary-bright);
 }
 
 a.camp-ov-card:hover .camp-ov-foot svg {
@@ -902,7 +902,7 @@ a.camp-ov-card:hover .camp-ov-foot svg {
   padding: 0.6rem 0.7rem;
   border-radius: var(--radius-md);
   color: var(--text-primary);
-  font-size: 0.92rem;
+  font-size: var(--fs-ui);
   transition: background var(--t-fast), color var(--t-fast);
 }
 
@@ -924,7 +924,7 @@ a.camp-ov-card:hover .camp-ov-foot svg {
 .camp-ov-acervo-list strong {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 1.05rem;
+  font-size: var(--fs-lead);
   color: var(--text-bright);
   font-variant-numeric: tabular-nums;
 }
@@ -965,7 +965,7 @@ a.camp-ov-card:hover .camp-ov-foot svg {
   flex-direction: column;
   gap: 0.4rem;
   list-style: none;
-  font-size: 0.88rem;
+  font-size: var(--fs-ui);
   color: var(--text-primary);
 }
 
@@ -985,7 +985,7 @@ a.camp-ov-card:hover .camp-ov-foot svg {
 .camp-table-desc {
   padding-top: 0.75rem;
   border-top: 1px solid var(--border-faint);
-  font-size: 0.86rem;
+  font-size: var(--fs-ui);
   line-height: 1.55;
   color: var(--text-secondary);
 }
@@ -1014,7 +1014,7 @@ a.camp-ov-card:hover .camp-ov-foot svg {
 }
 
 .gm-badge-label {
-  font-size: 0.84rem;
+  font-size: var(--fs-ui);
   color: var(--text-muted);
 }
 
@@ -1081,7 +1081,7 @@ a.camp-ov-card:hover .camp-ov-foot svg {
   background: transparent;
   border: 2px dashed var(--border-default);
   color: var(--text-muted);
-  font-size: 0.9rem;
+  font-size: var(--fs-ui);
   font-weight: 500;
 }
 
@@ -1120,7 +1120,7 @@ a.camp-ov-card:hover .camp-ov-foot svg {
   border-radius: 50%;
   background: var(--primary-soft);
   font-family: var(--font-display);
-  font-size: 0.7rem;
+  font-size: var(--fs-micro);
   font-weight: 700;
   color: var(--primary-bright);
   overflow: hidden;
@@ -1133,18 +1133,18 @@ a.camp-ov-card:hover .camp-ov-foot svg {
 }
 
 .facepile-profile-card-name {
-  font-size: 0.86rem;
+  font-size: var(--fs-ui);
   font-weight: 600;
   color: var(--text-bright);
 }
 
 .facepile-profile-card-since {
-  font-size: 0.72rem;
+  font-size: var(--fs-micro);
   color: var(--text-muted);
 }
 
 .facepile-capacity {
-  font-size: 0.82rem;
+  font-size: var(--fs-label);
   color: var(--text-muted);
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
@@ -1162,7 +1162,7 @@ a.camp-ov-card:hover .camp-ov-foot svg {
   gap: 0.4rem;
   flex-shrink: 0;
   padding: 0.4rem 0.5rem 0.4rem 0.9rem;
-  background: rgba(23, 19, 38, 0.75);
+  background: rgba(25, 24, 22, 0.75);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border: 1px solid var(--border-default);
@@ -1171,7 +1171,7 @@ a.camp-ov-card:hover .camp-ov-foot svg {
 
 .camp-invite-label {
   margin-right: 0.2rem;
-  font-size: 0.72rem;
+  font-size: var(--fs-micro);
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -1182,9 +1182,9 @@ a.camp-ov-card:hover .camp-ov-foot svg {
   min-width: 8ch;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 1.05rem;
+  font-size: var(--fs-lead);
   letter-spacing: 0.16em;
-  color: var(--accent);
+  color: var(--primary);
   font-variant-numeric: tabular-nums;
 }
 
@@ -1221,7 +1221,7 @@ a.camp-ov-card:hover .camp-ov-foot svg {
   position: absolute;
   right: 0.6rem;
   top: calc(100% + 0.3rem);
-  font-size: 0.74rem;
+  font-size: var(--fs-micro);
   color: var(--success);
 }
 
@@ -1229,7 +1229,7 @@ a.camp-ov-card:hover .camp-ov-foot svg {
 .camp-form-lead {
   max-width: 56ch;
   margin-top: 0.4rem;
-  font-size: 0.95rem;
+  font-size: var(--fs-ui);
   color: var(--text-secondary);
 }
 
@@ -1251,7 +1251,7 @@ a.camp-ov-card:hover .camp-ov-foot svg {
 
 .camp-form-aside-label {
   margin-bottom: 0.6rem;
-  font-size: 0.8rem;
+  font-size: var(--fs-label);
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -1267,7 +1267,7 @@ a.camp-ov-card:hover .camp-ov-foot svg {
 .form-hint {
   display: block;
   margin-top: 0.4rem;
-  font-size: 0.8rem;
+  font-size: var(--fs-label);
   line-height: 1.45;
   color: var(--text-muted);
 }
@@ -1297,8 +1297,8 @@ a.camp-ov-card:hover .camp-ov-foot svg {
 .camp-cover-drop:hover,
 .camp-cover-drop:focus-visible,
 .camp-cover-drop.dragging {
-  border-color: var(--accent);
-  background: var(--accent-faint);
+  border-color: var(--primary);
+  background: var(--primary-faint);
 }
 
 .camp-cover-drop-icon {
@@ -1319,12 +1319,12 @@ a.camp-ov-card:hover .camp-ov-foot svg {
 
 .camp-cover-drop-hint {
   font-weight: 600;
-  font-size: 0.95rem;
+  font-size: var(--fs-ui);
   color: var(--text-bright);
 }
 
 .camp-cover-drop-sub {
-  font-size: 0.8rem;
+  font-size: var(--fs-label);
   color: var(--text-muted);
 }
 
@@ -1353,7 +1353,7 @@ a.camp-ov-card:hover .camp-ov-foot svg {
 }
 
 .camp-cover-preview-actions .btn-danger {
-  background: rgba(11, 9, 20, 0.7);
+  background: rgba(12, 11, 10, 0.7);
   backdrop-filter: blur(6px);
 }
 
@@ -1407,7 +1407,7 @@ a.camp-ov-card:hover .camp-ov-foot svg {
   height: 2.25rem;
   border-radius: var(--radius-sm);
   background: var(--primary-soft);
-  font-size: 0.78rem;
+  font-size: var(--fs-label);
   color: var(--primary-bright);
   overflow: hidden;
 }
@@ -1433,7 +1433,7 @@ a.camp-ov-card:hover .camp-ov-foot svg {
 }
 
 .content-section-name {
-  font-size: 0.9rem;
+  font-size: var(--fs-ui);
   font-weight: 500;
   color: var(--text-primary);
   white-space: nowrap;
@@ -1442,14 +1442,14 @@ a.camp-ov-card:hover .camp-ov-foot svg {
 }
 
 .content-section-meta {
-  font-size: 0.74rem;
+  font-size: var(--fs-micro);
   color: var(--text-muted);
 }
 
 .content-section-remove {
   padding: 0.2rem 0.45rem;
   border-radius: var(--radius-sm);
-  font-size: 1.1rem;
+  font-size: var(--fs-lead);
   font-weight: 700;
   color: var(--danger);
   opacity: 0.8;
@@ -1514,17 +1514,17 @@ a.camp-ov-card:hover .camp-ov-foot svg {
   }
 
   .camp-nav-item[aria-current='page'] {
-    background: var(--accent);
-    color: var(--accent-ink);
+    background: var(--primary);
+    color: var(--primary-ink);
   }
 
   .camp-nav-item[aria-current='page'] svg {
-    color: var(--accent-ink);
+    color: var(--primary-ink);
   }
 
   .camp-nav-item[aria-current='page'] .camp-nav-count {
     background: rgba(26, 20, 0, 0.18);
-    color: var(--accent-ink);
+    color: var(--primary-ink);
   }
 
   .camp-table {

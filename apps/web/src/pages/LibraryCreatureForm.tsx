@@ -221,7 +221,7 @@ function CreatureForm({ ctx }: { ctx: ContentFormCtx<'creature'> }) {
   const [tab, setTab] = useState('casca')
   const [errors, setErrors] = useState<AdaptationErrors>({})
   const [art, setArt] = useState({ file: null as File | null, url: c?.thumbnailUrl ?? null })
-  const [token, setToken] = useState<TokenValue>(c?.token ?? { borderColor: '#facc15' })
+  const [token, setToken] = useState<TokenValue>(c?.token ?? { borderColor: '#f2683c' })
   const [form, setForm] = useState(() => ({
     name: c?.name ?? '',
     lore: c?.lore ?? '',
