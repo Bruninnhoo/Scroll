@@ -130,7 +130,7 @@ export function Board() {
       const char = t.type === 'player' ? characters.find((c) => c.id === t.id) : undefined
       return {
         name: char?.characterDisplayName ?? t.name,
-        border: char?.token.borderColor || (t.type === 'player' ? 'var(--accent)' : 'var(--danger)'),
+        border: char?.token.borderColor || (t.type === 'player' ? 'var(--primary)' : 'var(--danger)'),
         hp: char?.currentHp,
         maxHp: char?.maxHp,
       }

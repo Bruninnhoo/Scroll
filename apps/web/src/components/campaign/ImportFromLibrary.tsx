@@ -6,6 +6,7 @@ import { campaignsApi, librariesApi } from '../../api/endpoints'
 import type { CampaignImport, Library } from '../../api/types'
 import { useRpgSystems } from '../../hooks/useRpgSystems'
 import { useToast } from '../../toast'
+import { IconLibrary } from '../Icons'
 import { CONTENT_GROUPS, ImportLibraryModal } from '../ImportLibraryModal'
 
 type ImportedGroup = {
@@ -45,7 +46,7 @@ function ImportedLibraryRow({ group, readOnly, removing, onRemove }: { group: Im
   return (
     <div className="ifl-card ifl-imported-card">
       <div className="ifl-card-thumb">
-        {group.libraryIconUrl ? <img src={group.libraryIconUrl} alt={group.libraryName ?? ''} /> : <span className="ifl-card-placeholder">✦</span>}
+        {group.libraryIconUrl ? <img src={group.libraryIconUrl} alt={group.libraryName ?? ''} /> : <span className="ifl-card-placeholder"><IconLibrary /></span>}
       </div>
       <div className="ifl-card-info">
         <div className="ifl-card-name">{group.libraryName}</div>
@@ -69,7 +70,7 @@ function LibraryRow({ lib, systemName, onImport }: { lib: Library; systemName?: 
   return (
     <div className="ifl-card">
       <div className="ifl-card-thumb">
-        {lib.iconUrl ? <img src={lib.iconUrl} alt={lib.name} /> : <span className="ifl-card-placeholder">✦</span>}
+        {lib.iconUrl ? <img src={lib.iconUrl} alt={lib.name} /> : <span className="ifl-card-placeholder"><IconLibrary /></span>}
       </div>
       <div className="ifl-card-info">
         <div className="ifl-card-name">{lib.name}</div>

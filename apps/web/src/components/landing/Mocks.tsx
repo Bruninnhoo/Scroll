@@ -1,4 +1,4 @@
-import { IconCheck, IconChat, IconDownload, IconGrid, IconHeart, IconInitiative, IconKey, IconMap, IconShield, IconStar, IconUsers } from '../Icons'
+import { IconCheck, IconChat, IconDownload, IconGrid, IconHeart, IconInitiative, IconJoin, IconMap, IconShield, IconStar, IconUsers } from '../Icons'
 
 /**
  * Demonstrações do produto com dados sintéticos.
@@ -84,7 +84,7 @@ export function CampaignMock() {
           <div className="mock-code" style={{ marginLeft: 'auto' }}>
             K7Q2····
             <button type="button" tabIndex={-1} aria-hidden>
-              <IconKey />
+              <IconJoin />
             </button>
           </div>
         </div>

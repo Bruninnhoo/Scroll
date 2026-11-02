@@ -5,7 +5,7 @@ import { errorMessage } from '../api/client'
 import { campaignsApi, librariesApi } from '../api/endpoints'
 import type { Library, LibraryContent } from '../api/types'
 import { useToast } from '../toast'
-import { IconCheck, IconClaw, IconDownload, IconMap, IconSpell, IconSword } from './Icons'
+import { IconCheck, IconClaw, IconClose, IconDownload, IconLibrary, IconMap, IconSpell, IconSword } from './Icons'
 import { Modal } from './Modal'
 
 export const CONTENT_GROUPS: { key: 'creatures' | 'items' | 'spells' | 'maps'; type: ContentType; label: string; icon: ReactNode }[] = [
@@ -106,7 +106,7 @@ export function ImportLibraryModal({
       <Modal onClose={onClose} className="import-lib-modal">
         <div className="import-lib-panel">
           <div className="import-lib-success">
-            <div className="import-lib-success-icon">✓</div>
+            <div className="import-lib-success-icon"><IconCheck /></div>
             <div className="import-lib-success-msg">
               {[
                 result.imported > 0 && plural(result.imported, 'item importado', 'itens importados'),
@@ -138,7 +138,7 @@ export function ImportLibraryModal({
             {library.thumbnailUrl ? (
               <img src={library.thumbnailUrl} alt={library.name} className="import-lib-header-thumb" />
             ) : (
-              <div className="import-lib-header-thumb import-lib-header-thumb--placeholder">✦</div>
+              <div className="import-lib-header-thumb import-lib-header-thumb--placeholder"><IconLibrary /></div>
             )}
             <div>
               <div className="import-lib-header-label">Importar biblioteca</div>
@@ -146,7 +146,7 @@ export function ImportLibraryModal({
             </div>
           </div>
           <button className="dice-close-btn" onClick={onClose} aria-label="Fechar">
-            ✕
+            <IconClose />
           </button>
         </div>
 
@@ -319,7 +319,7 @@ function ItemsGroup({
               {preview ? (
                 <img src={preview} alt="" className="import-lib-item-thumb" />
               ) : (
-                <span className="import-lib-item-icon-placeholder">✦</span>
+                <span className="import-lib-item-icon-placeholder"><IconLibrary /></span>
               )}
               <span className="import-lib-item-name">{item.name}</span>
             </label>

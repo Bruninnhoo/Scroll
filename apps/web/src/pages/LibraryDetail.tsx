@@ -202,22 +202,28 @@ export function LibraryDetail() {
         </section>
 
         <div className="lib-content-head">
-          <div className="tabs" role="tablist" aria-label="Tipo de conteúdo">
-            {tabs.map((g) => (
-              <button
-                key={g.key}
-                role="tab"
-                aria-selected={tab === g.key}
-                data-tab={g.key}
-                className="tab"
-                onClick={() => setTab(g.key)}
-              >
-                {g.icon}
-                {g.label}
-                <span className="lib-tab-count">{library.contents[g.key].length}</span>
-              </button>
-            ))}
-          </div>
+          {tabs.length === 1 ? (
+            <h2 className="lib-content-title">
+              {tabs[0]!.icon} {tabs[0]!.label}
+            </h2>
+          ) : (
+            <div className="tabs" role="tablist" aria-label="Tipo de conteúdo">
+              {tabs.map((g) => (
+                <button
+                  key={g.key}
+                  role="tab"
+                  aria-selected={tab === g.key}
+                  data-tab={g.key}
+                  className="tab"
+                  onClick={() => setTab(g.key)}
+                >
+                  {g.icon}
+                  {g.label}
+                  <span className="lib-tab-count">{library.contents[g.key].length}</span>
+                </button>
+              ))}
+            </div>
+          )}
           {isOwner && (
             <Link to={`/library/${library.id}/${tab}/new`} className="btn btn-secondary btn-sm">
               <IconPlus /> {SINGULAR[tab]}

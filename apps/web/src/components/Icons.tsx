@@ -330,3 +330,11 @@ export const IconPin = (p: IconProps) => (
     <path d="M12 13.5v7" />
   </svg>
 )
+
+/** Entrar numa mesa (código da campanha): porta com seta. A chave fica para o convite de cadastro. */
+export const IconJoin = (p: IconProps) => (
+  <svg {...base(p)}>
+    <path d="M14 3.5h4.5a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H14" />
+    <path d="M4 12h10.5M11 8.5 14.5 12 11 15.5" />
+  </svg>
+)

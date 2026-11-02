@@ -85,16 +85,6 @@ export function Navbar({ transparent = false }: { transparent?: boolean }) {
         </ul>
 
         <div className="navbar-actions">
-          {user && (
-            <button
-              className="navbar-invite-btn navbar-desktop-only"
-              title="Gera um código INV para alguém criar conta no Scrollforge"
-              onClick={() => setInviteOpen(true)}
-            >
-              <IconKey />
-              Convite de cadastro
-            </button>
-          )}
           {user ? (
             <div className="navbar-avatar-wrapper">
               <button
@@ -120,6 +110,16 @@ export function Navbar({ transparent = false }: { transparent?: boolean }) {
                   <Link to="/profile" className="navbar-user-menu-item" onClick={() => setMenuOpen(false)}>
                     Minha conta
                   </Link>
+                  <button
+                    className="navbar-user-menu-item"
+                    title="Gera um código INV para alguém criar conta no Scrollforge"
+                    onClick={() => {
+                      setMenuOpen(false)
+                      setInviteOpen(true)
+                    }}
+                  >
+                    <IconKey /> Convite de cadastro
+                  </button>
                   <div className="navbar-user-menu-divider" />
                   <button className="navbar-user-menu-item danger" onClick={handleLogout}>
                     Sair

@@ -4,7 +4,7 @@ import { campaignsApi, templatesApi } from '../api/endpoints'
 import type { Campaign, CharacterTemplate } from '../api/types'
 import { initials } from '../components/characters/initials'
 import { Avatar, nextSessionLabel, seatsLabel } from '../components/campaign/CampaignCard'
-import { IconArrowRight, IconGrid, IconKey, IconPlus, IconSheet, IconUsers } from '../components/Icons'
+import { IconArrowRight, IconGrid, IconJoin, IconPlus, IconSheet, IconUsers } from '../components/Icons'
 import { recentIndex } from '../recent'
 
 const STATUS_LABEL: Record<Campaign['status'], string> = {
@@ -80,7 +80,7 @@ export function Dashboard() {
               <IconPlus /> Nova ficha
             </Link>
             <Link to="/campaigns?join" className="btn btn-ghost">
-              <IconKey /> Entrar com código
+              <IconJoin /> Entrar numa mesa
             </Link>
           </div>
         </header>
@@ -144,7 +144,7 @@ export function Dashboard() {
                   Criar campanha
                 </Link>
                 <Link to="/campaigns?join" className="btn btn-ghost btn-sm">
-                  <IconKey /> Entrar com código
+                  <IconJoin /> Entrar numa mesa
                 </Link>
               </Empty>
             ) : (

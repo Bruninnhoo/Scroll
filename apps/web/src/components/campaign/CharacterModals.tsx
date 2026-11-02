@@ -5,6 +5,7 @@ import { errorMessage } from '../../api/client'
 import { charactersApi, templatesApi } from '../../api/endpoints'
 import type { CampaignCharacter } from '../../api/types'
 import { useToast } from '../../toast'
+import { IconCheck, IconClose } from '../Icons'
 import { Modal } from '../Modal'
 
 export const getInitials = (name: string | null | undefined) =>
@@ -40,7 +41,7 @@ export function AddCharModal({ campaignId, onClose }: { campaignId: string; onCl
         <div className="cc-modal-header">
           <span className="cc-modal-title">Escolher ficha</span>
           <button className="dice-close-btn" onClick={onClose}>
-            ✕
+            <IconClose />
           </button>
         </div>
 
@@ -69,7 +70,7 @@ export function AddCharModal({ campaignId, onClose }: { campaignId: string; onCl
                   <div className="cc-template-name">{t.name}</div>
                   {t.systemName && <div className="cc-template-sub">{t.systemName}</div>}
                 </div>
-                {selected === t.id && <span className="cc-template-check">✓</span>}
+                {selected === t.id && <span className="cc-template-check"><IconCheck /></span>}
               </button>
             ))}
           </div>
@@ -112,7 +113,7 @@ export function EditCharModal({ cc, onClose }: { cc: CampaignCharacter; onClose:
         <div className="cc-modal-header">
           <span className="cc-modal-title">{cc.characterDisplayName}</span>
           <button className="dice-close-btn" onClick={onClose}>
-            ✕
+            <IconClose />
           </button>
         </div>
 

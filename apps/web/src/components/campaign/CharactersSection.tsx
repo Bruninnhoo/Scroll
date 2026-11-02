@@ -19,7 +19,7 @@ export function HpBar({ current, max }: { current: number | null; max: number | 
     pct > 50
       ? 'var(--success)'
       : pct > 25
-        ? 'var(--accent)'
+        ? 'var(--warning)'
         : 'var(--danger)'
   return (
     <div className="cc-hp-bar-wrap">

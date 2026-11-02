@@ -199,10 +199,10 @@ export function CharacterDetail() {
                           <span className="sheet-stat-value">
                             {s.value}
                             {s.unit && <small> {s.unit}</small>}
+                            {s.note && <small> {s.note}</small>}
                           </span>
                           <span className="sheet-stat-label">
                             {s.label}
-                            {s.note && <em> · {s.note}</em>}
                           </span>
                         </>
                       )

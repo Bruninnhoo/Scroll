@@ -6,7 +6,7 @@ import { campaignsApi } from '../api/endpoints'
 import type { Campaign } from '../api/types'
 import { CampaignCard } from '../components/campaign/CampaignCard'
 import { ConfirmModal } from '../components/ConfirmModal'
-import { IconBook, IconEdit, IconKey, IconLogout, IconMore, IconPlus, IconRestore, IconTrash, IconUsers } from '../components/Icons'
+import { IconBook, IconEdit, IconJoin, IconLogout, IconMore, IconPlus, IconRestore, IconTrash, IconUsers } from '../components/Icons'
 import { Modal } from '../components/Modal'
 import { useToast } from '../toast'
 
@@ -185,7 +185,7 @@ export function Campaigns() {
           </div>
           <div className="chars-header-actions">
             <button className="btn btn-ghost" onClick={() => setShowJoin(true)}>
-              <IconKey /> Entrar com código
+              <IconJoin /> Entrar numa mesa
             </button>
             <Link to="/campaigns/new" className="btn btn-primary">
               <IconPlus /> Nova campanha
@@ -212,7 +212,7 @@ export function Campaigns() {
             <p className="chars-empty-desc">Crie a sua ou entre em uma mesa com o código do Mestre.</p>
             <div className="chars-empty-actions">
               <button className="btn btn-ghost" onClick={() => setShowJoin(true)}>
-                <IconKey /> Entrar com código
+                <IconJoin /> Entrar numa mesa
               </button>
               <Link to="/campaigns/new" className="btn btn-primary">
                 Criar campanha
@@ -234,7 +234,7 @@ export function Campaigns() {
         <Modal onClose={closeJoin} className="camp-join-backdrop" labelledBy="camp-join-title">
           <div className="camp-join-modal">
             <div className="camp-join-icon">
-              <IconKey />
+              <IconJoin />
             </div>
             <h2 className="camp-join-title" id="camp-join-title">
               Entrar em uma campanha

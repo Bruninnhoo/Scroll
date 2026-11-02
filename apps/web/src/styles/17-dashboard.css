@@ -635,12 +635,19 @@ a.dash-hero-name:hover {
 }
 
 .dash-chip-live {
-  background: var(--accent-soft);
-  color: var(--accent-bright);
+  background: var(--success-soft);
+  color: var(--success);
 }
 
 @media (max-width: 760px) {
   .dash-head-actions {
     flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 600px) {
+  /* Card estreito: véu de baixo para cima, senão o título cai sobre a capa */
+  .dash-hero::after {
+    background: linear-gradient(to top, var(--bg-void) 0%, rgba(12, 11, 10, 0.88) 50%, rgba(12, 11, 10, 0.3) 85%, transparent);
   }
 }

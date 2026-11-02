@@ -1108,11 +1108,11 @@
 
 .sheet-ability-die {
   position: absolute;
-  top: 0.4rem;
-  right: 0.4rem;
+  bottom: 0.45rem;
+  right: 0.45rem;
   display: flex;
   color: var(--accent);
-  opacity: 0;
+  opacity: 0.35;
   transition: opacity var(--t-fast);
 }
 
@@ -1335,5 +1335,12 @@
   .sheet-roll-total {
     transition: none;
     animation: none;
+  }
+}
+
+/* Toque não tem hover: o dado fica sempre à vista para dizer que o atributo rola */
+@media (hover: none) {
+  .sheet-ability-die {
+    opacity: 0.75;
   }
 }

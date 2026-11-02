@@ -154,7 +154,7 @@
 }
 
 .camp-card .camp-cover::after {
-  background: linear-gradient(to top, var(--bg-void) 0%, rgba(12, 11, 10, 0.85) 38%, rgba(12, 11, 10, 0.2) 70%, transparent);
+  background: linear-gradient(to top, var(--bg-void) 0%, rgba(12, 11, 10, 0.9) 55%, rgba(12, 11, 10, 0.35) 80%, transparent);
   opacity: 1;
 }
 
@@ -1625,7 +1625,7 @@ a.camp-ov-card:hover .camp-ov-foot svg {
 
 .camp-seats {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
   gap: 0.6rem;
   list-style: none;
 }
@@ -1786,7 +1786,7 @@ a.camp-ov-card:hover .camp-ov-foot svg {
 }
 
 .camp-card-next.is-live {
-  color: var(--accent-bright);
+  color: var(--success);
 }
 
 .camp-card-faces {

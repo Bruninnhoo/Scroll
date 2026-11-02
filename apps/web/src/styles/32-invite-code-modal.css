@@ -120,7 +120,7 @@
 
 .invite-modal-result-label {
   font-family: var(--font-heading);
-  font-size: 0.65rem;
+  font-size: var(--fs-micro);
   letter-spacing: 0.25em;
   text-transform: uppercase;
   color: var(--gold-dim);
@@ -164,9 +164,9 @@
 }
 
 .invite-copy-btn--copied {
-  background: rgba(74, 222, 128, 0.1);
+  background: rgba(91, 191, 138, 0.1);
   color: var(--success);
-  border: 1px solid rgba(74, 222, 128, 0.35);
+  border: 1px solid rgba(91, 191, 138, 0.35);
   pointer-events: none;
   width: 100%;
 }
@@ -191,7 +191,7 @@
   display: inline-block;
   width: 0.9rem;
   height: 0.9rem;
-  border: 2px solid rgba(245, 232, 208, 0.25);
+  border: 2px solid rgba(233, 223, 207, 0.25);
   border-top-color: var(--text-bright);
   border-radius: 50%;
   animation: invite-spin 0.7s linear infinite;
@@ -199,7 +199,7 @@
 }
 
 .invite-spinner--dark {
-  border-color: rgba(176, 144, 112, 0.2);
+  border-color: rgba(174, 165, 150, 0.2);
   border-top-color: var(--text-secondary);
 }
 

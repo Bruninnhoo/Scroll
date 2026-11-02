@@ -55,7 +55,7 @@
 
 .btn-secondary:hover:not(:disabled) {
   border-color: var(--border-strong);
-  background: #222631;
+  background: #2b2824;
   color: var(--text-bright);
 }
 

@@ -5,7 +5,7 @@ import { errorMessage } from '../../api/client'
 import { sessionsApi } from '../../api/endpoints'
 import type { Campaign, Session } from '../../api/types'
 import { useToast } from '../../toast'
-import { IconCalendar, IconCheck, IconGrid, IconMap, IconPlay, IconPlus } from '../Icons'
+import { IconCalendar, IconCheck, IconClose, IconGrid, IconMap, IconPlay, IconPlus } from '../Icons'
 import { Modal } from '../Modal'
 
 const STATUS_LABELS: Record<Session['status'], string> = { scheduled: 'Agendada', active: 'Em andamento', ended: 'Encerrada' }
@@ -49,7 +49,7 @@ function SessionModal({ campaignId, session, onClose }: { campaignId: string; se
         <div className="cc-modal-header">
           <span className="cc-modal-title">{session ? 'Editar sessão' : 'Nova sessão'}</span>
           <button className="dice-close-btn" onClick={onClose}>
-            ✕
+            <IconClose />
           </button>
         </div>
 

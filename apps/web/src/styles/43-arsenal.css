@@ -53,7 +53,7 @@
 }
 
 .arsenal-starter-text--on {
-  color: rgba(242, 208, 107, 0.8);
+  color: rgba(208, 171, 107, 0.8);
 }
 
 .arsenal-qty-input {
@@ -65,7 +65,7 @@
   background: rgba(0, 0, 0, 0.25);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 0.25rem;
-  color: rgba(242, 208, 107, 0.9);
+  color: rgba(208, 171, 107, 0.9);
   appearance: none;
   -moz-appearance: textfield;
   transition: border-color 0.15s;

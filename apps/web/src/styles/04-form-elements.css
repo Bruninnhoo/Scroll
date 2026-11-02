@@ -156,13 +156,13 @@
   gap: 0.2rem;
   background: var(--danger-soft);
   border: 1px solid rgba(229, 72, 77, 0.35);
-  color: #ffb3ab;
+  color: var(--crimson-bright);
 }
 
 .success-banner {
   background: var(--success-soft);
   border: 1px solid rgba(91, 191, 138, 0.35);
-  color: #9fe8c6;
+  color: var(--success);
 }
 
 .credential-change-notice {

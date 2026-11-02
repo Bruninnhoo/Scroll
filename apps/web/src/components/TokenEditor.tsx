@@ -2,7 +2,7 @@ import type { CharacterToken } from '@scrollforge/shared'
 import { useEffect, useRef, useState } from 'react'
 import { uploadImage } from '../api/endpoints'
 import { useToast } from '../toast'
-import { IconEdit } from './Icons'
+import { IconCheck, IconClose, IconEdit, IconSync } from './Icons'
 import { Modal } from './Modal'
 
 const PRESET_COLORS = ['#f2683c', '#d9434a', '#d0ab6b', '#6f9e5a', '#4fa59b', '#6f9fc0', '#9a7bc4', '#e9dfcf', '#5a5650']
@@ -217,7 +217,7 @@ export function TokenEditor({
               style={{ width: '100%' }}
               onClick={() => fileRef.current?.click()}
             >
-              {hasThumbnail ? '↻ Alterar imagem' : '+ Enviar imagem'}
+              {hasThumbnail ? <><IconSync /> Alterar imagem</> : 'Enviar imagem'}
             </button>
             {artUrl && (
               <button
@@ -236,7 +236,7 @@ export function TokenEditor({
                 style={{ width: '100%', marginTop: '0.35rem' }}
                 onClick={remove}
               >
-                ✕ Remover token
+                <IconClose /> Remover token
               </button>
             )}
             <div className="token-popover-divider" />
@@ -278,7 +278,7 @@ export function TokenEditor({
                 Cancelar
               </button>
               <button type="button" className="btn btn-primary" onClick={apply} disabled={applying}>
-                {applying ? 'Aplicando…' : '✓ Aplicar Token'}
+                {applying ? 'Aplicando…' : <><IconCheck /> Aplicar token</>}
               </button>
             </div>
           </div>

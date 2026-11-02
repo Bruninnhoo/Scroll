@@ -4,7 +4,7 @@ import { errorMessage } from '../../api/client'
 import { charactersApi } from '../../api/endpoints'
 import type { CampaignImport, InventoryEntry } from '../../api/types'
 import { useToast } from '../../toast'
-import { IconSword } from '../Icons'
+import { IconClose, IconSword } from '../Icons'
 import { Modal } from '../Modal'
 
 const muted = { fontFamily: 'var(--font-heading)', fontSize: '0.8rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.06em' } as const
@@ -31,7 +31,7 @@ function AddItemModal({ items, onClose, onAdd }: { items: CampaignImport[]; onCl
         <div className="cc-modal-header">
           <span className="cc-modal-title">Adicionar Item ao Inventário</span>
           <button className="dice-close-btn" onClick={onClose}>
-            ✕
+            <IconClose />
           </button>
         </div>
         <div className="form-group">
@@ -167,7 +167,7 @@ function InventoryItemRow({
               onClick={() => (confirmRemove ? onRemove() : setConfirmRemove(true))}
               title={confirmRemove ? 'Clique para confirmar' : 'Remover'}
             >
-              {confirmRemove ? 'Confirmar' : '×'}
+              {confirmRemove ? 'Confirmar' : <IconClose size={14} />}
             </button>
             {confirmRemove && (
               <button type="button" className="btn btn-ghost btn-sm" onClick={() => setConfirmRemove(false)}>

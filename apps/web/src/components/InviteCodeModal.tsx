@@ -2,7 +2,7 @@ import { useMutation } from '@tanstack/react-query'
 import { useState } from 'react'
 import { errorMessage } from '../api/client'
 import { inviteCodesApi } from '../api/endpoints'
-import { IconKey } from './Icons'
+import { IconClose, IconKey } from './Icons'
 import { Modal } from './Modal'
 
 const hhmm = (iso: string | Date) => new Date(iso).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })
@@ -36,7 +36,7 @@ export function InviteCodeModal({ onClose }: { onClose: () => void }) {
             Convite de cadastro
           </span>
           <button className="invite-modal-close" onClick={onClose} aria-label="Fechar">
-            ✕
+            <IconClose />
           </button>
         </div>
 

@@ -125,7 +125,7 @@ export function Library() {
                   ? 'Nenhuma biblioteca'
                   : `${data.total} ${data.total === 1 ? 'biblioteca' : 'bibliotecas'}`
                 : 'Acervo público de criaturas, itens, magias e mapas'}
-              {data && tab === 'discover' && !filtered && ' públicas'}
+              {data && tab === 'discover' && !filtered && ' para descobrir'}
             </p>
           </div>
           <Link to="/library/new" className="btn btn-primary">

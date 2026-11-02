@@ -403,7 +403,7 @@
 }
 
 .mock-attr span {
-  font-size: 0.64rem;
+  font-size: var(--fs-micro);
   font-weight: 600;
   letter-spacing: 0.05em;
   color: var(--text-muted);
@@ -622,11 +622,11 @@
 }
 
 .mock-card-art.b {
-  background-color: #1a1f2e;
+  background-color: #22201d;
 }
 
 .mock-card-art.c {
-  background-color: #1f1a2a;
+  background-color: #1c1a17;
 }
 
 .mock-card-body {
@@ -675,7 +675,7 @@
 .board-mock-canvas {
   position: relative;
   aspect-ratio: 16 / 10;
-  background-color: #12151c;
+  background-color: #141311;
   background-image:
     linear-gradient(var(--border-subtle) 1px, transparent 1px),
     linear-gradient(90deg, var(--border-subtle) 1px, transparent 1px);
