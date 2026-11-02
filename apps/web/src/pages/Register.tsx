@@ -2,7 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { ApiError, errorMessage } from '../api/client'
 import { useAuth } from '../auth'
-import { IconArrowRight, IconUser, Logo } from '../components/Icons'
+import { IconArrowRight, Logo } from '../components/Icons'
 import { PasswordInput } from '../components/PasswordInput'
 import { useToast } from '../toast'
 
@@ -26,8 +26,8 @@ export function Register() {
 
   const nextStep = () => {
     const missing = [
-      !form.username && 'Escolha seu nome de aventureiro.',
-      !form.email && 'Informe seu endereço de pergaminho (email).',
+      !form.inviteCode && 'Informe o código de convite.',
+      !form.username && 'Escolha um nome de usuário.',
     ].filter((m): m is string => !!m)
     setErrors(missing)
     if (!missing.length) setStep(2)
@@ -36,20 +36,20 @@ export function Register() {
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault()
     const missing = [
-      !form.inviteCode && 'Informe o código de convite.',
-      !form.password && 'Sua runa secreta (senha) é necessária.',
+      !form.email && 'Informe seu e-mail.',
+      !form.password && 'Escolha uma senha.',
     ].filter((m): m is string => !!m)
     if (missing.length) return setErrors(missing)
 
     setLoading(true)
     try {
       await register(form)
-      toast.success('Saga Iniciada', 'Seu nome foi gravado nos anais de Scrollforge!')
+      toast.success('Conta criada', 'Agora é montar a mesa ou entrar numa com o código do Mestre.')
       navigate('/dashboard')
     } catch (err) {
       const msgs = messagesOf(err)
       setErrors(msgs)
-      toast.error('Erro na Forja', msgs[0])
+      toast.error('Não foi possível criar a conta', msgs[0])
     } finally {
       setLoading(false)
     }
@@ -73,29 +73,19 @@ export function Register() {
   return (
     <div className="auth-page forge-page">
       <div className="forge-container">
-        <aside className="forge-sidebar">
+        <aside className="forge-sidebar forge-sidebar--photo">
           <div className="forge-step-indicator">
             <div className="step-dot active">
               <span className="step-number">1</span>
-              <span className="step-label">Identidade</span>
+              <span className="step-label">Convite</span>
             </div>
             <div className="step-line" />
             <div className={`step-dot ${step === 2 ? 'active' : ''}`}>
               <span className="step-number">2</span>
-              <span className="step-label">Segurança</span>
+              <span className="step-label">Conta</span>
             </div>
           </div>
-          <div className="forge-preview">
-            <div className="preview-card">
-              <div className="preview-rune">
-                <IconUser />
-              </div>
-              <div className="preview-info">
-                <span className="preview-label">Aventureiro</span>
-                <span className="preview-value">{form.username || '---'}</span>
-              </div>
-            </div>
-          </div>
+          <p className="forge-sidebar-line">Gratuito e por convite. O código vem de quem já joga no Scrollforge.</p>
         </aside>
 
         <div className="forge-main">
@@ -104,27 +94,60 @@ export function Register() {
               <div className="forge-step-slide" aria-hidden={step !== 1}>
                 <header className="forge-header">
                   {brand}
-                  <h1 className="forge-title">Primeiro Passo</h1>
-                  <p className="forge-desc">Como você será conhecido nas tavernas e reinos?</p>
+                  <h1 className="forge-title">Criar conta</h1>
+                  <p className="forge-desc">
+                    O cadastro precisa de um código <strong>INV-XXXXXX</strong>. Peça a quem já joga: ele gera o código em
+                    “Convite de cadastro” e o código vale por 1 hora.
+                  </p>
                 </header>
                 <div className="forge-form">
                   <div className="form-group">
+                    <label className="form-label" htmlFor="reg-invite">
+                      Código de convite
+                    </label>
+                    <input
+                      id="reg-invite"
+                      type="text"
+                      className="form-input forge-input"
+                      placeholder="INV-A3F8K2"
+                      autoComplete="off"
+                      spellCheck={false}
+                      value={form.inviteCode}
+                      onChange={set('inviteCode')}
+                    />
+                  </div>
+                  <div className="form-group">
                     <label className="form-label" htmlFor="reg-username">
-                      Nome de Aventureiro
+                      Nome de usuário
                     </label>
                     <input
                       id="reg-username"
                       type="text"
                       className="form-input forge-input"
-                      placeholder="Ex: Valerius, O Sábio"
+                      placeholder="Ex.: valerius"
                       value={form.username}
                       onChange={set('username')}
                       autoComplete="username"
                     />
                   </div>
+                  {step === 1 && errorBox}
+                  <button type="button" className="btn btn-primary btn-full forge-btn" onClick={nextStep}>
+                    Continuar
+                    <IconArrowRight />
+                  </button>
+                </div>
+              </div>
+
+              <div className="forge-step-slide" aria-hidden={step !== 2}>
+                <header className="forge-header">
+                  {brand}
+                  <h1 className="forge-title">Quase lá</h1>
+                  <p className="forge-desc">E-mail e senha para entrar nas próximas vezes.</p>
+                </header>
+                <form onSubmit={handleSubmit} className="forge-form">
                   <div className="form-group">
                     <label className="form-label" htmlFor="reg-email">
-                      Email
+                      E-mail
                     </label>
                     <input
                       id="reg-email"
@@ -136,37 +159,9 @@ export function Register() {
                       autoComplete="email"
                     />
                   </div>
-                  {step === 1 && errorBox}
-                  <button type="button" className="btn btn-primary btn-full forge-btn" onClick={nextStep}>
-                    Continuar Forjando
-                    <IconArrowRight />
-                  </button>
-                </div>
-              </div>
-
-              <div className="forge-step-slide" aria-hidden={step !== 2}>
-                <header className="forge-header">
-                  {brand}
-                  <h1 className="forge-title">Toque Final</h1>
-                  <p className="forge-desc">Proteja seu grimório com runas de alto nível.</p>
-                </header>
-                <form onSubmit={handleSubmit} className="forge-form">
-                  <div className="form-group">
-                    <label className="form-label" htmlFor="reg-invite">
-                      Código de Convite
-                    </label>
-                    <input
-                      id="reg-invite"
-                      type="text"
-                      className="form-input forge-input"
-                      placeholder="Ex: INV-A3F8K2"
-                      value={form.inviteCode}
-                      onChange={set('inviteCode')}
-                    />
-                  </div>
                   <div className="form-group">
                     <label className="form-label" htmlFor="reg-password">
-                      Sua Senha (Runa Secreta)
+                      Senha
                     </label>
                     <PasswordInput
                       id="reg-password"
@@ -183,7 +178,7 @@ export function Register() {
                       Voltar
                     </button>
                     <button type="submit" className="btn btn-primary forge-btn-submit" disabled={loading}>
-                      {loading ? 'Selando...' : 'Finalizar Forja'}
+                      {loading ? 'Criando…' : 'Criar conta'}
                     </button>
                   </div>
                 </form>
@@ -191,7 +186,7 @@ export function Register() {
             </div>
           </div>
           <footer className="forge-footer">
-            Já possui uma conta? <Link to="/login">Entrar</Link>
+            Já tem conta? <Link to="/login">Entrar</Link>
           </footer>
         </div>
       </div>

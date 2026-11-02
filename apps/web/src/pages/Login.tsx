@@ -2,7 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { errorMessage } from '../api/client'
 import { useAuth } from '../auth'
-import { IconKey, Logo } from '../components/Icons'
+import { Logo } from '../components/Icons'
 import { PasswordInput } from '../components/PasswordInput'
 import { useToast } from '../toast'
 
@@ -22,18 +22,18 @@ export function Login() {
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault()
     if (!form.email || !form.password) {
-      setError('Preencha todos os campos para continuar.')
+      setError('Preencha e-mail e senha.')
       return
     }
     setLoading(true)
     try {
       await login(form)
-      toast.success('Portal Aberto', 'Bem-vindo de volta, aventureiro.')
+      toast.success('Você entrou', 'Sua mesa continua de onde parou.')
       navigate('/dashboard')
     } catch (err) {
       const msg = errorMessage(err)
       setError(msg)
-      toast.error('Acesso Negado', msg)
+      toast.error('Não foi possível entrar', msg)
     } finally {
       setLoading(false)
     }
@@ -42,24 +42,8 @@ export function Login() {
   return (
     <div className="auth-page forge-page">
       <div className="forge-container">
-        <aside className="forge-sidebar">
-          <div className="forge-step-indicator">
-            <div className="step-dot active">
-              <span className="step-number">1</span>
-              <span className="step-label">Acesso ao Portal</span>
-            </div>
-          </div>
-          <div className="forge-preview">
-            <div className="preview-card">
-              <div className="preview-rune">
-                <IconKey />
-              </div>
-              <div className="preview-info">
-                <span className="preview-label">Status do Portal</span>
-                <span className="preview-value">Aguardando Credenciais</span>
-              </div>
-            </div>
-          </div>
+        <aside className="forge-sidebar forge-sidebar--photo">
+          <p className="forge-sidebar-line">Campanhas, fichas e o tabuleiro da sua mesa, no mesmo lugar.</p>
         </aside>
 
         <div className="forge-main">
@@ -71,14 +55,14 @@ export function Login() {
                     <Logo size={26} />
                     Scrollforge
                   </Link>
-                  <h1 className="forge-title">Entrar no Portal</h1>
-                  <p className="forge-desc">Insira suas runas de acesso para continuar sua jornada.</p>
+                  <h1 className="forge-title">De volta à mesa</h1>
+                  <p className="forge-desc">Entre com o e-mail e a senha da sua conta.</p>
                 </header>
 
                 <form onSubmit={handleSubmit} className="forge-form">
                   <div className="form-group">
                     <label className="form-label" htmlFor="login-email">
-                      Endereço de Pergaminho
+                      E-mail
                     </label>
                     <input
                       id="login-email"
@@ -93,7 +77,7 @@ export function Login() {
                   </div>
                   <div className="form-group">
                     <label className="form-label" htmlFor="login-password">
-                      Runa Secreta (Senha)
+                      Senha
                     </label>
                     <PasswordInput
                       id="login-password"
@@ -106,14 +90,14 @@ export function Login() {
                   </div>
                   {error && <div className="auth-error forge-error">{error}</div>}
                   <button type="submit" className="btn btn-primary btn-full forge-btn-submit" disabled={loading}>
-                    {loading ? 'Abrindo o Portal...' : 'Entrar'}
+                    {loading ? 'Entrando…' : 'Entrar'}
                   </button>
                 </form>
               </div>
             </div>
           </div>
           <footer className="forge-footer">
-            Ainda não tem uma conta? <Link to="/register">Forjar uma agora</Link>
+            Ainda não tem conta? <Link to="/register">Criar conta com convite</Link>
           </footer>
         </div>
       </div>

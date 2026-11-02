@@ -118,7 +118,7 @@ export function CharacterForm() {
     navigate('/characters', { replace: true })
   }, [loadError, toast, navigate])
 
-  if (!systems.data || (id && !template.data)) return <LoadingScreen label="Preparando o grimório..." />
+  if (!systems.data || (id && !template.data)) return <LoadingScreen label="Abrindo a ficha..." />
   // Montado só com os dados prontos: o estado inicial do formulário sai direto deles.
   return <CharacterFormBody key={id ?? 'new'} systems={systems.data} template={template.data} />
 }
@@ -192,8 +192,8 @@ function CharacterFormBody({ systems, template }: { systems: RpgSystem[]; templa
     onSuccess: (saved) => {
       queryClient.setQueryData(['template', saved.id], saved)
       void queryClient.invalidateQueries({ queryKey: ['templates'] })
-      if (isEdit) toast.success('Ficha Atualizada', 'As runas foram gravadas com sucesso.')
-      else toast.success('Ficha Criada', 'Seu herói foi forjado com sucesso!')
+      if (isEdit) toast.success('Ficha salva', 'As alterações já valem na mesa.')
+      else toast.success('Ficha criada', 'Agora é levar o personagem a uma campanha.')
       navigate('/characters')
     },
     onError: (err) => {
@@ -287,13 +287,13 @@ function CharacterFormBody({ systems, template }: { systems: RpgSystem[]; templa
       <div className="container">
         <form id="sheet-form" onSubmit={submit} noValidate>
           <div className="sheet-bar">
-            <h1 className="sheet-bar-title">{isEdit ? 'Atualizar Personagem' : 'Forjar Personagem'}</h1>
+            <h1 className="sheet-bar-title">{isEdit ? 'Editar ficha' : 'Nova ficha'}</h1>
             <div className="sheet-bar-actions">
               <Link to="/characters" className="btn btn-ghost btn-sm">
                 Cancelar
               </Link>
               <button type="submit" className="btn btn-primary btn-sm" disabled={save.isPending}>
-                {save.isPending ? 'Gravando Runas...' : isEdit ? 'Salvar Alterações' : 'Forjar Personagem'}
+                {save.isPending ? 'Salvando…' : isEdit ? 'Salvar alterações' : 'Criar ficha'}
               </button>
             </div>
           </div>

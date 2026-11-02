@@ -8,7 +8,7 @@ import { useToast } from '../../toast'
 import { IconCalendar, IconCheck, IconGrid, IconMap, IconPlay, IconPlus } from '../Icons'
 import { Modal } from '../Modal'
 
-const STATUS_LABELS: Record<Session['status'], string> = { scheduled: 'Agendada', active: 'Em Andamento', ended: 'Encerrada' }
+const STATUS_LABELS: Record<Session['status'], string> = { scheduled: 'Agendada', active: 'Em andamento', ended: 'Encerrada' }
 
 const formatDate = (iso: string) =>
   new Date(iso).toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })

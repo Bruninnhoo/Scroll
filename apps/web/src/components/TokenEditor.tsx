@@ -254,7 +254,7 @@ export function TokenEditor({
       {source && (
         <Modal onClose={() => !applying && setSource(null)} className="token-modal-backdrop">
           <div className="token-modal-card">
-            <h3 className="token-modal-title">Configurar Token</h3>
+            <h3 className="token-modal-title">Configurar token</h3>
             <p className="token-modal-hint">Arraste para reposicionar · Scroll para zoom</p>
             <div ref={circleRef} className="token-modal-circle" style={{ borderColor }} onMouseDown={drag}>
               <img

@@ -91,7 +91,7 @@ export function DiceRoller({
             <span className="dice-rune">
               <IconD20 />
             </span>
-            {label ? `Rolando: ${label}` : 'Lançar Dados'}
+            {label ? `Rolando: ${label}` : 'Rolar dados'}
           </div>
           <button type="button" className="dice-close-btn" onClick={onClose} aria-label="Fechar">
             <IconClose />

@@ -33,7 +33,7 @@ export function InviteCodeModal({ onClose }: { onClose: () => void }) {
       <div className="invite-modal">
         <div className="invite-modal-header">
           <span id="invite-modal-title" className="invite-modal-title">
-            Convite de Acesso
+            Convite de cadastro
           </span>
           <button className="invite-modal-close" onClick={onClose} aria-label="Fechar">
             ✕
@@ -47,7 +47,7 @@ export function InviteCodeModal({ onClose }: { onClose: () => void }) {
                 <IconKey />
               </div>
               <p className="invite-modal-desc">
-                Compartilhe um código de convite com alguém que queira entrar no Scrollforge.
+                Gere um código para alguém criar conta no Scrollforge. Ele vale por 1 hora.
               </p>
               <p className="invite-modal-desc">
                 O código é válido por <strong>1 hora</strong> e pode ser usado por qualquer número de pessoas durante
@@ -64,7 +64,7 @@ export function InviteCodeModal({ onClose }: { onClose: () => void }) {
                 onClick={() => generate.mutate()}
                 disabled={generate.isPending}
               >
-                {generate.isPending ? spinner() : 'Gerar Código'}
+                {generate.isPending ? spinner() : 'Gerar código'}
               </button>
             </div>
           ) : (
@@ -87,7 +87,7 @@ export function InviteCodeModal({ onClose }: { onClose: () => void }) {
                   onClick={copy}
                   disabled={copied}
                 >
-                  {copied ? 'Copiado!' : 'Copiar Código'}
+                  {copied ? 'Copiado!' : 'Copiar código'}
                 </button>
                 <button
                   className="btn btn-ghost invite-regen-btn"

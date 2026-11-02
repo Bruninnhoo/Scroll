@@ -7,13 +7,11 @@ import {
   IconCheck,
   IconChevronDown,
   IconD20,
-  IconDownload,
   IconGrid,
-  IconHeart,
   IconKey,
   IconLibrary,
-  IconPlus,
   IconSheet,
+  IconSword,
   IconSync,
   IconUsers,
   Logo,
@@ -182,14 +180,15 @@ export function Landing() {
         <div className="container hero-inner">
           <div className="hero-copy">
             <h1 className="hero-title">
-              Sua mesa de RPG, <em>inteira</em>, em um lugar só.
+              Do bestiário ao tabuleiro, <em>sem trocar de aba</em>.
             </h1>
             <p className="hero-lead">
-              Campanhas, fichas por sistema, bibliotecas de conteúdo e tabuleiro em tempo real. Gratuito, para mestres e jogadores.
+              Monte a campanha, traga as fichas, importe criaturas, itens e mapas da biblioteca e jogue no tabuleiro que a
+              mesa inteira vê junto. Gratuito, por convite, para mestres e jogadores.
             </p>
             <div className="hero-actions">
               <Link to="/register" className="btn btn-primary btn-lg" id="cta-start">
-                Criar conta grátis
+                Criar conta
                 <IconArrowRight />
               </Link>
               <Link to="/login" className="btn btn-secondary btn-lg" id="cta-login">
@@ -197,23 +196,9 @@ export function Landing() {
               </Link>
               <span className="hero-note">
                 <IconKey />
-                Cadastro com código de convite
+                Cadastro com código de convite de quem já joga
               </span>
             </div>
-            <ul className="hero-pillars" aria-label="O que o Scrollforge oferece">
-              <li>
-                <IconUsers /> Campanhas
-              </li>
-              <li>
-                <IconSheet /> Fichas
-              </li>
-              <li>
-                <IconLibrary /> Biblioteca
-              </li>
-              <li>
-                <IconGrid /> Tabuleiro
-              </li>
-            </ul>
           </div>
 
           <div className="hero-stage">
@@ -234,39 +219,37 @@ export function Landing() {
       <section className="flow" id="fluxo">
         <div className="container">
           <div className="section-head">
-            <h2>Crie e reutilize o seu conteúdo.</h2>
-            <p>
-              Fomente a sua biblioteca com todo o tipo de conteúdo. Crie suas próprias criaturas, itens, magias e mapas, ou utilize os que estão disponíveis na comunidade.
-            </p>
+            <h2>Do acervo à mesa, sem copiar e colar</h2>
+            <p>O mesmo conteúdo atravessa o Scrollforge inteiro: sai de uma biblioteca e termina no tabuleiro da sessão.</p>
           </div>
           <ol className="flow-steps">
             <li className="flow-step">
               <div className="flow-step-icon">
-                <IconPlus />
+                <IconLibrary />
               </div>
-              <h3>Crie</h3>
-              <p>Monte criaturas, itens, magias e mapas com fichas adaptadas ao sistema da sua mesa.</p>
+              <h3>Biblioteca</h3>
+              <p>Ache uma biblioteca de criaturas, itens, magias ou mapas da comunidade, ou crie a sua com fichas do sistema.</p>
             </li>
             <li className="flow-step">
               <div className="flow-step-icon">
-                <IconBook />
+                <IconUsers />
               </div>
-              <h3>Organize</h3>
-              <p>Agrupe tudo em bibliotecas por tema, sistema ou campanha, com tags para achar rápido.</p>
+              <h3>Campanha</h3>
+              <p>Importe para a campanha: o conteúdo vai para o Bestiário, o Arsenal, o Grimório e os Mapas dela.</p>
             </li>
             <li className="flow-step">
               <div className="flow-step-icon">
-                <IconHeart />
+                <IconSword />
               </div>
-              <h3>Compartilhe</h3>
-              <p>Publique no marketplace da comunidade e descubra bibliotecas de outros mestres.</p>
+              <h3>Personagem</h3>
+              <p>Itens marcados como iniciais chegam sozinhos ao inventário de cada personagem que entra na mesa.</p>
             </li>
             <li className="flow-step">
               <div className="flow-step-icon">
-                <IconDownload />
+                <IconGrid />
               </div>
-              <h3>Reutilize</h3>
-              <p>Importe qualquer biblioteca para a campanha e o conteúdo já chega pronto para a mesa.</p>
+              <h3>Tabuleiro</h3>
+              <p>Mapas e tokens entram na cena da sessão, e a mesa inteira vê cada movimento no mesmo instante.</p>
             </li>
           </ol>
         </div>
@@ -276,7 +259,7 @@ export function Landing() {
       <section className="features" id="funcionalidades">
         <div className="container">
           <div className="section-head">
-            <h2>Criação de recursos de forma facilitada</h2>
+            <h2>Cada parte da mesa, em detalhe</h2>
           </div>
 
           <div className="tabs" role="tablist" aria-label="Funcionalidades">
@@ -434,7 +417,7 @@ export function Landing() {
           <p>Crie a conta com o código de quem já joga, monte a campanha e convide a mesa. Leva menos tempo que uma rolagem de iniciativa.</p>
           <div className="hero-actions">
             <Link to="/register" className="btn btn-primary btn-lg" id="cta-register-final">
-              Criar conta grátis
+              Criar conta
               <IconArrowRight />
             </Link>
             <Link to="/login" className="btn btn-secondary btn-lg">

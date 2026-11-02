@@ -84,7 +84,7 @@ export function Campaigns() {
     mutationFn: () => campaignsApi.join(inviteCode.trim()),
     onSuccess: (c) => {
       void refresh()
-      toast.success('Bem-vindo!', `Você entrou em "${c.name}".`)
+      toast.success('Você entrou na mesa', `Agora é vincular uma ficha em "${c.name}".`)
       closeJoin()
     },
     onError: (err) => toast.error('Erro ao entrar', errorMessage(err)),

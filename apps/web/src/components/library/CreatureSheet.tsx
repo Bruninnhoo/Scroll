@@ -283,7 +283,7 @@ export function CreatureSheet({ creature, onClose }: { creature: LibraryCreature
         blocks={[
           ['Descrição', creature.description],
           ['Lore', creature.lore],
-          ['Descrição Visual', creature.visualDescription],
+          ['Descrição visual', creature.visualDescription],
           ['Personalidade', creature.personality],
         ]}
       />

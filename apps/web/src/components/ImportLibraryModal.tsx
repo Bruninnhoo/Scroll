@@ -141,7 +141,7 @@ export function ImportLibraryModal({
               <div className="import-lib-header-thumb import-lib-header-thumb--placeholder">✦</div>
             )}
             <div>
-              <div className="import-lib-header-label">Importar Biblioteca</div>
+              <div className="import-lib-header-label">Importar biblioteca</div>
               <div className="import-lib-header-name">{library.name}</div>
             </div>
           </div>
@@ -161,7 +161,7 @@ export function ImportLibraryModal({
         <div className="import-lib-body">
           {step === 1 && (
             <div className="import-lib-step">
-              <div className="import-lib-step-title">Selecionar Campanha</div>
+              <div className="import-lib-step-title">Escolher campanha</div>
               {campaigns.isLoading ? (
                 <div className="chars-loading" style={{ padding: '1rem 0' }}>
                   Carregando campanhas...

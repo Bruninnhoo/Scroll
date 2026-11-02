@@ -62,7 +62,7 @@ export function Profile() {
     if (form.password) payload.password = form.password
     if (changingCredentials) payload.currentPassword = form.currentPassword
     if (!avatarFile && !Object.keys(payload).length) {
-      return toast.info('Sem Alterações', 'Nenhum campo foi modificado.')
+      return toast.info('Sem alterações', 'Nenhum campo foi modificado.')
     }
 
     setSaving(true)
@@ -71,7 +71,7 @@ export function Profile() {
       await updateProfile(payload)
       setAvatarFile(null)
       setForm((prev) => ({ ...prev, password: '', currentPassword: '' }))
-      toast.success('Pergaminho Atualizado', 'Suas informações foram salvas com sucesso.')
+      toast.success('Perfil salvo', 'Suas informações foram atualizadas.')
     } catch (err) {
       setErrors(err instanceof ApiError && err.details ? Object.values(err.details).flat() : [errorMessage(err)])
     } finally {
@@ -96,7 +96,7 @@ export function Profile() {
     <div className="profile-page">
       <div className="container">
         <div className="profile-header">
-          <h1 className="profile-heading">Meu Pergaminho</h1>
+          <h1 className="profile-heading">Perfil</h1>
         </div>
 
         <div className="profile-grid">
@@ -126,7 +126,7 @@ export function Profile() {
             <div className="profile-username">{user.username}</div>
             <div className="profile-email-display">{user.email}</div>
             <div className="profile-member-since">
-              Aventureiro desde
+              Na mesa desde
               <br />
               {formatDate(user.createdAt)}
             </div>
@@ -136,7 +136,7 @@ export function Profile() {
           </div>
 
           <div className="profile-form-section">
-            <div className="profile-section-title">Atualizar Informações</div>
+            <div className="profile-section-title">Atualizar informações</div>
             {errors.length > 0 && (
               <div className="auth-error" style={{ marginBottom: '1.25rem' }}>
                 {errors.map((e) => (
@@ -149,7 +149,7 @@ export function Profile() {
               <div className="form-row">
                 <div className="form-group">
                   <label className="form-label" htmlFor="p-username">
-                    Nome de Aventureiro
+                    Nome de usuário
                   </label>
                   <input
                     id="p-username"
@@ -162,7 +162,7 @@ export function Profile() {
                 </div>
                 <div className="form-group">
                   <label className="form-label" htmlFor="p-email">
-                    Endereço de Pergaminho
+                    E-mail
                   </label>
                   <input
                     id="p-email"
@@ -179,7 +179,7 @@ export function Profile() {
 
               <div className="form-group">
                 <label className="form-label" htmlFor="p-password">
-                  Nova Runa Secreta
+                  Nova senha
                 </label>
                 <input
                   id="p-password"
@@ -196,11 +196,11 @@ export function Profile() {
                 <>
                   <div className="credential-change-notice">
                     <IconKey />
-                    Para alterar e-mail ou senha, confirme sua runa atual abaixo.
+                    Para alterar e-mail ou senha, confirme a senha atual abaixo.
                   </div>
                   <div className="form-group">
                     <label className="form-label" htmlFor="p-current">
-                      Runa Atual (confirmação)
+                      Senha atual
                     </label>
                     <input
                       id="p-current"
@@ -217,7 +217,7 @@ export function Profile() {
 
               <div className="profile-form-actions">
                 <button type="submit" className="btn btn-primary" disabled={saving}>
-                  {saving ? 'Gravando Runas...' : 'Salvar Pergaminho'}
+                  {saving ? 'Salvando…' : 'Salvar perfil'}
                 </button>
                 <button type="button" className="btn btn-ghost" onClick={reset}>
                   Desfazer

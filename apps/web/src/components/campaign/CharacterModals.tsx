@@ -38,7 +38,7 @@ export function AddCharModal({ campaignId, onClose }: { campaignId: string; onCl
     <Modal onClose={onClose} className="cc-modal-backdrop">
       <div className="cc-modal">
         <div className="cc-modal-header">
-          <span className="cc-modal-title">Escolher Ficha</span>
+          <span className="cc-modal-title">Escolher ficha</span>
           <button className="dice-close-btn" onClick={onClose}>
             ✕
           </button>

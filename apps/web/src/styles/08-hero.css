@@ -156,31 +156,8 @@
   color: var(--primary);
 }
 
-.hero-pillars {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  list-style: none;
-}
 
-.hero-pillars li {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.45rem 0.85rem 0.45rem 0.65rem;
-  border-radius: var(--radius-pill);
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  font-size: var(--fs-ui);
-  font-weight: 500;
-  color: var(--text-primary);
-}
 
-.hero-pillars svg {
-  width: 1rem;
-  height: 1rem;
-  color: var(--primary);
-}
 
 /* Palco à direita */
 .hero-stage {
@@ -1513,5 +1490,32 @@
 
   .hero-bg {
     transform: none;
+  }
+}
+
+@media (max-width: 600px) {
+  /* Fluxo compacto no celular: ícone ao lado do texto em vez de quatro blocos empilhados */
+  .flow-step {
+    display: grid;
+    grid-template-columns: 2.5rem 1fr;
+    column-gap: 0.9rem;
+    align-items: start;
+  }
+
+  .flow-step-icon {
+    grid-row: span 2;
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .flow-step h3 {
+    margin: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  /* Os fatos do tabuleiro repetem a aba "Tabuleiro" logo acima; no celular o mock basta */
+  .board-facts {
+    display: none;
   }
 }

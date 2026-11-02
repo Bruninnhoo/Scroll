@@ -1,7 +1,7 @@
 import type { AttributeDefinition } from '@scrollforge/shared'
 
 export const GROUP_LABELS: Record<AttributeDefinition['group'], string> = {
-  basic: 'Informações Básicas',
+  basic: 'Informações básicas',
   ability_scores: 'Atributos',
   combat: 'Combate',
 }
