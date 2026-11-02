@@ -14,7 +14,7 @@ import { JournalPanel } from '../components/campaign/JournalPanel'
 import { MyCharacterTab } from '../components/campaign/MyCharacterTab'
 import { SessionsSection } from '../components/campaign/SessionsSection'
 import { TypedImportsTab } from '../components/campaign/TypedImportsTab'
-import { IconArrowRight, IconBag, IconBolt, IconBook, IconCalendar, IconEdit, IconGrid, IconInfo, IconLibrary, IconLogout, IconMap, IconSheet, IconTrash, IconUsers } from '../components/Icons'
+import { IconArrowRight, IconClaw, IconSpell, IconSword, IconCalendar, IconEdit, IconGrid, IconInfo, IconLibrary, IconLogout, IconMap, IconSheet, IconTrash, IconUsers } from '../components/Icons'
 import { Modal } from '../components/Modal'
 import { markRecent } from '../recent'
 import { useToast } from '../toast'
@@ -23,9 +23,9 @@ type GmSection = 'geral' | 'jogadores' | 'sessoes' | 'bestiario' | 'arsenal' | '
 type PlayerSection = 'ficha' | 'inventario' | 'diario'
 
 const TYPED: { section: GmSection; label: string; type: ContentType; icon: ReactNode }[] = [
-  { section: 'bestiario', label: 'Bestiário', type: 'creature', icon: <IconBolt /> },
-  { section: 'arsenal', label: 'Arsenal', type: 'item', icon: <IconBag /> },
-  { section: 'grimorio', label: 'Grimório', type: 'spell', icon: <IconBook /> },
+  { section: 'bestiario', label: 'Bestiário', type: 'creature', icon: <IconClaw /> },
+  { section: 'arsenal', label: 'Arsenal', type: 'item', icon: <IconSword /> },
+  { section: 'grimorio', label: 'Grimório', type: 'spell', icon: <IconSpell /> },
   { section: 'mapas', label: 'Mapas', type: 'map', icon: <IconMap /> },
 ]
 

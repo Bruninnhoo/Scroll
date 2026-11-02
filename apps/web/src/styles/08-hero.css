@@ -440,9 +440,40 @@
 }
 
 .mock-attr em {
+  margin-top: 0.15rem;
+  padding: 0 0.4rem;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-pill);
   font-style: normal;
   font-size: var(--fs-micro);
-  color: var(--primary);
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+/* Faixa de combate do mock: mesma leitura da ficha real (PV, CA, iniciativa). */
+.mock-combat {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.1rem;
+  font-size: var(--fs-micro);
+  color: var(--text-muted);
+}
+
+.mock-combat span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.mock-combat svg {
+  width: 0.95rem;
+  height: 0.95rem;
+}
+
+.mock-combat strong {
+  font-family: var(--font-display);
+  font-size: var(--fs-ui);
+  color: var(--text-bright);
 }
 
 .mock-foot {

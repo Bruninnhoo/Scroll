@@ -1,7 +1,7 @@
 import type { SchemaField } from '@scrollforge/shared'
 import type { LibrarySpell, SystemAdaptation } from '../../api/types'
 import { useRpgSystems } from '../../hooks/useRpgSystems'
-import { IconBolt } from '../Icons'
+import { IconSpell } from '../Icons'
 import { formatStat, isBlank, Mechanics, Narrative, Portrait, schemaFor, SheetFrame, SheetStats } from './CreatureSheet'
 
 // Layout de grimório para as chaves do `spellSchema` do seed D&D 5e; o resto cai na grade genérica.
@@ -146,7 +146,7 @@ export function SpellSheet({ spell, onClose }: { spell: LibrarySpell; onClose: (
       tags={spell.tags}
       portrait={
         <Portrait image={spell.thumbnailUrl} alt="">
-          <IconBolt />
+          <IconSpell />
         </Portrait>
       }
     >

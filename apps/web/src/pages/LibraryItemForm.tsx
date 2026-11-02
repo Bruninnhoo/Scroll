@@ -1,6 +1,6 @@
 import type { ItemCategory } from '@scrollforge/shared'
 import { useState } from 'react'
-import { IconBag } from '../components/Icons'
+import { IconSword } from '../components/Icons'
 import { LoadingScreen } from '../components/Layout'
 import { TagInput } from '../components/TagInput'
 import {
@@ -111,7 +111,7 @@ function ItemForm({ ctx }: { ctx: ContentFormCtx<'item'> }) {
                 className="lib-drop--square lib-drop--contain"
                 overlayText="Alterar imagem"
                 label="Adicionar imagem do item"
-                empty={<DropEmpty icon={<IconBag />} label="Imagem" sub="PNG com fundo transparente" />}
+                empty={<DropEmpty icon={<IconSword />} label="Imagem" sub="PNG com fundo transparente" />}
               />
               <span className="lib-item-hint">Aparece no inventário e na ficha</span>
             </div>

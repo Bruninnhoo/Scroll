@@ -2,6 +2,7 @@ import type { CharacterToken } from '@scrollforge/shared'
 import { useEffect, useRef, useState } from 'react'
 import { uploadImage } from '../api/endpoints'
 import { useToast } from '../toast'
+import { IconEdit } from './Icons'
 import { Modal } from './Modal'
 
 const PRESET_COLORS = ['#f2683c', '#d9434a', '#d0ab6b', '#6f9e5a', '#4fa59b', '#6f9fc0', '#9a7bc4', '#e9dfcf', '#5a5650']
@@ -205,7 +206,7 @@ export function TokenEditor({
           ) : (
             <span className="token-editor-placeholder">+</span>
           )}
-          <div className="token-editor-thumb-overlay">⚙</div>
+          <div className="token-editor-thumb-overlay"><IconEdit /></div>
         </button>
 
         {popoverOpen && (

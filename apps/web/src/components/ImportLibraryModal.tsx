@@ -5,13 +5,13 @@ import { errorMessage } from '../api/client'
 import { campaignsApi, librariesApi } from '../api/endpoints'
 import type { Library, LibraryContent } from '../api/types'
 import { useToast } from '../toast'
-import { IconBag, IconBolt, IconMap, IconUsers } from './Icons'
+import { IconCheck, IconClaw, IconDownload, IconMap, IconSpell, IconSword } from './Icons'
 import { Modal } from './Modal'
 
 export const CONTENT_GROUPS: { key: 'creatures' | 'items' | 'spells' | 'maps'; type: ContentType; label: string; icon: ReactNode }[] = [
-  { key: 'creatures', type: 'creature', label: 'Criaturas', icon: <IconUsers /> },
-  { key: 'items', type: 'item', label: 'Itens', icon: <IconBag /> },
-  { key: 'spells', type: 'spell', label: 'Feitiços', icon: <IconBolt /> },
+  { key: 'creatures', type: 'creature', label: 'Criaturas', icon: <IconClaw /> },
+  { key: 'items', type: 'item', label: 'Itens', icon: <IconSword /> },
+  { key: 'spells', type: 'spell', label: 'Feitiços', icon: <IconSpell /> },
   { key: 'maps', type: 'map', label: 'Mapas', icon: <IconMap /> },
 ]
 
@@ -194,7 +194,7 @@ export function ImportLibraryModal({
                   className={`import-lib-mode-card ${mode === 'full' ? 'import-lib-mode-card--active' : ''}`}
                   onClick={() => setMode('full')}
                 >
-                  <span className="import-lib-mode-icon">⬇</span>
+                  <span className="import-lib-mode-icon"><IconDownload /></span>
                   <span className="import-lib-mode-title">Importar tudo</span>
                   <span className="import-lib-mode-desc">Todas as criaturas, itens, feitiços e mapas</span>
                 </button>
@@ -203,7 +203,7 @@ export function ImportLibraryModal({
                   className={`import-lib-mode-card ${partial ? 'import-lib-mode-card--active' : ''}`}
                   onClick={() => setMode('partial')}
                 >
-                  <span className="import-lib-mode-icon">☑</span>
+                  <span className="import-lib-mode-icon"><IconCheck /></span>
                   <span className="import-lib-mode-title">Selecionar itens</span>
                   <span className="import-lib-mode-desc">Escolha quais conteúdos importar</span>
                 </button>

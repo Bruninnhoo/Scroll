@@ -1,4 +1,4 @@
-import { IconCheck, IconChat, IconDownload, IconGrid, IconHeart, IconKey, IconMap, IconStar, IconUsers } from '../Icons'
+import { IconCheck, IconChat, IconDownload, IconGrid, IconHeart, IconInitiative, IconKey, IconMap, IconShield, IconStar, IconUsers } from '../Icons'
 
 /**
  * Demonstrações do produto com dados sintéticos.
@@ -31,12 +31,10 @@ export function SheetMock({ compact = false }: { compact?: boolean }) {
         {!compact && <span className="mock-chip">D&amp;D 5e</span>}
       </div>
       <div className="mock-body">
-        <div className="mock-bar">
-          <strong>PV</strong>
-          <div className="mock-bar-track">
-            <div className="mock-bar-fill" style={{ width: '82%' }} />
-          </div>
-          <span>36 / 44</span>
+        <div className="mock-combat">
+          <span><IconHeart /> <strong>44</strong> PV</span>
+          <span><IconShield /> <strong>18</strong> CA</span>
+          <span><IconInitiative /> <strong>+0</strong> Iniciativa</span>
         </div>
         <div>
           {!compact && <div className="mock-label">Atributos</div>}
@@ -44,8 +42,8 @@ export function SheetMock({ compact = false }: { compact?: boolean }) {
             {ATTRS.map(([k, v, mod]) => (
               <div className="mock-attr" key={k}>
                 <span>{k}</span>
-                <strong>{v}</strong>
-                <em>{mod}</em>
+                <strong>{mod}</strong>
+                <em>{v}</em>
               </div>
             ))}
           </div>

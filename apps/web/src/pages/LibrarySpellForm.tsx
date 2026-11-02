@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { IconBolt } from '../components/Icons'
+import { IconSpell } from '../components/Icons'
 import { LoadingScreen } from '../components/Layout'
 import { TagInput } from '../components/TagInput'
 import {
@@ -119,7 +119,7 @@ function SpellForm({ ctx }: { ctx: ContentFormCtx<'spell'> }) {
                 className="lib-drop--square lib-drop--contain"
                 overlayText="Alterar imagem"
                 label="Adicionar imagem da magia"
-                empty={<DropEmpty icon={<IconBolt />} label="Imagem" sub="PNG com fundo transparente" />}
+                empty={<DropEmpty icon={<IconSpell />} label="Imagem" sub="PNG com fundo transparente" />}
               />
               <span className="lib-item-hint">Aparece na ficha e nas listas</span>
             </div>

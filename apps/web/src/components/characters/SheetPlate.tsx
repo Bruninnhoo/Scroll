@@ -14,7 +14,7 @@ export function SheetPlate({
   className?: string
   side: ReactNode
   tray?: ReactNode
-  groups: { title: string; cols: 6 | 4; tiles: ReactNode }[]
+  groups: { title: string; cols: 6 | 4; tiles: ReactNode; className?: string }[]
   texts: ReactNode
 }) {
   return (
@@ -25,7 +25,7 @@ export function SheetPlate({
         {groups.map((g) => (
           <div key={g.title} className="sheet-group">
             <h2 className="sheet-group-title">{g.title}</h2>
-            <div className={`sheet-tiles sheet-tiles-${g.cols}`}>{g.tiles}</div>
+            <div className={`sheet-tiles sheet-tiles-${g.cols}${g.className ? ` ${g.className}` : ''}`}>{g.tiles}</div>
           </div>
         ))}
         <div className="sheet-texts">{texts}</div>

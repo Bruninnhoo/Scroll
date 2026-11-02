@@ -4,6 +4,7 @@ import { errorMessage } from '../../api/client'
 import { charactersApi } from '../../api/endpoints'
 import type { CampaignImport, InventoryEntry } from '../../api/types'
 import { useToast } from '../../toast'
+import { IconSword } from '../Icons'
 import { Modal } from '../Modal'
 
 const muted = { fontFamily: 'var(--font-heading)', fontSize: '0.8rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.06em' } as const
@@ -102,7 +103,7 @@ function InventoryItemRow({
     <div className="content-section-item" style={{ flexDirection: 'column', alignItems: 'stretch', gap: '0.5rem', padding: '0.75rem' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
         <div className="content-section-thumb" style={{ flexShrink: 0 }}>
-          {entry.thumbnailUrl ? <img src={entry.thumbnailUrl} alt={entry.name} /> : <span>⚔</span>}
+          {entry.thumbnailUrl ? <img src={entry.thumbnailUrl} alt={entry.name} /> : <IconSword />}
         </div>
 
         <div style={{ flex: 1, minWidth: 0, display: 'flex', alignItems: 'center', gap: '0.4rem', flexWrap: 'wrap' }}>

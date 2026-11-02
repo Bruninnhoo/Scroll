@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import type { Library } from '../../api/types'
 import { useRpgSystems } from '../../hooks/useRpgSystems'
-import { IconBag, IconBolt, IconDownload, IconHeart, IconMap, IconStar, IconUsers } from '../Icons'
+import { IconClaw, IconDownload, IconHeart, IconMap, IconSpell, IconStar, IconSword } from '../Icons'
 import { ImageLoader } from '../ImageLoader'
 import { ImportLibraryModal } from '../ImportLibraryModal'
 
@@ -18,9 +18,9 @@ export const initials = (name: string) =>
 export const VISIBILITY_LABEL = { public: null, private: 'Privada', unlisted: 'Não listada' } as const
 
 const COUNT_ENTRIES = [
-  { key: 'creatures', icon: <IconUsers />, one: 'criatura', many: 'criaturas' },
-  { key: 'items', icon: <IconBag />, one: 'item', many: 'itens' },
-  { key: 'spells', icon: <IconBolt />, one: 'magia', many: 'magias' },
+  { key: 'creatures', icon: <IconClaw />, one: 'criatura', many: 'criaturas' },
+  { key: 'items', icon: <IconSword />, one: 'item', many: 'itens' },
+  { key: 'spells', icon: <IconSpell />, one: 'magia', many: 'magias' },
   { key: 'maps', icon: <IconMap />, one: 'mapa', many: 'mapas' },
 ] as const
 

@@ -1,7 +1,7 @@
 import type { ItemCategory } from '@scrollforge/shared'
 import type { LibraryItem } from '../../api/types'
 import { useRpgSystems } from '../../hooks/useRpgSystems'
-import { IconBag } from '../Icons'
+import { IconSword } from '../Icons'
 import { Mechanics, Narrative, Portrait, schemaFor, SheetFrame, SheetStats } from './CreatureSheet'
 
 export const CATEGORY_LABELS: Record<ItemCategory, string> = {
@@ -24,7 +24,7 @@ export function ItemSheet({ item, onClose }: { item: LibraryItem; onClose: () =>
       tags={item.tags}
       portrait={
         <Portrait image={item.thumbnailUrl} alt="">
-          <IconBag />
+          <IconSword />
         </Portrait>
       }
       meta={

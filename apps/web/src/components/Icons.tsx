@@ -279,3 +279,54 @@ export const IconSearch = (p: IconProps) => (
     <path d="m20 20-4.4-4.4" />
   </svg>
 )
+
+/* Domínio da mesa: mesmo traço 1.75 do resto do conjunto. */
+
+export const IconShield = (p: IconProps) => (
+  <svg {...base(p)}>
+    <path d="M12 3 19 5.75v5.5c0 4.6-3 8-7 9.75-4-1.75-7-5.15-7-9.75v-5.5L12 3Z" />
+    <path d="M12 3v18" />
+  </svg>
+)
+
+export const IconSword = (p: IconProps) => (
+  <svg {...base(p)}>
+    <path d="M14.5 3.5H20.5V9.5L10 20" />
+    <path d="m6 14.5 3.5 3.5M4 20l3-3M3.5 16.5l4 4" />
+  </svg>
+)
+
+export const IconClaw = (p: IconProps) => (
+  <svg {...base(p)}>
+    <path d="M5 20c0-6 2-11 5.5-15-1 4.5-1 8 .5 11" />
+    <path d="M10 20c.5-5 2.5-9 6-12-1 3.5-1 6.5 0 9" />
+    <path d="M15 20c.7-3.2 2.3-5.6 4.5-7-.4 2.4-.3 4.5.4 6.5" />
+  </svg>
+)
+
+export const IconSpell = (p: IconProps) => (
+  <svg {...base(p)}>
+    <path d="M12 3c.6 3.6 2.4 5.4 6 6-3.6.6-5.4 2.4-6 6-.6-3.6-2.4-5.4-6-6 3.6-.6 5.4-2.4 6-6Z" />
+    <path d="M18.5 15.5c.3 1.6 1 2.3 2.5 2.5-1.5.2-2.2.9-2.5 2.5-.3-1.6-1-2.3-2.5-2.5 1.5-.2 2.2-.9 2.5-2.5Z" />
+  </svg>
+)
+
+export const IconBoot = (p: IconProps) => (
+  <svg {...base(p)}>
+    <path d="M7 3.5h5v8.25l6.25 2.5A2.5 2.5 0 0 1 20 16.6V19.5H5.5L7 3.5Z" />
+    <path d="M5.5 16.5H20M12 11.75l-1.75 1.5" />
+  </svg>
+)
+
+export const IconInitiative = (p: IconProps) => (
+  <svg {...base(p)}>
+    <path d="M13 2.5 5.5 13.5H12l-1 8 7.5-11H12l1-8Z" />
+  </svg>
+)
+
+export const IconPin = (p: IconProps) => (
+  <svg {...base(p)}>
+    <path d="M9 3.5h6l-1 5.5 3.5 3v1.5h-11V12l3.5-3L9 3.5Z" />
+    <path d="M12 13.5v7" />
+  </svg>
+)

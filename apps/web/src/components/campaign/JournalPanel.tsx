@@ -6,6 +6,7 @@ import { charactersApi } from '../../api/endpoints'
 import type { JournalNote } from '../../api/types'
 import { useToast } from '../../toast'
 import { ConfirmModal } from '../ConfirmModal'
+import { IconPin, IconTrash } from '../Icons'
 
 const formatTime = (d: Date) => d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })
 
@@ -168,7 +169,7 @@ export function JournalPanel({ campaignId, characterId, canWrite }: { campaignId
                   <div className="journal-note-item-header">
                     {note.pinned && (
                       <span className="journal-pin-indicator" title="Fixada">
-                        📌
+                        <IconPin size={14} />
                       </span>
                     )}
                     <span className="journal-note-item-title">{note.title || <em className="journal-untitled">Sem título</em>}</span>
@@ -211,10 +212,10 @@ export function JournalPanel({ campaignId, characterId, canWrite }: { campaignId
                     title={activeNote.pinned ? 'Desafixar nota' : 'Fixar nota'}
                     onClick={() => togglePin(activeNote)}
                   >
-                    📌
+                    <IconPin size={16} />
                   </button>
                   <button className="journal-action-btn journal-action-btn--danger" title="Excluir nota" onClick={() => setDeleteId(activeNote.id)}>
-                    🗑
+                    <IconTrash size={16} />
                   </button>
                 </div>
               )}
@@ -265,7 +266,7 @@ export function JournalPanel({ campaignId, characterId, canWrite }: { campaignId
                 setMenu(null)
               }}
             >
-              📌 {menuNote.pinned ? 'Desafixar' : 'Fixar'}
+              <IconPin size={16} /> {menuNote.pinned ? 'Desafixar' : 'Fixar'}
             </button>
             <button
               className="journal-dropdown-item journal-dropdown-item--danger"
@@ -274,7 +275,7 @@ export function JournalPanel({ campaignId, characterId, canWrite }: { campaignId
                 setMenu(null)
               }}
             >
-              🗑 Excluir
+              <IconTrash size={16} /> Excluir
             </button>
           </div>,
           document.body,
