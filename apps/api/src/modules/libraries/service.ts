@@ -229,6 +229,33 @@ export async function contentCounts(libraries: { id: string; creatorId: string }
   return counts
 }
 
+/**
+ * Até 4 imagens do próprio conteúdo por biblioteca, para a capa do card virar um mosaico em vez
+ * de monograma. Mapas primeiro (são as imagens maiores). Mesmo recorte de visibilidade das contagens.
+ */
+export async function contentPreviews(libraries: { id: string; creatorId: string }[], userId: string) {
+  const previews = new Map<string, string[]>(libraries.map((l) => [l.id, []]))
+  const mine = new Set(libraries.filter((l) => l.creatorId === userId).map((l) => l.id))
+  const where = { libraryId: { in: [...previews.keys()] }, thumbnailKey: { not: null } }
+  const select = { libraryId: true, visibility: true, thumbnailKey: true }
+  // ponytail: traz todas as miniaturas da página e corta em memória; com acervos grandes,
+  // trocar por uma consulta com limite por biblioteca (window function).
+  const maps = await prisma.libraryMap.findMany({ where: { libraryId: where.libraryId }, select: { ...select, imageKey: true } })
+  const rows = [
+    ...maps.map((m) => ({ ...m, thumbnailKey: m.thumbnailKey ?? m.imageKey })),
+    ...(await prisma.libraryCreature.findMany({ where, select })),
+    ...(await prisma.libraryItem.findMany({ where, select })),
+    ...(await prisma.librarySpell.findMany({ where, select })),
+  ]
+  for (const r of rows) {
+    const list = previews.get(r.libraryId)!
+    if (list.length >= 4 || (r.visibility !== 'public' && !mine.has(r.libraryId))) continue
+    const url = await presignGet(r.thumbnailKey)
+    if (url) list.push(url)
+  }
+  return previews
+}
+
 /** RF-B07: contadores saem sempre de uma recontagem, nunca de incremento solto. */
 export async function recalcLibraryStats(libraryId: string) {
   const [likesCount, aggregate] = await Promise.all([

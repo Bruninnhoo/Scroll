@@ -99,7 +99,7 @@
 /* Grade e card de ficha */
 .chars-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: 1rem;
   align-items: start;
 }
@@ -129,11 +129,11 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 3.25rem;
-  height: 3.25rem;
+  width: 4.5rem;
+  height: 4.5rem;
   flex: none;
-  border-radius: 50%;
-  border: 2px solid var(--border-default);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-default);
   background: var(--primary-soft);
   overflow: hidden;
 }
@@ -171,6 +171,38 @@
   margin-top: 0.1rem;
   font-size: var(--fs-label);
   color: var(--text-secondary);
+}
+
+.char-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.8rem;
+  margin-top: 0.45rem;
+  font-size: var(--fs-label);
+  font-weight: 600;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.char-card-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.char-card-meta svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  color: var(--text-muted);
+}
+
+.char-card-system {
+  padding: 0.1rem 0.5rem;
+  border-radius: var(--radius-pill);
+  background: var(--primary-soft);
+  font-size: var(--fs-micro);
+  color: var(--primary-bright);
 }
 
 .char-card-level {

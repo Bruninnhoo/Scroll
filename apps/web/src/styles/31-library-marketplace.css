@@ -135,16 +135,8 @@
   position: relative;
   aspect-ratio: 16 / 7;
   overflow: hidden;
-  background: linear-gradient(135deg, var(--primary-deep), var(--bg-elevated) 85%);
+  background: var(--bg-elevated);
   flex-shrink: 0;
-}
-
-.lib-card-cover::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: url('/assets/patterns/dice-tile.svg') center / 150px;
-  opacity: 0.55;
 }
 
 .lib-card-cover::after {
@@ -165,20 +157,6 @@
 
 .lib-card:hover .lib-card-img {
   transform: scale(1.04);
-}
-
-.lib-card-initials {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 2.4rem;
-  letter-spacing: -0.03em;
-  color: var(--primary-ink);
-  opacity: 0.35;
 }
 
 .lib-card-badge {
@@ -649,4 +627,67 @@
 .link-btn:hover {
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+/* Capa sem imagem própria: mosaico do conteúdo ou padrão do tipo dominante */
+.lib-mosaic {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.lib-mosaic img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+  transition: transform var(--t-slow);
+}
+
+.lib-card:hover .lib-mosaic img {
+  transform: scale(1.04);
+}
+
+.lib-mosaic--2 {
+  grid-template-columns: 1fr 1fr;
+}
+
+.lib-mosaic--3 {
+  grid-template-columns: 2fr 1fr;
+  grid-template-rows: 1fr 1fr;
+}
+
+.lib-mosaic--3 img:first-child {
+  grid-row: span 2;
+}
+
+.lib-mosaic--4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.lib-cover-pattern {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--text-muted);
+}
+
+.lib-cover-pattern--dice {
+  background: url('/assets/patterns/dice-tile.svg') center / 150px;
+}
+
+.lib-cover-pattern--hex {
+  background: url('/assets/patterns/hex-grid.svg') center / 84px;
+}
+
+.lib-cover-pattern svg {
+  width: 2.6rem;
+  height: 2.6rem;
+  padding: 0.6rem;
+  box-sizing: content-box;
+  border-radius: 50%;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
 }

@@ -139,6 +139,13 @@ describe.skipIf(!dbUp)('bibliotecas, marketplace, importações, inventário e d
     const meu = (await req('GET', '/libraries?perPage=100', dono.token)).json()
     expect(meu.data.find((l: { id: string }) => l.id === publica.id).counts.items).toBe(2)
 
+    // Capa em mosaico: miniaturas do conteúdo, com o mesmo recorte (item privado não vaza).
+    await prisma.libraryItem.updateMany({ where: { id: { in: [aberto.id, oculto.id] } }, data: { thumbnailKey: 'items/teste.png' } })
+    const previewsDe = async (token: string) =>
+      (await req('GET', '/libraries?perPage=100', token)).json().data.find((l: { id: string }) => l.id === publica.id).previews
+    expect(await previewsDe(outro.token)).toHaveLength(1)
+    expect(await previewsDe(dono.token)).toHaveLength(2)
+
     // RF-B08: só o criador escreve.
     expect((await req('PATCH', `/libraries/${publica.id}`, outro.token, { name: 'X' })).statusCode).toBe(403)
     expect((await req('POST', `/libraries/${publica.id}/items`, outro.token, { name: 'X' })).statusCode).toBe(403)

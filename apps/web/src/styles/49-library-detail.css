@@ -29,15 +29,7 @@
   position: relative;
   height: clamp(11rem, 22vw, 18rem);
   overflow: hidden;
-  background: linear-gradient(135deg, var(--primary-deep), var(--bg-elevated) 80%);
-}
-
-.lib-hero-banner::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: url('/assets/patterns/dice-tile.svg') center / 220px;
-  opacity: 0.5;
+  background: var(--bg-elevated);
 }
 
 .lib-hero-banner::after {
@@ -55,8 +47,9 @@
   object-fit: cover;
 }
 
-.lib-hero-banner .lib-card-initials {
-  font-size: clamp(3rem, 8vw, 5.5rem);
+/* O avatar da biblioteca já fica logo abaixo; no banner basta o padrão. */
+.lib-hero-banner .lib-cover-pattern svg {
+  display: none;
 }
 
 .lib-hero-body {

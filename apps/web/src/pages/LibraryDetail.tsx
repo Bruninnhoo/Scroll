@@ -8,7 +8,7 @@ import { ConfirmModal } from '../components/ConfirmModal'
 import { IconArrowRight, IconDownload, IconHeart, IconLibrary, IconPlus, IconStar } from '../components/Icons'
 import { CONTENT_GROUPS, ImportLibraryModal } from '../components/ImportLibraryModal'
 import { ContentGrid, SINGULAR } from '../components/library/ContentGrid'
-import { initials, VISIBILITY_LABEL } from '../components/library/LibraryCard'
+import { LibraryCoverArt, VISIBILITY_LABEL } from '../components/library/LibraryCard'
 import { ReviewsSection } from '../components/library/ReviewsSection'
 import { useRpgSystems } from '../hooks/useRpgSystems'
 import { useToast } from '../toast'
@@ -130,13 +130,17 @@ export function LibraryDetail() {
 
         <section className="lib-hero" aria-labelledby="lib-title">
           <div className="lib-hero-banner">
-            {library.thumbnailUrl ? (
-              <img src={library.thumbnailUrl} alt="" />
-            ) : (
-              <span className="lib-card-initials" aria-hidden>
-                {initials(library.name)}
-              </span>
-            )}
+            <LibraryCoverArt
+              imgClassName="lib-hero-img"
+              library={{
+                thumbnailUrl: library.thumbnailUrl,
+                counts: { creatures: library.contents.creatures.length, items: library.contents.items.length, spells: library.contents.spells.length, maps: library.contents.maps.length },
+                previews: [...library.contents.maps, ...library.contents.creatures, ...library.contents.items, ...library.contents.spells]
+                  .map((c) => c.thumbnailUrl ?? ('imageUrl' in c ? c.imageUrl : null))
+                  .filter((u): u is string => !!u)
+                  .slice(0, 4),
+              }}
+            />
           </div>
           <div className="lib-hero-body">
             <div className="lib-hero-head">

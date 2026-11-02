@@ -20,6 +20,7 @@ import {
   loadLibrary,
   toContentJson,
   contentCounts,
+  contentPreviews,
   toLibraryJson,
   validateAdaptations,
 } from './service.js'
@@ -96,6 +97,7 @@ const librariesRoutes: FastifyPluginAsync = async (app) => {
     ])
 
     const counts = await contentCounts(rows, userId)
+    const previews = await contentPreviews(rows, userId)
     const myLikes = new Set(
       (
         await prisma.marketplaceLike.findMany({
@@ -106,7 +108,9 @@ const librariesRoutes: FastifyPluginAsync = async (app) => {
     )
 
     return {
-      data: await Promise.all(rows.map((r) => toLibraryJson(r, userId, myLikes.has(r.id), counts.get(r.id)))),
+      data: await Promise.all(
+        rows.map(async (r) => ({ ...(await toLibraryJson(r, userId, myLikes.has(r.id), counts.get(r.id))), previews: previews.get(r.id) ?? [] })),
+      ),
       total,
       page: q.page,
       perPage: q.perPage,

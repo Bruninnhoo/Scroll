@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import type { Library } from '../../api/types'
 import { useRpgSystems } from '../../hooks/useRpgSystems'
-import { IconClaw, IconDownload, IconHeart, IconMap, IconSpell, IconStar, IconSword } from '../Icons'
+import { IconClaw, IconDownload, IconHeart, IconLibrary, IconMap, IconSpell, IconStar, IconSword } from '../Icons'
 import { ImageLoader } from '../ImageLoader'
 import { ImportLibraryModal } from '../ImportLibraryModal'
 
@@ -23,6 +23,37 @@ const COUNT_ENTRIES = [
   { key: 'spells', icon: <IconSpell />, one: 'magia', many: 'magias' },
   { key: 'maps', icon: <IconMap />, one: 'mapa', many: 'mapas' },
 ] as const
+
+type CoverSource = Pick<Library, 'thumbnailUrl' | 'previews' | 'counts'>
+
+/**
+ * Capa de biblioteca: a imagem que o criador escolheu; senão um mosaico do próprio conteúdo;
+ * senão o padrão do tipo que domina (hexágonos para mapas, dados para o resto) com o ícone dele.
+ */
+export function LibraryCoverArt({ library, imgClassName = 'lib-card-img' }: { library: CoverSource; imgClassName?: string }) {
+  const previews = library.previews ?? []
+  if (library.thumbnailUrl)
+    return <ImageLoader src={library.thumbnailUrl} alt="" className={imgClassName} fallback={<CoverPattern counts={library.counts} />} />
+  if (previews.length > 0)
+    return (
+      <div className={`lib-mosaic lib-mosaic--${Math.min(previews.length, 4)}`} aria-hidden>
+        {previews.slice(0, 4).map((src) => (
+          <img key={src} src={src} alt="" loading="lazy" />
+        ))}
+      </div>
+    )
+  return <CoverPattern counts={library.counts} />
+}
+
+function CoverPattern({ counts }: { counts?: CoverSource['counts'] }) {
+  const top = counts ? COUNT_ENTRIES.reduce((a, b) => (counts[b.key] > counts[a.key] ? b : a)) : null
+  const kind = top && counts && counts[top.key] > 0 ? top : null
+  return (
+    <span className={`lib-cover-pattern lib-cover-pattern--${kind?.key === 'maps' ? 'hex' : 'dice'}`} aria-hidden>
+      {kind ? kind.icon : <IconLibrary />}
+    </span>
+  )
+}
 
 /**
  * Card do marketplace. `onSystemClick`/`onTagClick` viram filtros na listagem;
@@ -59,12 +90,7 @@ export function LibraryCard({
     <article className={`lib-card${library.iconUrl ? ' lib-card--iconed' : ''}`}>
       <Link to={`/library/${library.id}`} className="lib-card-link" aria-label={library.name}>
         <div className="lib-card-cover">
-          <ImageLoader
-            src={library.thumbnailUrl}
-            alt=""
-            className="lib-card-img"
-            fallback={<span className="lib-card-initials" aria-hidden>{initials(library.name)}</span>}
-          />
+          <LibraryCoverArt library={library} />
           {badge && <span className="lib-card-badge">{badge}</span>}
           {library.iconUrl && (
             <span className="lib-card-icon">

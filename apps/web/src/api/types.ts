@@ -176,6 +176,8 @@ export interface Library {
   liked: boolean
   /** só na listagem: conteúdo visível por tipo */
   counts?: { creatures: number; items: number; spells: number; maps: number }
+  // só na lista: miniaturas do conteúdo para a capa em mosaico
+  previews?: string[]
   createdAt: ISODate
   updatedAt: ISODate
 }
