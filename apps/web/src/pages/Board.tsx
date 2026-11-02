@@ -11,7 +11,7 @@ import { ChatBubbles, ChatPanel } from '../components/board/ChatPanel'
 import { DiceBar } from '../components/board/DiceBar'
 import { TokenContextMenu } from '../components/board/TokenContextMenu'
 import { Workbench, type WorkbenchSection } from '../components/board/Workbench'
-import { IconArrowRight, IconBook, IconChat, IconImage, IconMap, IconPlay, IconUsers } from '../components/Icons'
+import { IconArrowRight, IconChat, IconClaw, IconGrid, IconImage, IconMap, IconPlay, IconUsers } from '../components/Icons'
 import { LoadingScreen } from '../components/Layout'
 import { useBoardSocket } from '../hooks/useBoardSocket'
 import { useToast } from '../toast'
@@ -22,11 +22,22 @@ const PANELS: { id: Panel; label: string; icon: JSX.Element; gmOnly: boolean }[]
   { id: 'chat', label: 'Chat da mesa', icon: <IconChat />, gmOnly: false },
   { id: 'scenes', label: 'Cenas', icon: <IconImage />, gmOnly: true },
   { id: 'maps', label: 'Mapas', icon: <IconMap />, gmOnly: true },
-  { id: 'creatures', label: 'Grimório', icon: <IconBook />, gmOnly: true },
+  { id: 'creatures', label: 'Bestiário', icon: <IconClaw />, gmOnly: true },
   { id: 'characters', label: 'Fichas dos jogadores', icon: <IconUsers />, gmOnly: true },
 ]
 
 const MAX_FACES = 5
+const GRID_OPACITY_KEY = 'scrollforge_grid_opacity'
+
+/** Opacidade da grade é preferência de quem olha (mapa claro pede mais, escuro pede menos). */
+function loadGridOpacity() {
+  try {
+    const v = Number(localStorage.getItem(GRID_OPACITY_KEY))
+    return v > 0 && v <= 1 ? v : 0.45
+  } catch {
+    return 0.45
+  }
+}
 
 export function Board() {
   const { campaignId = '', sessionId = '' } = useParams()
@@ -35,6 +46,7 @@ export function Board() {
   const queryClient = useQueryClient()
   const [menu, setMenu] = useState<{ token: Token; x: number; y: number } | null>(null)
   const [panel, setPanel] = useState<Panel | null>(null)
+  const [gridOpacity, setGridOpacity] = useState(loadGridOpacity)
   const closeMenu = useCallback(() => setMenu(null), [])
 
   const sessionKey = ['campaign', campaignId, 'session', sessionId]
@@ -155,7 +167,16 @@ export function Board() {
   }
 
   const live = !connected ? 'off' : syncing ? 'dirty' : 'on'
-  const liveLabel = { off: 'Offline', dirty: 'Sincronizando', on: 'Ao vivo' }[live]
+  // "Ao vivo" só com a sessão em andamento; antes disso a conexão é só "Conectado".
+  const liveLabel = { off: 'Offline', dirty: 'Sincronizando', on: session.status === 'active' ? 'Ao vivo' : 'Conectado' }[live]
+  const changeGridOpacity = (v: number) => {
+    setGridOpacity(v)
+    try {
+      localStorage.setItem(GRID_OPACITY_KEY, String(v))
+    } catch {
+      // sem armazenamento: vale só nesta visita
+    }
+  }
   const toggle = (id: Panel) => setPanel((p) => (p === id ? null : id))
   const rail = PANELS.filter((p) => isOwner || !p.gmOnly)
   const current = PANELS.find((p) => p.id === panel) ?? null
@@ -165,6 +186,7 @@ export function Board() {
     <div className="board">
       <BoardCanvas
         state={board}
+        gridOpacity={gridOpacity}
         mapUrl={mapUrl}
         imageUrl={imageUrl}
         describe={describe}
@@ -240,7 +262,7 @@ export function Board() {
             type="button"
             className="board-rail-btn"
             aria-pressed={panel === p.id}
-            title={p.label}
+            data-label={p.label}
             aria-label={p.label}
             onClick={() => toggle(p.id)}
           >
@@ -277,6 +299,30 @@ export function Board() {
             />
           )}
         </section>
+      )}
+
+      {session.status === 'scheduled' && (
+        <p className="board-presession board-glass" role="status">
+          {isOwner
+            ? 'Sessão ainda não iniciada. Prepare mapa e tokens e clique em Iniciar sessão quando a mesa estiver pronta.'
+            : 'A sessão ainda não começou. O Mestre está preparando a mesa.'}
+        </p>
+      )}
+
+      {mapUrl && board.grid.visible && board.grid.type !== 'none' && (
+        <label className="board-grid-ctl board-glass">
+          <IconGrid />
+          <span>Grade</span>
+          <input
+            type="range"
+            min={0.1}
+            max={1}
+            step={0.05}
+            value={gridOpacity}
+            onChange={(e) => changeGridOpacity(Number(e.target.value))}
+            aria-label="Opacidade da grade"
+          />
+        </label>
       )}
 
       {panel !== 'chat' && <ChatBubbles messages={messages} />}

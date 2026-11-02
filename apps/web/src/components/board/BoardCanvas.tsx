@@ -15,6 +15,7 @@ type Tooltip = TokenInfo & { x: number; y: number }
 /** RF-T01/T02: pan (arrastar), zoom (roda) e arraste de tokens em células. */
 export function BoardCanvas({
   state,
+  gridOpacity = 0.45,
   mapUrl,
   imageUrl,
   describe,
@@ -24,6 +25,8 @@ export function BoardCanvas({
   onPickMap,
 }: {
   state: BoardState
+  /** preferência local de quem olha */
+  gridOpacity?: number
   mapUrl: string | null
   imageUrl: (key: string | null | undefined) => string | null
   describe: (token: Token) => TokenInfo
@@ -164,7 +167,7 @@ export function BoardCanvas({
           {gridVisible && (
             <div
               className={`board-grid${hex ? ' board-grid--hex' : ''}`}
-              style={{ backgroundSize: hex ? `${cell}px ${cell * HEX_RATIO}px` : `${cell}px ${cell}px` }}
+              style={{ backgroundSize: hex ? `${cell}px ${cell * HEX_RATIO}px` : `${cell}px ${cell}px`, opacity: gridOpacity }}
             />
           )}
           {state.tokens.map((token) => {
