@@ -64,6 +64,9 @@ export function Dashboard() {
   ]
     .filter(Boolean)
     .sort((a, b) => b!.at - a!.at)[0]
+  // O item em 'Continuar' sai da lista; se era o único, a seção some em vez de ficar vazia.
+  const campList = recentCampaigns.slice(top?.kind === 'campaign' ? 1 : 0, 5)
+  const sheetList = recentTemplates.slice(top?.kind === 'template' ? 1 : 0, 5)
 
   return (
     <div className="dash">
@@ -119,6 +122,7 @@ export function Dashboard() {
             </section>
           )}
 
+          {!(campaigns.isSuccess && recentCampaigns.length > 0 && campList.length === 0) && (
           <section aria-labelledby="dash-camps-title">
             <div className="dash-section-head">
               <h2 id="dash-camps-title" className="dash-section-title">
@@ -153,7 +157,7 @@ export function Dashboard() {
               </Empty>
             ) : (
               <ul className="dash-camp-grid">
-                {recentCampaigns.slice(top?.kind === 'campaign' ? 1 : 0, 5).map(({ item: c, at, visited }, i) => (
+                {campList.map(({ item: c, at, visited }, i) => (
                   <li key={c.id} className="dash-reveal" style={{ animationDelay: `${i * 60}ms` }}>
                     <Link to={`/campaigns/${c.id}`} className="dash-card dash-camp">
                       <Cover c={c} />
@@ -173,7 +177,9 @@ export function Dashboard() {
               </ul>
             )}
           </section>
+          )}
 
+          {!(templates.isSuccess && recentTemplates.length > 0 && sheetList.length === 0) && (
           <section aria-labelledby="dash-sheets-title">
             <div className="dash-section-head">
               <h2 id="dash-sheets-title" className="dash-section-title">
@@ -205,7 +211,7 @@ export function Dashboard() {
               </Empty>
             ) : (
               <ul className="dash-sheet-grid">
-                {recentTemplates.slice(top?.kind === 'template' ? 1 : 0, 5).map(({ item: t, at, visited }, i) => (
+                {sheetList.map(({ item: t, at, visited }, i) => (
                   <li key={t.id} className="dash-reveal" style={{ animationDelay: `${i * 60}ms` }}>
                     <Link to={`/characters/${t.id}`} className="dash-card dash-sheet">
                       <Portrait t={t} />
@@ -222,6 +228,7 @@ export function Dashboard() {
               </ul>
             )}
           </section>
+          )}
         </div>
       </div>
     </div>

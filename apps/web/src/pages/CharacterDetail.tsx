@@ -73,7 +73,7 @@ export function CharacterDetail() {
               <IconEdit /> Editar
             </Link>
             <button className="btn btn-sm btn-danger" onClick={() => setConfirmDelete(true)}>
-              <IconTrash /> Deletar
+              <IconTrash /> Excluir
             </button>
           </div>
         </div>
@@ -128,7 +128,7 @@ export function CharacterDetail() {
 
       {confirmDelete && (
         <ConfirmModal
-          title="Deletar ficha?"
+          title="Excluir ficha?"
           message={
             <>
               <strong style={{ color: 'var(--text-bright)' }}>{template.name}</strong> será removida permanentemente.

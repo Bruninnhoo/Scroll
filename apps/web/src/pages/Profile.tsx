@@ -131,7 +131,7 @@ export function Profile() {
               {formatDate(user.createdAt)}
             </div>
             <button className="btn btn-danger btn-sm profile-delete-btn" onClick={() => setDeleteOpen(true)}>
-              Deletar Conta
+              Excluir conta
             </button>
           </div>
 
@@ -230,7 +230,7 @@ export function Profile() {
 
       {deleteOpen && (
         <ConfirmModal
-          title="Deletar Conta"
+          title="Excluir conta"
           message="Esta ação é permanente e não pode ser desfeita. Todos os seus dados serão apagados. Tem certeza?"
           confirmLabel={deleting ? 'Deletando...' : 'Sim, deletar minha conta'}
           danger

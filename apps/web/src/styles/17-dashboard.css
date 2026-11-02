@@ -17,7 +17,6 @@
 .dash-date {
   font-size: var(--fs-ui);
   color: var(--text-muted);
-  text-transform: capitalize;
 }
 
 .dash-title {

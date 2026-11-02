@@ -21,7 +21,7 @@ export function LibraryDetail() {
   const toast = useToast()
   const queryClient = useQueryClient()
   const { data: systems } = useRpgSystems()
-  const [tab, setTab] = useState<TabKey>('creatures')
+  const [picked, setTab] = useState<TabKey | null>(null)
   const [importing, setImporting] = useState(false)
   const [confirmDelete, setConfirmDelete] = useState(false)
 
@@ -94,6 +94,10 @@ export function LibraryDetail() {
   const isOwner = library.isMine
   const systemName = library.systemId ? systems?.find((s) => s.id === library.systemId)?.name : null
   const visibility = VISIBILITY_LABEL[library.visibility]
+  // Abre na primeira aba com conteúdo; quem não é dono não vê abas vazias.
+  const filled = CONTENT_GROUPS.filter((g) => library.contents[g.key].length > 0)
+  const tabs = isOwner || filled.length === 0 ? CONTENT_GROUPS : filled
+  const tab: TabKey = picked ?? filled[0]?.key ?? 'creatures'
   const group = CONTENT_GROUPS.find((g) => g.key === tab)
   const totalItems = CONTENT_GROUPS.reduce((n, g) => n + library.contents[g.key].length, 0)
 
@@ -114,7 +118,7 @@ export function LibraryDetail() {
                   Editar
                 </Link>
                 <button type="button" className="btn btn-danger" onClick={() => setConfirmDelete(true)}>
-                  Deletar
+                  Excluir
                 </button>
               </>
             )}
@@ -195,7 +199,7 @@ export function LibraryDetail() {
 
         <div className="lib-content-head">
           <div className="tabs" role="tablist" aria-label="Tipo de conteúdo">
-            {CONTENT_GROUPS.map((g) => (
+            {tabs.map((g) => (
               <button
                 key={g.key}
                 role="tab"
@@ -228,7 +232,7 @@ export function LibraryDetail() {
 
       {confirmDelete && (
         <ConfirmModal
-          title="Deletar biblioteca?"
+          title="Excluir biblioteca?"
           message="Todo o conteúdo desta biblioteca — criaturas, itens, magias e mapas — será removido permanentemente. Esta ação não pode ser desfeita."
           confirmLabel={remove.isPending ? 'Deletando...' : 'Confirmar exclusão'}
           danger

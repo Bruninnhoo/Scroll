@@ -57,9 +57,9 @@ export function Facepile({ members, maxPlayers }: { members: CampaignMemberJson[
   )
 }
 
-/** C7: o código só chega para o Mestre; o mascaramento é preferência local. */
+/** C7: o código só chega para o Mestre. Visível por padrão (é o que ele passa à mesa); ocultar é preferência local. */
 export function InviteCode({ code }: { code: string }) {
-  const [visible, setVisible] = useState(() => localStorage.getItem(INVITE_VISIBLE_KEY) === 'true')
+  const [visible, setVisible] = useState(() => localStorage.getItem(INVITE_VISIBLE_KEY) !== 'false')
   const [copied, setCopied] = useState(false)
 
   const toggle = () => {
@@ -74,7 +74,7 @@ export function InviteCode({ code }: { code: string }) {
 
   return (
     <div className="camp-invite">
-      <span className="camp-invite-label">Convite</span>
+      <span className="camp-invite-label">Código da mesa</span>
       <span className="camp-invite-code" aria-label={visible ? code : 'Código oculto'}>
         {visible ? code : '••••••••'}
       </span>

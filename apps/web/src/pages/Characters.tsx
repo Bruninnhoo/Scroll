@@ -12,9 +12,9 @@ export function Characters() {
     <div className="chars-page">
       <div className="container">
         <div className="chars-header">
-          <h1 className="chars-title">Minhas Fichas</h1>
+          <h1 className="chars-title">Fichas</h1>
           <Link to="/characters/new" className="btn btn-primary">
-            <IconPlus /> Nova Ficha
+            <IconPlus /> Nova ficha
           </Link>
         </div>
 

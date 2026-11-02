@@ -86,9 +86,13 @@ export function Navbar({ transparent = false }: { transparent?: boolean }) {
 
         <div className="navbar-actions">
           {user && (
-            <button className="navbar-invite-btn navbar-desktop-only" onClick={() => setInviteOpen(true)}>
+            <button
+              className="navbar-invite-btn navbar-desktop-only"
+              title="Gera um código INV para alguém criar conta no Scrollforge"
+              onClick={() => setInviteOpen(true)}
+            >
               <IconKey />
-              Convidar
+              Convite de cadastro
             </button>
           )}
           {user ? (
@@ -185,7 +189,7 @@ export function Navbar({ transparent = false }: { transparent?: boolean }) {
                 setInviteOpen(true)
               }}
             >
-              <IconKey /> Convidar jogadores
+              <IconKey /> Convite de cadastro
             </button>
             <Link to="/profile" className="btn btn-ghost btn-full">
               Minha conta

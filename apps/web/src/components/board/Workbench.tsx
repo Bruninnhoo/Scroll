@@ -256,8 +256,8 @@ export function Workbench({
                       <button
                         type="button"
                         className="board-icon-btn board-icon-btn--danger"
-                        title="Deletar cena"
-                        aria-label="Deletar cena"
+                        title="Excluir cena"
+                        aria-label="Excluir cena"
                         onClick={() => setDeleting(scene)}
                       >
                         <IconTrash />
@@ -482,9 +482,9 @@ export function Workbench({
 
       {deleting && (
         <ConfirmModal
-          title="Deletar cena"
-          message={`Deletar a cena "${deleting.name}"?`}
-          confirmLabel="Deletar"
+          title="Excluir cena"
+          message={`Excluir a cena "${deleting.name}"?`}
+          confirmLabel="Excluir"
           danger
           busy={remove.isPending}
           onConfirm={() => remove.mutate(deleting.id)}

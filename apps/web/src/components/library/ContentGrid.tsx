@@ -102,7 +102,7 @@ export function ContentGrid({
             Editar
           </Link>
           <button type="button" className="btn btn-danger btn-sm" onClick={() => setDeleting(item)}>
-            Deletar
+            Excluir
           </button>
         </>
       )}
@@ -198,9 +198,9 @@ export function ContentGrid({
 
       {deleting && (
         <ConfirmModal
-          title={`Deletar ${noun.toLowerCase()}?`}
+          title={`Excluir ${noun.toLowerCase()}?`}
           message={`"${deleting.name}" será removid${a} da biblioteca. Esta ação não pode ser desfeita.`}
-          confirmLabel="Deletar"
+          confirmLabel="Excluir"
           danger
           busy={remove.isPending}
           onConfirm={() => remove.mutate(deleting)}

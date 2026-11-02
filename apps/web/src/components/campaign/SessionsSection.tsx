@@ -220,7 +220,7 @@ export function SessionsSection({ campaign, readOnly }: { campaign: Campaign; re
                           act.mutate({ s, action: 'remove' })
                         }}
                       >
-                        {acting(s) ? '...' : confirmDelete === s.id ? 'Confirmar exclusão' : 'Deletar'}
+                        {acting(s) ? '...' : confirmDelete === s.id ? 'Confirmar exclusão' : 'Excluir'}
                       </button>
                       {confirmDelete === s.id && (
                         <button className="btn btn-ghost btn-sm" onClick={() => setConfirmDelete(null)}>
