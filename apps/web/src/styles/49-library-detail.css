@@ -27,7 +27,7 @@
 
 .lib-hero-banner {
   position: relative;
-  height: clamp(11rem, 22vw, 18rem);
+  height: clamp(10rem, 18vw, 15rem);
   overflow: hidden;
   background: var(--bg-elevated);
 }
@@ -719,4 +719,39 @@
   width: 1.1rem;
   height: 1.1rem;
   color: var(--text-muted);
+}
+
+.lib-hero-banner .lib-hero-blur {
+  position: absolute;
+  inset: -2rem;
+  width: calc(100% + 4rem);
+  height: calc(100% + 4rem);
+  object-fit: cover;
+  filter: blur(24px) brightness(0.55);
+}
+
+/* Imagem do criador inteira sobre o desfoque: upload pequeno não estica nem pixela */
+.lib-hero-banner .lib-hero-img {
+  object-fit: contain;
+}
+
+.lib-hero-import {
+  margin-left: auto;
+  align-self: center;
+  flex: none;
+}
+
+@media (max-width: 760px) {
+  .lib-hero-import {
+    margin-left: 0;
+    align-self: stretch;
+  }
+}
+
+.lib-hero-banner .lib-mosaic--1 {
+  background: none;
+}
+
+.lib-hero-banner .lib-mosaic--1 img {
+  object-fit: contain;
 }

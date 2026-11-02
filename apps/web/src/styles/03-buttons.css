@@ -106,3 +106,63 @@
 .btn-full {
   width: 100%;
 }
+
+/* Menu "⋯" (MoreMenu): ações secundárias e destrutivas longe da principal */
+.more-menu {
+  position: relative;
+}
+
+.more-menu-btn {
+  list-style: none;
+  padding-inline: 0.55rem;
+}
+
+.more-menu-btn::-webkit-details-marker {
+  display: none;
+}
+
+.more-menu-list {
+  position: absolute;
+  top: calc(100% + 0.35rem);
+  right: 0;
+  z-index: 30;
+  min-width: 12rem;
+  padding: 0.35rem;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+}
+
+.more-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--text-primary);
+  font-size: var(--fs-ui);
+  text-align: left;
+  cursor: pointer;
+}
+
+.more-menu-item svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.more-menu-item:hover,
+.more-menu-item:focus-visible {
+  background: var(--border-faint);
+}
+
+.more-menu-item.danger {
+  color: var(--crimson-bright);
+}
+
+.more-menu-item.danger:hover {
+  background: var(--danger-soft);
+}

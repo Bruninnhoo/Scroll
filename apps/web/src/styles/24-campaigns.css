@@ -1625,7 +1625,7 @@ a.camp-ov-card:hover .camp-ov-foot svg {
 
 .camp-seats {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
   gap: 0.6rem;
   list-style: none;
 }
@@ -1829,4 +1829,9 @@ a.camp-ov-card:hover .camp-ov-foot svg {
   .camp-seat.is-free ~ .camp-seat.is-free {
     display: none;
   }
+}
+
+/* Poucas campanhas: cards largos em vez de um card estreito numa grade vazia */
+.camp-grid:has(> :last-child:nth-child(-n + 2)) {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 32rem), 1fr));
 }

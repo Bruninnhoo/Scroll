@@ -54,8 +54,8 @@ export function Navbar({ transparent = false }: { transparent?: boolean }) {
         { to: '/library', label: 'Biblioteca' },
       ]
     : [
-        { href: '#funcionalidades', label: 'Funcionalidades' },
         { href: '#tabuleiro', label: 'Tabuleiro' },
+        { href: '#funcionalidades', label: 'Funcionalidades' },
         { href: '#para-quem', label: 'Para quem' },
         { href: '#perguntas', label: 'Perguntas' },
       ]

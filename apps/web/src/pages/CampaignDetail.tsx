@@ -17,6 +17,7 @@ import { SessionsSection } from '../components/campaign/SessionsSection'
 import { TypedImportsTab } from '../components/campaign/TypedImportsTab'
 import { IconArrowRight, IconClaw, IconSpell, IconSword, IconCalendar, IconEdit, IconGrid, IconInfo, IconLibrary, IconLogout, IconMap, IconTrash, IconUsers } from '../components/Icons'
 import { Modal } from '../components/Modal'
+import { MoreMenu } from '../components/MoreMenu'
 import { markRecent } from '../recent'
 import { useToast } from '../toast'
 
@@ -322,9 +323,11 @@ export function CampaignDetail() {
       <Link to={`${base}/edit`} className="btn btn-secondary btn-sm">
         <IconEdit /> Editar
       </Link>
-      <button className="btn btn-danger btn-sm" onClick={() => setConfirmDelete(true)}>
-        <IconTrash /> Excluir
-      </button>
+      <MoreMenu label="Mais ações da campanha">
+        <button type="button" className="more-menu-item danger" onClick={() => setConfirmDelete(true)}>
+          <IconTrash /> Excluir campanha
+        </button>
+      </MoreMenu>
     </>
   ) : (
     <button className="btn btn-danger btn-sm" onClick={() => leave.mutate()} disabled={leave.isPending}>

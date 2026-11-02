@@ -1344,3 +1344,13 @@
     opacity: 0.75;
   }
 }
+
+/* Poucas fichas: cartões largos em vez de um cartão solto numa grade vazia */
+.chars-grid:has(> :last-child:nth-child(-n + 2)) {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 26rem), 1fr));
+}
+
+.chars-grid:has(> :last-child:nth-child(-n + 2)) .char-card-portrait {
+  width: 5.5rem;
+  height: 5.5rem;
+}

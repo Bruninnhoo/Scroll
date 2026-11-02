@@ -9,6 +9,7 @@ import { rollDie } from '../components/characters/DiceRoller'
 import { SheetPlate, SheetText } from '../components/characters/SheetPlate'
 import { abilityMod, proficiencyByLevel, signed, toInt } from '../components/characters/sheetMath'
 import { ConfirmModal } from '../components/ConfirmModal'
+import { MoreMenu } from '../components/MoreMenu'
 import {
   IconArrowRight,
   IconBoot,
@@ -121,9 +122,11 @@ export function CharacterDetail() {
             <Link to={`/characters/${id}/edit`} className="btn btn-secondary btn-sm">
               <IconEdit /> Editar
             </Link>
-            <button className="btn btn-sm btn-danger" onClick={() => setConfirmDelete(true)}>
-              <IconTrash /> Excluir
-            </button>
+            <MoreMenu label="Mais ações da ficha">
+              <button type="button" className="more-menu-item danger" onClick={() => setConfirmDelete(true)}>
+                <IconTrash /> Excluir ficha
+              </button>
+            </MoreMenu>
           </div>
         </div>
 

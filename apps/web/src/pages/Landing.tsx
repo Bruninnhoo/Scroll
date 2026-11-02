@@ -215,6 +215,40 @@ export function Landing() {
         </div>
       </section>
 
+      {/* ── TABULEIRO ── */}
+      <section className="board-band" id="tabuleiro">
+        <div className="container board-band-grid">
+          <div>
+            <div className="section-head">
+              <h2>A mesa inteira vê o mesmo mapa, no mesmo segundo</h2>
+              <p>
+                O tabuleiro roda no navegador e sincroniza por WebSocket. Quando o Mestre move um token ou troca de cena,
+                todos acompanham sem recarregar.
+              </p>
+            </div>
+            <ul className="board-facts">
+              <li>
+                <strong>Grid quadrado ou hexagonal</strong>
+                <span>Tamanho de célula definido por mapa</span>
+              </li>
+              <li>
+                <strong>Tokens dos personagens</strong>
+                <span>Entram sozinhos quando o jogador ingressa</span>
+              </li>
+              <li>
+                <strong>Chat e rolagens</strong>
+                <span>d4 a d100, registradas para toda a mesa</span>
+              </li>
+              <li>
+                <strong>Cenas por sessão</strong>
+                <span>Vários mapas, uma sessão</span>
+              </li>
+            </ul>
+          </div>
+          <BoardMock />
+        </div>
+      </section>
+
       {/* ── FLUXO ── */}
       <section className="flow" id="fluxo">
         <div className="container">
@@ -297,40 +331,6 @@ export function Landing() {
               <FeaturePanel feature={feature} />
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* ── TABULEIRO ── */}
-      <section className="board-band" id="tabuleiro">
-        <div className="container board-band-grid">
-          <div>
-            <div className="section-head">
-              <h2>A mesa inteira vê o mesmo mapa, no mesmo segundo</h2>
-              <p>
-                O tabuleiro roda no navegador e sincroniza por WebSocket. Quando o Mestre move um token ou troca de cena,
-                todos acompanham sem recarregar.
-              </p>
-            </div>
-            <ul className="board-facts">
-              <li>
-                <strong>Grid quadrado ou hexagonal</strong>
-                <span>Tamanho de célula definido por mapa</span>
-              </li>
-              <li>
-                <strong>Tokens dos personagens</strong>
-                <span>Entram sozinhos quando o jogador ingressa</span>
-              </li>
-              <li>
-                <strong>Chat e rolagens</strong>
-                <span>d4 a d100, registradas para toda a mesa</span>
-              </li>
-              <li>
-                <strong>Cenas por sessão</strong>
-                <span>Vários mapas, uma sessão</span>
-              </li>
-            </ul>
-          </div>
-          <BoardMock />
         </div>
       </section>
 

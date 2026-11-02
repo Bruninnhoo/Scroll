@@ -5,7 +5,8 @@ import { errorMessage } from '../api/client'
 import { librariesApi, marketplaceApi } from '../api/endpoints'
 import type { LibraryDetail as LibraryDetailT } from '../api/types'
 import { ConfirmModal } from '../components/ConfirmModal'
-import { IconArrowRight, IconDownload, IconHeart, IconLibrary, IconPlus, IconStar } from '../components/Icons'
+import { MoreMenu } from '../components/MoreMenu'
+import { IconArrowRight, IconDownload, IconHeart, IconLibrary, IconPlus, IconStar, IconTrash } from '../components/Icons'
 import { CONTENT_GROUPS, ImportLibraryModal } from '../components/ImportLibraryModal'
 import { ContentGrid, SINGULAR } from '../components/library/ContentGrid'
 import { LibraryCoverArt, VISIBILITY_LABEL } from '../components/library/LibraryCard'
@@ -100,6 +101,12 @@ export function LibraryDetail() {
   const tab: TabKey = picked ?? filled[0]?.key ?? 'creatures'
   const group = CONTENT_GROUPS.find((g) => g.key === tab)
   const totalItems = CONTENT_GROUPS.reduce((n, g) => n + library.contents[g.key].length, 0)
+  const previews = [...library.contents.maps, ...library.contents.creatures, ...library.contents.items, ...library.contents.spells]
+    .map((c) => c.thumbnailUrl ?? ('imageUrl' in c ? c.imageUrl : null))
+    .filter((u): u is string => !!u)
+    .slice(0, 4)
+  // Com uma imagem só (capa própria ou único item), ela vai inteira sobre um fundo desfocado dela mesma.
+  const blurSrc = library.thumbnailUrl ?? (previews.length === 1 ? previews[0] : null)
 
   return (
     <div className="lib-page">
@@ -117,28 +124,26 @@ export function LibraryDetail() {
                 <Link to={`/library/${library.id}/edit`} className="btn btn-secondary">
                   Editar
                 </Link>
-                <button type="button" className="btn btn-danger" onClick={() => setConfirmDelete(true)}>
-                  Excluir
-                </button>
+                <MoreMenu label="Mais ações da biblioteca">
+                  <button type="button" className="more-menu-item danger" onClick={() => setConfirmDelete(true)}>
+                    <IconTrash /> Excluir biblioteca
+                  </button>
+                </MoreMenu>
               </>
             )}
-            <button type="button" className="btn btn-primary" onClick={() => setImporting(true)}>
-              <IconDownload /> Importar para campanha
-            </button>
           </div>
         </div>
 
         <section className="lib-hero" aria-labelledby="lib-title">
           <div className="lib-hero-banner">
+            {/* Imagem própria: fundo desfocado + imagem inteira por cima, sem esticar uploads pequenos */}
+            {blurSrc && <img className="lib-hero-blur" src={blurSrc} alt="" aria-hidden />}
             <LibraryCoverArt
               imgClassName="lib-hero-img"
               library={{
                 thumbnailUrl: library.thumbnailUrl,
                 counts: { creatures: library.contents.creatures.length, items: library.contents.items.length, spells: library.contents.spells.length, maps: library.contents.maps.length },
-                previews: [...library.contents.maps, ...library.contents.creatures, ...library.contents.items, ...library.contents.spells]
-                  .map((c) => c.thumbnailUrl ?? ('imageUrl' in c ? c.imageUrl : null))
-                  .filter((u): u is string => !!u)
-                  .slice(0, 4),
+                previews,
               }}
             />
           </div>
@@ -159,6 +164,9 @@ export function LibraryDetail() {
                   ))}
                 </div>
               </div>
+              <button type="button" className="btn btn-primary lib-hero-import" onClick={() => setImporting(true)}>
+                <IconDownload /> Importar para campanha
+              </button>
             </div>
 
             <div className="lib-hero-meta">
