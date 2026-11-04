@@ -39,7 +39,7 @@ Sem papéis globais (admin); controle de acesso é relacional (dono/membro da ca
 
 ## Brand Commitments
 
-Nome: Scrollforge. Referência de layout pedida pelo usuário em 2026-10-12: RPGpédia (rpgpedia.com), plataforma brasileira de fichas e campanhas. Direção: moderna antes de mística; imagens e padrões gráficos de RPG entram só para caracterizar. Mundos visuais anteriores (oficina do ferreiro, Grimório Iluminado) foram descartados pelo usuário e não voltam. O usuário rejeita ornamentos SVG autorais e padrões de fundo fixos com blend; prefere assets reais.
+Nome: Scrollforge. Referência de layout pedida pelo usuário em 2026-10-12: RPGpédia (rpgpedia.com), plataforma brasileira de fichas e campanhas. Direção: moderna antes de mística; imagens e padrões gráficos de RPG entram só para caracterizar. Mundos visuais anteriores (oficina do ferreiro, Grimório Iluminado) foram descartados pelo usuário e não voltam. Em 2026-11-04 o usuário pediu a landing com disposição e estilos no exemplo do nextjs.org. O usuário rejeita ornamentos SVG autorais e padrões de fundo fixos com blend; prefere assets reais.
 
 ## Evidence on Hand
 

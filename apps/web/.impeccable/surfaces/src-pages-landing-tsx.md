@@ -17,23 +17,25 @@ Visitante quer saber em segundos: o que é, o que faz hoje, como começar. Prova
 
 ## Direction contract
 
-THESIS: Uma plataforma brasileira de RPG moderna, no padrão RPGpédia (fundo escuro, cards arredondados, pílulas, screenshots do app), com identidade própria em âmbar de forja. Recusa o default místico-dourado-serifado dos VTTs e o arranjo "hero + três cards de ícone".
+THESIS: Uma landing na gramática do nextjs.org, referência pedida pelo usuário em 2026-11-04. Recusa a composição anterior (hero em duas colunas, abas, cards arredondados e pílulas).
 
-OWN-WORLD: Grafite quase preto (#0f1014 / #15171d / #1b1e26) como chão; âmbar de forja (#f59e2b → #ffb547) só em ação primária, estado ativo e brasa dos destaques; texto em branco-quente; bordas hairline rgba branca. Padrões geométricos em tile: dados poliédricos em linha fina (fundo das seções) e grade hexagonal (faixa do tabuleiro). Foto real (Unsplash, dados dourados sob luz âmbar) como plate do hero; geração por IA ficou indisponível (plano pago) e o usuário aceitou foto de banco. Display Bricolage Grotesque, corpo Figtree. Cantos 12–20px, pílulas 999px, sombras com offset e blur. Ícones SVG de traço único.
+OWN-WORLD: Preto puro, texto #ededed/#a1a1a1, linhas #1f1f1f/#2e2e2e, Geist e Geist Mono, raios de 4 a 8px, sem sombras. Resina (#f2683c) é a única cor forte: contorno da marca, um bloco sólido e dados nos mocks. Botão primário claro sobre preto.
 
-STORY: "Isto é uma plataforma completa de RPG de mesa, grátis, feita no Brasil; vejo a ficha e o tabuleiro de verdade; crio conta com um código de convite."
+STORY: Entendo o fluxo em uma frase, vejo o tabuleiro de exemplo, confiro o que existe hoje e crio conta por convite.
 
-FIRST VIEWPORT: Navbar fixa em pílula flutuante (logo; âncoras Funcionalidades, Tabuleiro, Para quem, Perguntas, que espelham as seções reais da página; Entrar / Criar conta em âmbar). Hero em duas colunas: à esquerda H1 em 3 linhas ("Sua mesa de RPG, inteira, em um lugar só."), parágrafo de 2 linhas, CTA âmbar "Criar conta grátis" + "Entrar" (rótulo honesto do login; o convite aparece na nota abaixo dos botões); chips com os 4 pilares. À direita, plate de arte de hero com um mockup de ficha sobreposto (dados sintéticos rotulados). Fundo do hero: tile de dados sobre grafite com véu radial âmbar atrás do plate.
+FIRST VIEWPORT: Barra com linha fina; "Scrollforge" em contorno de resina esmaecendo atrás do título centralizado; texto de apoio; Criar conta e Entrar; nota do convite; topo do mock do tabuleiro.
 
-FORM: Caminho canônico (concorrente-padrão, pedido pelo usuário: RPGpédia). Candidatos próprios não disputaram: o brief fixou a direção. Seed key a8b56110 (kind canon).
+FORM: Caminho canônico pedido pelo usuário. Sem rodada de direções: a referência foi fixada no pedido.
 
-SIGNATURE INTERACTION: abas em pílula "Fichas / Campanhas / Biblioteca / Tabuleiro" na seção de funcionalidades trocam o plate de demonstração com crossfade e deslocamento de 12px; o tile de dados no hero desloca levemente com o scroll (parallax de uma camada, desligado com prefers-reduced-motion).
+SIGNATURE INTERACTION: A marca em contorno entra ao carregar. Sem abas nem parallax; desligado com prefers-reduced-motion.
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance.
 
 ## Decisions after review
 
 2026-10-12: revisão de acabamento pediu fluxo sem cards (nós sobre um trilho), papéis como heading nos cards de público, contraste do texto apagado (#8a867d), crossfade real nas abas e rótulos de nav/CTA registrados aqui.
+
+2026-11-04: landing refeita na gramática do nextjs.org; tokens próprios no escopo .landing (52-landing.css), o resto do app não muda.
 
 ## Unresolved
 

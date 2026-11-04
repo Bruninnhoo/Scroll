@@ -1,78 +1,70 @@
-import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Navbar } from '../components/Navbar'
-import {
-  IconArrowRight,
-  IconBook,
-  IconCheck,
-  IconChevronDown,
-  IconD20,
-  IconGrid,
-  IconKey,
-  IconLibrary,
-  IconSheet,
-  IconSword,
-  IconSync,
-  IconUsers,
-  Logo,
-} from '../components/Icons'
+import { IconArrowRight, IconChevronDown, IconD20, IconGrid, IconLibrary, IconSheet, IconSword, IconUsers, Logo } from '../components/Icons'
 import { BoardMock, CampaignMock, LibraryMock, SheetMock } from '../components/landing/Mocks'
 
-type FeatureId = 'sheets' | 'campaigns' | 'library' | 'board'
+const FRAMES = [
+  {
+    title: 'Fichas que seguem as regras',
+    text: 'O formulário nasce das definições do sistema: campos obrigatórios, faixas de valor e opções são validados antes de salvar.',
+    mock: <SheetMock compact />,
+  },
+  {
+    title: 'Uma campanha, um código',
+    text: 'O Mestre define sistema e limite de jogadores. Cada jogador entra com um código de 8 caracteres e traz a própria ficha.',
+    mock: <CampaignMock />,
+  },
+  {
+    title: 'Acervo da comunidade',
+    text: 'Bibliotecas públicas de criaturas, itens, magias e mapas, com adaptações por sistema, importadas direto para a campanha.',
+    mock: <LibraryMock />,
+  },
+]
 
-const FEATURES: {
-  id: FeatureId
-  tab: string
-  icon: typeof IconSheet
-  title: string
-  text: string
-  bullets: string[]
-}[] = [
-    {
-      id: 'sheets',
-      tab: 'Fichas',
-      icon: IconSheet,
-      title: 'Fichas que seguem as regras do sistema',
-      text: 'O formulário nasce das definições de atributo do sistema escolhido. Campos obrigatórios, faixas de valor e opções são validados antes de salvar, no navegador e no servidor.',
-      bullets: [
-        'D&D 5e e D&D 2024 disponíveis hoje',
-        'Rolagem de atributos com d4 a d100 e presets (4d6 sem o menor, 3d6, 1d20)',
-        'Retrato e token recortado para usar no tabuleiro',
-      ],
-    },
-    {
-      id: 'campaigns',
-      tab: 'Campanhas',
-      icon: IconUsers,
-      title: 'Uma campanha, um código, todo mundo dentro',
-      text: 'O Mestre cria a campanha, define o sistema e o limite de jogadores. Cada jogador entra com um código de 8 caracteres e traz a própria ficha.',
-      bullets: [
-        'Sessões com resumo e histórico',
-        'Status ativa, em pausa, finalizada ou arquivada',
-        'Inventário e diário por personagem, com autosave',
-      ],
-    },
-    {
-      id: 'library',
-      tab: 'Biblioteca',
-      icon: IconLibrary,
-      title: 'Acervo da comunidade, importado para a sua mesa',
-      text: 'Bibliotecas públicas de criaturas, itens, magias e mapas, com adaptações por sistema. Importe para a campanha e o conteúdo aparece no inventário dos personagens e no tabuleiro.',
-      bullets: [
-        'Busca por sistema, tags, curtidas e importações',
-        'Avaliações de 1 a 5 estrelas com comentário',
-        'Bibliotecas públicas, privadas ou não listadas',
-      ],
-    },
-    {
-      id: 'board',
-      tab: 'Tabuleiro',
-      icon: IconGrid,
-      title: 'Tabuleiro sincronizado em tempo real',
-      text: 'Mapas com grid quadrado ou hexagonal, tokens que todos veem se mover no mesmo instante, chat da mesa e rolagens registradas para todos verem.',
-      bullets: ['Cenas por sessão', 'Tokens dos personagens entram sozinhos ao ingressar', 'Rolagens de d4 a d100 no chat da mesa'],
-    },
-  ]
+const DETAILS = [
+  { title: 'Inventário e diário', text: 'Itens iniciais automáticos, equipar e notas por personagem com autosave.' },
+  { title: 'Sessões com histórico', text: 'Agende a próxima, registre o resumo e consulte o que aconteceu na mesa.' },
+  { title: 'Cenas e grades', text: 'Vários mapas por sessão, com grade quadrada ou hexagonal definida por mapa.' },
+  { title: 'Rolagens na mesa', text: 'De d4 a d100 no chat, registradas para todo mundo ver o resultado.' },
+]
+
+const FOUNDATION = [
+  { title: 'D&D 5e e D&D 2024', text: 'Atributos, criaturas, itens e magias definidos por sistema. Bibliotecas também podem ser genéricas.' },
+  { title: 'Tempo real', text: 'Quando o Mestre move um token ou troca de cena, a mesa inteira acompanha sem recarregar.' },
+  { title: 'Só o navegador', text: 'Nada para instalar. Funciona também no celular, pelo navegador, para mesas remotas ou presenciais.' },
+]
+
+const AUDIENCES = [
+  {
+    role: 'Mestre',
+    icon: <IconD20 />,
+    lead: 'Monte a campanha e conduza a sessão.',
+    items: [
+      'Cria a campanha, escolhe o sistema e gera o código de convite',
+      'Importa bibliotecas e define os itens iniciais de cada jogador',
+      'Vê as fichas e o diário de cada personagem',
+      'Controla cenas, mapas e tokens no tabuleiro',
+    ],
+  },
+  {
+    role: 'Jogador',
+    icon: <IconSheet />,
+    lead: 'Traga a sua ficha e jogue.',
+    items: [
+      'Entra na campanha com o código e vincula uma ficha',
+      'Recebe os itens iniciais e cuida do próprio inventário',
+      'Escreve no diário do personagem, com autosave',
+      'Move o próprio token e rola dados na mesa',
+    ],
+  },
+]
+
+const STEPS = [
+  { icon: <IconLibrary />, title: 'Biblioteca', text: 'Ache criaturas, itens, magias ou mapas da comunidade, ou crie os seus com fichas do sistema.' },
+  { icon: <IconUsers />, title: 'Campanha', text: 'Importe: o conteúdo vai para o Bestiário, o Arsenal, o Grimório e os Mapas dela.' },
+  { icon: <IconSword />, title: 'Personagem', text: 'Itens marcados como iniciais chegam sozinhos ao inventário de quem entra na mesa.' },
+  { icon: <IconGrid />, title: 'Tabuleiro', text: 'Mapas e tokens entram na cena da sessão, e todos veem cada movimento no mesmo instante.' },
+]
 
 const FAQ = [
   {
@@ -97,396 +89,206 @@ const FAQ = [
   },
 ]
 
-function FeaturePanel({ feature }: { feature: (typeof FEATURES)[number] }) {
-  return (
-    <>
-      <div className="feature-copy">
-        <h3>{feature.title}</h3>
-        <p>{feature.text}</p>
-        <ul className="feature-list">
-          {feature.bullets.map((b) => (
-            <li key={b}>
-              <IconCheck />
-              {b}
-            </li>
-          ))}
-        </ul>
-      </div>
-      <div className="feature-demo">
-        {feature.id === 'sheets' && <SheetMock />}
-        {feature.id === 'campaigns' && <CampaignMock />}
-        {feature.id === 'library' && <LibraryMock />}
-        {feature.id === 'board' && <BoardMock />}
-      </div>
-    </>
-  )
-}
-
 export function Landing() {
-  const [active, setActive] = useState<FeatureId>('sheets')
-  const [leaving, setLeaving] = useState<FeatureId | null>(null)
-  const feature = FEATURES.find((f) => f.id === active)!
-  const leavingFeature = leaving ? FEATURES.find((f) => f.id === leaving)! : null
-
-  const switchTo = (id: FeatureId) => {
-    if (id === active) return
-    setLeaving(active)
-    setActive(id)
-  }
-
-  useEffect(() => {
-    if (!leaving) return
-    const t = window.setTimeout(() => setLeaving(null), 420)
-    return () => window.clearTimeout(t)
-  }, [leaving])
-
-  // Parallax de uma camada no padrão do hero (desligado com prefers-reduced-motion).
-  useEffect(() => {
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
-    if (mq.matches) return
-    const root = document.documentElement
-    let raf = 0
-    const update = () => {
-      raf = 0
-      root.style.setProperty('--hero-shift', String(Math.min(window.scrollY, 1200) * 0.18))
-    }
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(update)
-    }
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => {
-      window.removeEventListener('scroll', onScroll)
-      if (raf) cancelAnimationFrame(raf)
-      root.style.removeProperty('--hero-shift')
-    }
-  }, [])
-
-  const onTabKey = (e: React.KeyboardEvent, idx: number) => {
-    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return
-    e.preventDefault()
-    const next = (idx + (e.key === 'ArrowRight' ? 1 : -1) + FEATURES.length) % FEATURES.length
-    switchTo(FEATURES[next]!.id)
-      ; (document.getElementById(`tab-${FEATURES[next]!.id}`) as HTMLButtonElement | null)?.focus()
-  }
-
   return (
     <div className="landing">
       <Navbar transparent />
 
-      {/* ── HERO ── */}
-      <section className="hero" id="inicio">
-        <div className="hero-bg" aria-hidden />
-        <div className="hero-veil" aria-hidden />
-        <div className="container hero-inner">
-          <div className="hero-copy">
-            <h1 className="hero-title">
-              Do bestiário ao tabuleiro, <em>sem trocar de aba</em>.
+      <main>
+        {/* ── TOPO ── */}
+        <section className="lp-hero" id="inicio">
+          <div className="lp-wordmark" aria-hidden>
+            Scrollforge
+          </div>
+          <div className="container lp-hero-copy">
+            <h1>
+              Do bestiário ao tabuleiro,{' '}
+              <br />
+              sem trocar de aba
             </h1>
-            <p className="hero-lead">
-              Monte a campanha, traga as fichas, importe criaturas, itens e mapas da biblioteca e jogue no tabuleiro que a
-              mesa inteira vê junto. Gratuito, por convite, para mestres e jogadores.
+            <p>
+              Monte a campanha, traga as fichas e importe criaturas, itens e mapas. Depois,{' '}
+              <strong>jogue no tabuleiro que a mesa inteira vê junto</strong>.
             </p>
-            <div className="hero-actions">
+            <div className="lp-actions">
               <Link to="/register" className="btn btn-primary btn-lg" id="cta-start">
                 Criar conta
-                <IconArrowRight />
               </Link>
               <Link to="/login" className="btn btn-secondary btn-lg" id="cta-login">
                 Entrar
               </Link>
-              <span className="hero-note">
-                <IconKey />
-                Cadastro com código de convite de quem já joga
-              </span>
+            </div>
+            <p className="lp-note">
+              Gratuito, por convite: <code>INV-XXXXXX</code>
+            </p>
+          </div>
+          <div className="container" id="tabuleiro">
+            <BoardMock />
+          </div>
+        </section>
+
+        {/* ── FUNCIONALIDADES ── */}
+        <section className="lp-section" id="funcionalidades">
+          <div className="container">
+            <h2 className="lp-title">
+              Tudo que a mesa precisa,{' '}
+              <br />
+              num lugar só
+            </h2>
+            <div className="lp-frames">
+              {FRAMES.map((f) => (
+                <article key={f.title}>
+                  <div className="lp-frame">{f.mock}</div>
+                  <h3>{f.title}</h3>
+                  <p>{f.text}</p>
+                </article>
+              ))}
+              {DETAILS.map((d) => (
+                <article key={d.title}>
+                  <h3>{d.title}</h3>
+                  <p>{d.text}</p>
+                </article>
+              ))}
+              <Link to="/register" className="lp-signal">
+                <span>
+                  Sem plano pago, sem limite de campanhas ou de fichas.{' '}
+                  <br />
+                  <strong>
+                    Criar conta <IconArrowRight />
+                  </strong>
+                </span>
+              </Link>
             </div>
           </div>
+        </section>
 
-          <div className="hero-stage">
-            <div className="hero-photo">
-              <img
-                src="/assets/photos/hero-dice.jpg"
-                alt="Conjunto de dados poliédricos dourados sobre uma mesa escura"
-                width={1600}
-                height={2409}
-                fetchPriority="high"
-              />
+        {/* ── BASE ── */}
+        <section className="lp-section">
+          <div className="container">
+            <h2 className="lp-title">
+              Feito para jogar,{' '}
+              <br />
+              sem instalar nada
+            </h2>
+            <div className="lp-cells lp-cells--3">
+              {FOUNDATION.map((f) => (
+                <article key={f.title}>
+                  <h3>{f.title}</h3>
+                  <p>{f.text}</p>
+                </article>
+              ))}
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* ── TABULEIRO ── */}
-      <section className="board-band" id="tabuleiro">
-        <div className="container board-band-grid">
-          <div>
-            <div className="section-head">
-              <h2>A mesa inteira vê o mesmo mapa, no mesmo segundo</h2>
-              <p>
-                O tabuleiro roda no navegador e sincroniza por WebSocket. Quando o Mestre move um token ou troca de cena,
-                todos acompanham sem recarregar.
-              </p>
+        {/* ── PARA QUEM ── */}
+        <section className="lp-section" id="para-quem">
+          <div className="container">
+            <div className="lp-split">
+              <h2 className="lp-title">
+                Os dois lados{' '}
+                <br />
+                da mesa
+              </h2>
+              <div className="lp-photos">
+                <img src="/assets/photos/hero-dice.jpg" alt="Dados poliédricos dourados sobre uma mesa escura" width={1600} height={2409} loading="lazy" />
+                <img src="/assets/photos/cta-d20.jpg" alt="Close de um d20 de metal" width={2000} height={1333} loading="lazy" />
+              </div>
             </div>
-            <ul className="board-facts">
-              <li>
-                <strong>Grid quadrado ou hexagonal</strong>
-                <span>Tamanho de célula definido por mapa</span>
-              </li>
-              <li>
-                <strong>Tokens dos personagens</strong>
-                <span>Entram sozinhos quando o jogador ingressa</span>
-              </li>
-              <li>
-                <strong>Chat e rolagens</strong>
-                <span>d4 a d100, registradas para toda a mesa</span>
-              </li>
-              <li>
-                <strong>Cenas por sessão</strong>
-                <span>Vários mapas, uma sessão</span>
-              </li>
-            </ul>
-          </div>
-          <BoardMock />
-        </div>
-      </section>
-
-      {/* ── FLUXO ── */}
-      <section className="flow" id="fluxo">
-        <div className="container">
-          <div className="section-head">
-            <h2>Do acervo à mesa, sem copiar e colar</h2>
-            <p>O mesmo conteúdo atravessa o Scrollforge inteiro: sai de uma biblioteca e termina no tabuleiro da sessão.</p>
-          </div>
-          <ol className="flow-steps">
-            <li className="flow-step">
-              <div className="flow-step-icon">
-                <IconLibrary />
-              </div>
-              <h3>Biblioteca</h3>
-              <p>Ache uma biblioteca de criaturas, itens, magias ou mapas da comunidade, ou crie a sua com fichas do sistema.</p>
-            </li>
-            <li className="flow-step">
-              <div className="flow-step-icon">
-                <IconUsers />
-              </div>
-              <h3>Campanha</h3>
-              <p>Importe para a campanha: o conteúdo vai para o Bestiário, o Arsenal, o Grimório e os Mapas dela.</p>
-            </li>
-            <li className="flow-step">
-              <div className="flow-step-icon">
-                <IconSword />
-              </div>
-              <h3>Personagem</h3>
-              <p>Itens marcados como iniciais chegam sozinhos ao inventário de cada personagem que entra na mesa.</p>
-            </li>
-            <li className="flow-step">
-              <div className="flow-step-icon">
-                <IconGrid />
-              </div>
-              <h3>Tabuleiro</h3>
-              <p>Mapas e tokens entram na cena da sessão, e a mesa inteira vê cada movimento no mesmo instante.</p>
-            </li>
-          </ol>
-        </div>
-      </section>
-
-      {/* ── FUNCIONALIDADES ── */}
-      <section className="features" id="funcionalidades">
-        <div className="container">
-          <div className="section-head">
-            <h2>Cada parte da mesa, em detalhe</h2>
-          </div>
-
-          <div className="tabs" role="tablist" aria-label="Funcionalidades">
-            {FEATURES.map((f, idx) => (
-              <button
-                key={f.id}
-                id={`tab-${f.id}`}
-                className="tab"
-                role="tab"
-                aria-selected={active === f.id}
-                aria-controls={`panel-${f.id}`}
-                tabIndex={active === f.id ? 0 : -1}
-                onClick={() => switchTo(f.id)}
-                onKeyDown={(e) => onTabKey(e, idx)}
-              >
-                <f.icon />
-                {f.tab}
-              </button>
-            ))}
-          </div>
-
-          <div className="feature-stage">
-            {leavingFeature && (
-              <div className="feature-panel leaving" key={`out-${leavingFeature.id}`} aria-hidden>
-                <FeaturePanel feature={leavingFeature} />
-              </div>
-            )}
-            <div
-              className="feature-panel"
-              key={feature.id}
-              id={`panel-${feature.id}`}
-              role="tabpanel"
-              aria-labelledby={`tab-${feature.id}`}
-            >
-              <FeaturePanel feature={feature} />
+            <div className="lp-cells lp-cells--2">
+              {AUDIENCES.map((a) => (
+                <article key={a.role}>
+                  <h3 className="lp-role">
+                    {a.icon} {a.role}
+                  </h3>
+                  <p>{a.lead}</p>
+                  <ul>
+                    {a.items.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </article>
+              ))}
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* ── PARA QUEM ── */}
-      <section className="audience" id="para-quem">
-        <div className="container">
-          <div className="section-head">
-            <h2>Feito para os dois lados da mesa</h2>
-            <p>O Mestre organiza; o jogador joga. Cada um vê só o que lhe cabe, na mesma campanha.</p>
+        {/* ── FLUXO ── */}
+        <section className="lp-section" id="fluxo">
+          <div className="container">
+            <h2 className="lp-title">
+              Do acervo à mesa,{' '}
+              <br />
+              sem copiar e colar
+            </h2>
+            <ol className="lp-cells lp-cells--4">
+              {STEPS.map((s) => (
+                <li key={s.title}>
+                  <span className="lp-step-icon">{s.icon}</span>
+                  <h3>{s.title}</h3>
+                  <p>{s.text}</p>
+                </li>
+              ))}
+            </ol>
           </div>
-          <div className="audience-grid">
-            <article className="audience-card">
-              <h3>
-                <IconD20 /> Mestre
-              </h3>
-              <p className="audience-lead">Monte a campanha e conduza a sessão.</p>
-              <ul>
-                <li>
-                  <IconCheck /> Cria a campanha, escolhe o sistema e gera o código de convite
-                </li>
-                <li>
-                  <IconCheck /> Importa bibliotecas e define os itens iniciais de cada jogador
-                </li>
-                <li>
-                  <IconCheck /> Vê as fichas e o diário de cada personagem
-                </li>
-                <li>
-                  <IconCheck /> Controla cenas, mapas e tokens no tabuleiro
-                </li>
-              </ul>
-            </article>
-            <article className="audience-card player">
-              <h3>
-                <IconBook /> Jogador
-              </h3>
-              <p className="audience-lead">Traga a sua ficha e jogue.</p>
-              <ul>
-                <li>
-                  <IconCheck /> Entra na campanha com o código e vincula uma ficha
-                </li>
-                <li>
-                  <IconCheck /> Recebe os itens iniciais e cuida do próprio inventário
-                </li>
-                <li>
-                  <IconCheck /> Escreve no diário do personagem, com autosave
-                </li>
-                <li>
-                  <IconCheck /> Move o próprio token e rola dados na mesa
-                </li>
-              </ul>
-            </article>
-          </div>
-        </div>
-      </section>
+        </section>
 
-      {/* ── PERGUNTAS ── */}
-      <section className="faq" id="perguntas">
-        <div className="container faq-grid">
-          <div className="section-head">
-            <h2>Perguntas frequentes</h2>
-            <p>Respostas curtas sobre acesso, sistemas e como o Scrollforge funciona hoje.</p>
+        {/* ── PERGUNTAS ── */}
+        <section className="lp-section" id="perguntas">
+          <div className="container lp-faq">
+            <h2 className="lp-title">Perguntas</h2>
+            <div>
+              {FAQ.map((item) => (
+                <details key={item.q}>
+                  <summary>
+                    {item.q}
+                    <IconChevronDown />
+                  </summary>
+                  <p>{item.a}</p>
+                </details>
+              ))}
+            </div>
           </div>
-          <div className="faq-list">
-            {FAQ.map((item, i) => (
-              <details className="faq-item" key={item.q} open={i === 0}>
-                <summary>
-                  {item.q}
-                  <IconChevronDown />
-                </summary>
-                <p>{item.a}</p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
+        </section>
 
-      {/* ── CTA FINAL ── */}
-      <section className="cta-final" id="comecar">
-        <div className="cta-final-bg" aria-hidden>
-          <img src="/assets/photos/cta-d20.jpg" alt="" width={2000} height={1333} loading="lazy" />
-        </div>
-        <div className="container">
-          <h2>Pronto para a próxima sessão?</h2>
-          <p>Crie a conta com o código de quem já joga, monte a campanha e convide a mesa. Leva menos tempo que uma rolagem de iniciativa.</p>
-          <div className="hero-actions">
+        {/* ── CHAMADA FINAL ── */}
+        <section className="lp-final" id="comecar">
+          <h2 className="lp-title">Pronto para a próxima sessão?</h2>
+          <div className="lp-actions">
             <Link to="/register" className="btn btn-primary btn-lg" id="cta-register-final">
               Criar conta
-              <IconArrowRight />
             </Link>
             <Link to="/login" className="btn btn-secondary btn-lg">
               Já tenho conta
             </Link>
           </div>
-        </div>
-      </section>
+        </section>
+      </main>
 
-      {/* ── FOOTER ── */}
-      <footer className="footer" id="footer">
+      <footer className="lp-footer" id="footer">
         <div className="container">
-          <div className="footer-grid">
-            <div>
-              <div className="footer-brand">
-                <Logo size={28} /> Scrollforge
-              </div>
-              <p className="footer-brand-text">
-                Plataforma gratuita para campanhas de RPG de mesa. Projeto acadêmico de conclusão de curso, em
-                desenvolvimento aberto.
-              </p>
-            </div>
-            <div>
-              <h4>Produto</h4>
-              <ul>
-                <li>
-                  <a href="#funcionalidades">Funcionalidades</a>
-                </li>
-                <li>
-                  <a href="#tabuleiro">Tabuleiro</a>
-                </li>
-                <li>
-                  <a href="#para-quem">Para quem</a>
-                </li>
-                <li>
-                  <a href="#perguntas">Perguntas</a>
-                </li>
-              </ul>
-            </div>
-            <div>
-              <h4>Conta</h4>
-              <ul>
-                <li>
-                  <Link to="/register">Criar conta</Link>
-                </li>
-                <li>
-                  <Link to="/login">Entrar</Link>
-                </li>
-              </ul>
-            </div>
+          <div className="lp-footer-brand">
+            <Logo size={24} /> Scrollforge
+            <span>Projeto de conclusão de curso.</span>
           </div>
-          <div className="footer-bottom">
-            <span>© {new Date().getFullYear()} Scrollforge</span>
-            <span>
-              Fotos:{' '}
-              <a href="https://unsplash.com/photos/UM6vbyYfyJ0" target="_blank" rel="noreferrer">
-                S L
-              </a>{' '}
-              e{' '}
-              <a href="https://unsplash.com/photos/7-vPKU5Kqqs" target="_blank" rel="noreferrer">
-                Timothy Dykes
-              </a>{' '}
-              via Unsplash
-            </span>
-            <span className="footer-sync">
-              <IconSync size={14} style={{ verticalAlign: '-2px', marginRight: 4 }} />
-              Tabuleiro em tempo real via Socket.IO
-            </span>
-          </div>
+          <nav aria-label="Rodapé">
+            <a href="#funcionalidades">Funcionalidades</a>
+            <a href="#para-quem">Para quem</a>
+            <a href="#perguntas">Perguntas</a>
+            <Link to="/register">Criar conta</Link>
+            <Link to="/login">Entrar</Link>
+          </nav>
+          <p>
+            © {new Date().getFullYear()} Scrollforge · Fotos:{' '}
+            <a href="https://unsplash.com/photos/UM6vbyYfyJ0" target="_blank" rel="noreferrer">
+              S L
+            </a>{' '}
+            e{' '}
+            <a href="https://unsplash.com/photos/7-vPKU5Kqqs" target="_blank" rel="noreferrer">
+              Timothy Dykes
+            </a>{' '}
+            via Unsplash
+          </p>
         </div>
       </footer>
     </div>
